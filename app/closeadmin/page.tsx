@@ -111,7 +111,7 @@ function P1Hero() {
 
         {/* Badge */}
         <span ref={badgeRef} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(239,235,226,0.7)', border: '0.5px solid rgba(239,235,226,0.3)', padding: '5px 14px', display: 'inline-block', alignSelf: 'flex-start', marginBottom: '28px' }}>
-          Coming Soon
+          Private Beta
         </span>
 
         {/* Headline */}
