@@ -207,37 +207,36 @@ export default function P1Intro() {
       }}>
         <div ref={eyebrowRef} style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '2rem', opacity: 0 }}>
           <div style={{ width: '40px', height: '1px', background: 'var(--teal)', flexShrink: 0 }} />
-          <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.3em', color: 'rgba(239,235,226,0.65)', textTransform: 'uppercase' }}>
+          <span style={{ fontFamily: 'var(--font-ibm-plex-mono, var(--font-dm-mono))', fontSize: '10px', letterSpacing: '0.3em', color: 'rgba(239,235,226,0.65)', textTransform: 'uppercase' }}>
             Transaction Coordinator · SaaS Founder
           </span>
         </div>
 
-        <h1 style={{ margin: 0, lineHeight: 0.88 }}>
+        <h1 style={{ margin: 0, lineHeight: 0.95 }}>
           <div style={{ overflow: 'hidden' }}>
             <div ref={aylenRef} style={{
-              fontFamily:    'var(--font-cormorant)',
-              fontSize:      'clamp(40px, 5vw, 72px)',
-              fontWeight:    300,
+              fontFamily:    'var(--font-manrope, var(--font-cormorant))',
+              fontSize:      'clamp(36px, 4.8vw, 68px)',
+              fontWeight:    700,
               color:         'var(--cream)',
-              letterSpacing: '-0.02em',
-              lineHeight:    1,
+              letterSpacing: '-0.03em',
+              lineHeight:    1.05,
               paddingBottom: '0.04em',
             }}>
-              Aylen
+              You own the deal.
             </div>
           </div>
           <div style={{ overflow: 'hidden' }}>
             <div ref={montenegroRef} style={{
-              fontFamily:    'var(--font-cormorant)',
-              fontSize:      'clamp(40px, 5vw, 72px)',
-              fontWeight:    300,
-              fontStyle:     'italic',
+              fontFamily:    'var(--font-manrope, var(--font-cormorant))',
+              fontSize:      'clamp(36px, 4.8vw, 68px)',
+              fontWeight:    700,
               color:         'var(--cream)',
-              letterSpacing: '-0.02em',
-              lineHeight:    1,
+              letterSpacing: '-0.03em',
+              lineHeight:    1.05,
               paddingBottom: '0.04em',
             }}>
-              Montenegro
+              I own the process.
             </div>
           </div>
         </h1>
@@ -245,22 +244,11 @@ export default function P1Intro() {
         <p ref={subRef} style={{ marginTop: '2.5rem', opacity: 0 }}>
           <span style={{
             display:       'block',
-            fontFamily:    'var(--font-dm-mono)',
-            fontSize:      'clamp(14px, 1.3vw, 17px)',
-            fontWeight:    400,
-            color:         'var(--cream)',
-            letterSpacing: '0.06em',
-            marginBottom:  '10px',
-          }}>
-            Turning chaos into closings since 2004.
-          </span>
-          <span style={{
-            display:       'block',
-            fontFamily:    'var(--font-dm-mono)',
+            fontFamily:    'var(--font-ibm-plex-mono, var(--font-dm-mono))',
             fontSize:      'clamp(13px, 1.1vw, 15px)',
             fontWeight:    400,
             color:         'var(--greige)',
-            letterSpacing: '0.06em',
+            letterSpacing: '0.04em',
             maxWidth:      '480px',
             lineHeight:    1.75,
           }}>
@@ -268,25 +256,40 @@ export default function P1Intro() {
           </span>
         </p>
 
-        {/* CTAs */}
-        <div style={{ display: 'flex', gap: '16px', marginTop: '32px' }}>
-          <button
-            type="button"
+        {/* CTAs — D2: EXPLORE TC SERVICES + ABOUT ME */}
+        <div style={{ display: 'flex', gap: '16px', marginTop: '36px', flexWrap: 'wrap' }}>
+          <a
+            href="/tc-services"
             className="btn-teal"
-            onClick={() => window.dispatchEvent(new CustomEvent('open-tc-intake'))}
             style={{
-              fontFamily:    'var(--font-dm-mono)',
-              fontSize:      '10px',
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              padding:       '14px 36px',
-              flexShrink:    0,
-              cursor:        'pointer',
-              border:        'none',
+              fontFamily:     'var(--font-ibm-plex-mono, var(--font-dm-mono))',
+              fontSize:       '10px',
+              letterSpacing:  '0.16em',
+              textTransform:  'uppercase',
+              padding:        '14px 36px',
+              flexShrink:     0,
+              display:        'inline-block',
+              textDecoration: 'none',
             }}
           >
-            Work With Me
-          </button>
+            Explore TC Services
+          </a>
+          <a
+            href="/about"
+            className="btn-outline"
+            style={{
+              fontFamily:     'var(--font-ibm-plex-mono, var(--font-dm-mono))',
+              fontSize:       '10px',
+              letterSpacing:  '0.16em',
+              textTransform:  'uppercase',
+              padding:        '14px 36px',
+              flexShrink:     0,
+              display:        'inline-block',
+              textDecoration: 'none',
+            }}
+          >
+            About Me
+          </a>
         </div>
       </div>
 

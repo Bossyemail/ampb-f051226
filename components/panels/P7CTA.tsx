@@ -39,7 +39,7 @@ export default function P7CTA() {
   return (
     <section
       ref={sectionRef}
-      data-panel="6"
+      data-panel="4"
       style={{
         background:     'var(--teal)',
         height:         '100vh',
@@ -55,17 +55,17 @@ export default function P7CTA() {
     >
       <div ref={contentRef}>
         <h2 style={{
-          fontFamily:    'var(--font-cormorant)',
-          fontSize:      'clamp(56px, 8vw, 110px)',
-          fontWeight:    300,
+          fontFamily:    'var(--font-manrope, var(--font-cormorant))',
+          fontSize:      'clamp(48px, 7vw, 100px)',
+          fontWeight:    700,
           color:         'var(--cream)',
           lineHeight:    1.0,
           margin:        '0 0 64px 0',
-          letterSpacing: '-0.02em',
+          letterSpacing: '-0.04em',
         }}>
           Pick the tool.<br />
           Or hand me<br />
-          <em>the </em><strong>file.</strong>
+          the file.
         </h2>
 
         <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -74,7 +74,7 @@ export default function P7CTA() {
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent('open-tc-intake'))}
             style={{
-              fontFamily:    'var(--font-dm-mono)',
+              fontFamily:    'var(--font-ibm-plex-mono, var(--font-dm-mono))',
               fontSize:      '11px',
               letterSpacing: '0.22em',
               textTransform: 'uppercase',
@@ -102,7 +102,7 @@ export default function P7CTA() {
 
           {/* Secondary CTA — outline */}
           <a href="/closeadmin" style={{
-            fontFamily:     'var(--font-dm-mono)',
+            fontFamily:     'var(--font-ibm-plex-mono, var(--font-dm-mono))',
             fontSize:       '11px',
             letterSpacing:  '0.22em',
             textTransform:  'uppercase',
@@ -140,7 +140,7 @@ export default function P7CTA() {
             { label: 'Threads',   href: 'https://threads.net/@aylenbuilds' },
           ].map(({ label, href }) => (
             <a key={label} href={href} target="_blank" rel="noopener noreferrer" style={{
-              fontFamily:     'var(--font-dm-mono)',
+              fontFamily:     'var(--font-ibm-plex-mono, var(--font-dm-mono))',
               fontSize:       '9px',
               letterSpacing:  '0.16em',
               textTransform:  'uppercase',

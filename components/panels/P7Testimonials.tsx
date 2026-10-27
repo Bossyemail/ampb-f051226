@@ -255,7 +255,8 @@ export default function P7Testimonials() {
   return (
     <section
       ref={sectionRef}
-      data-panel="5"
+      id="reviews"
+      data-panel="1"
       onClick={toggle}
       title={paused ? 'Click to resume' : 'Click to pause'}
       style={{
@@ -310,7 +311,7 @@ export default function P7Testimonials() {
         <div ref={eyebrowRef} style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '14px', opacity: 0 }}>
           <div style={{ width: '40px', height: '0.5px', background: 'var(--teal-mid)', flexShrink: 0 }} />
           <span style={{
-            fontFamily:    'var(--font-dm-mono)',
+            fontFamily:    'var(--font-ibm-plex-mono, var(--font-dm-mono))',
             fontSize:      '11px',
             letterSpacing: '0.12em',
             color:         'var(--teal-mid)',
@@ -320,11 +321,11 @@ export default function P7Testimonials() {
           </span>
         </div>
         <h2 style={{
-          fontFamily:    'var(--font-cormorant)',
+          fontFamily:    'var(--font-manrope, var(--font-cormorant))',
           fontSize:      'clamp(32px, 4vw, 56px)',
-          fontWeight:    300,
+          fontWeight:    700,
           color:         'var(--cream)',
-          letterSpacing: '-0.02em',
+          letterSpacing: '-0.03em',
           lineHeight:    1,
           margin:        '0 0 20px 0',
           display:       'flex',
@@ -333,14 +334,14 @@ export default function P7Testimonials() {
         }}>
           <span style={{ overflow: 'hidden', display: 'inline-block' }}>
             <span ref={voices42Ref} style={{ display: 'inline-block', transform: 'translateY(105%)' }}>
-              42 Voices.
+              42 voices.
             </span>
           </span>
           {' '}
           <span style={{ overflow: 'hidden', display: 'inline-block' }}>
-            <em><span ref={verdictRef} style={{ display: 'inline-block', transform: 'translateY(105%)' }}>
+            <span ref={verdictRef} style={{ display: 'inline-block', transform: 'translateY(105%)' }}>
               One verdict.
-            </span></em>
+            </span>
           </span>
         </h2>
       </div>

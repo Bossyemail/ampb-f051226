@@ -684,6 +684,12 @@ body .formkit-form input[type="email"]:focus {
   --lavender: #D3CCD6;
 }
 
+/* Homepage-scoped font aliases — only active inside .homepage-root */
+.homepage-root {
+  --font-display:   var(--font-manrope);
+  --font-body:      var(--font-ibm-plex-mono);
+}
+
 html.cinema,
 html.cinema * {
   cursor: none !important;
@@ -1188,29 +1194,9 @@ img {
   .cinema-cursor { display: none !important; }
 }
 
-/* ── P5 Products — native CSS swipe on mobile (GSAP pin disabled) ── */
-@media (max-width: 768px) {
-  [data-panel="3"] {
-    overflow-x:              scroll !important;
-    scroll-snap-type:        x mandatory !important;
-    -webkit-overflow-scrolling: touch;
-  }
-  [data-panel="3"] > div:first-child > div {
-    scroll-snap-align: start;
-  }
-}
-
-/* ── P4 Newsletter — auto height on mobile, bigger form targets ─────── */
-@media (max-width: 768px) {
-  [data-panel="2"] {
-    height: auto !important;
-    min-height: 0 !important;
-  }
-}
-
 /* ── P7 CTA — restore content padding on mobile (cinema CSS strips it) */
 @media (max-width: 768px) {
-  [data-panel="6"] > div {
+  [data-panel="4"] > div {
     padding-left:  clamp(24px, 6vw, 48px) !important;
     padding-right: clamp(24px, 6vw, 48px) !important;
   }

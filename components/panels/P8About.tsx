@@ -79,7 +79,7 @@ export default function P8About() {
   return (
     <section
       ref={sectionRef}
-      data-panel="6"
+      data-panel="2"
       className="about-split-section"
       style={{
         height:              '100vh',

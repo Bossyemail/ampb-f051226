@@ -5,11 +5,11 @@ import TCIntakeForm from './TCIntakeForm'
 import modalStyles from './TCIntakeModal.module.css'
 
 const LINKS = [
-  { label: 'TC Services',  href: '/tc-services'  },
-  { label: 'CloseAdmin',   href: '/closeadmin'   },
-  { label: 'Snarkletter',  href: '/snarkletter'  },
-  { label: 'Field Notes',  href: '/field-notes'  },
-  { label: 'About',        href: '/about'        },
+  { label: 'TC Services',     href: '/tc-services'  },
+  { label: 'CloseAdmin',      href: '/closeadmin'   },
+  { label: 'Client Reviews',  href: '#reviews'      },
+  { label: 'Field Notes',     href: '/field-notes'  },
+  { label: 'About',           href: '/about'        },
 ]
 
 export default function CinemaNav() {
@@ -25,7 +25,6 @@ export default function CinemaNav() {
   useEffect(() => setMounted(true), [])
 
   // Allow external components (hero CTA, final CTA) to open this modal via custom event.
-  // Store the active element so focus can be restored when the modal closes.
   useEffect(() => {
     const handleOpen = () => {
       lastFocusRef.current = document.activeElement as HTMLElement
@@ -45,7 +44,7 @@ export default function CinemaNav() {
     }
   }, [modalOpen])
 
-  // Escape key closes the modal (mirrors TCIntakeModal.tsx standalone behaviour)
+  // Escape key closes the modal
   useEffect(() => {
     if (!modalOpen) return
     const handle = (e: KeyboardEvent) => { if (e.key === 'Escape') setModalOpen(false) }
@@ -54,7 +53,6 @@ export default function CinemaNav() {
   }, [modalOpen])
 
   // Focus trap: cycle Tab/Shift+Tab within the dialog while the modal is open.
-  // Escape (above) and the close button remain the deliberate exit paths.
   useEffect(() => {
     if (!modalOpen) return
 
@@ -70,7 +68,7 @@ export default function CinemaNav() {
           'select:not([disabled]), textarea:not([disabled]), ' +
           '[tabindex]:not([tabindex="-1"])'
         )
-      ).filter(el => el.offsetParent !== null)   // exclude hidden elements
+      ).filter(el => el.offsetParent !== null)
 
       if (focusable.length === 0) return
 
@@ -109,85 +107,104 @@ export default function CinemaNav() {
 
   return (
     <>
-      {/* Gradient scrim */}
+      {/* Gradient scrim — keeps hero text legible behind the pill */}
       <div style={{
         position:      'fixed',
         top:           0,
         left:          0,
         right:         0,
-        height:        '120px',
-        background:    'linear-gradient(to bottom, rgba(54,50,49,0.7) 0%, transparent 100%)',
+        height:        '110px',
+        background:    'linear-gradient(to bottom, rgba(20,18,17,0.55) 0%, transparent 100%)',
         zIndex:        499,
         pointerEvents: 'none',
       }} />
 
-      <nav className="cinema-nav" style={{
-        position:       'fixed',
-        top:            0,
-        left:           0,
-        right:          0,
-        height:         '68px',
-        padding:        '0 52px',
-        display:        'flex',
-        justifyContent: 'space-between',
-        alignItems:     'center',
-        zIndex:         500,
-        background:     'transparent',
-      }}>
+      {/* ── Pill nav ── */}
+      <nav
+        className="cinema-nav"
+        aria-label="Main navigation"
+        style={{
+          position:        'fixed',
+          top:             '18px',
+          left:            '50%',
+          transform:       'translateX(-50%)',
+          zIndex:          500,
+          display:         'flex',
+          alignItems:      'center',
+          gap:             '4px',
+          background:      'rgba(17,75,77,0.82)',
+          backdropFilter:  'blur(18px)',
+          WebkitBackdropFilter: 'blur(18px)',
+          borderRadius:    '9999px',
+          padding:         isMobile ? '0 8px 0 20px' : '0 6px 0 24px',
+          height:          '48px',
+          boxShadow:       '0 2px 24px rgba(0,0,0,0.28)',
+          border:          '0.5px solid rgba(239,235,226,0.12)',
+          whiteSpace:      'nowrap',
+        }}
+      >
         {/* Logo */}
-        <a href="/" style={{
-          fontFamily:     'var(--font-dm-mono)',
-          fontSize:       '12px',
-          fontWeight:     400,
-          color:          'var(--cream)',
-          letterSpacing:  '0.2em',
-          textTransform:  'uppercase',
-          flexShrink:     0,
-          textDecoration: 'none',
-        }}>
-          Aylen Montenegro
+        <a
+          href="/"
+          style={{
+            fontFamily:     'var(--font-ibm-plex-mono, var(--font-dm-mono))',
+            fontSize:       '11px',
+            fontWeight:     500,
+            color:          'var(--cream)',
+            letterSpacing:  '0.18em',
+            textTransform:  'uppercase',
+            textDecoration: 'none',
+            flexShrink:     0,
+            marginRight:    isMobile ? '0' : '8px',
+          }}
+        >
+          AM
         </a>
 
         {isMobile ? (
-          /* Hamburger */
+          /* Mobile: hamburger */
           <button
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
             style={{
-              background:      'none',
-              border:          'none',
-              color:           'var(--cream)',
-              fontSize:        '27px',
-              cursor:          'pointer',
-              padding:         0,
-              lineHeight:      1,
-              minWidth:        '44px',
-              height:          '44px',
-              display:         'flex',
-              alignItems:      'center',
-              justifyContent:  'center',
+              background:     'none',
+              border:         'none',
+              color:          'var(--cream)',
+              fontSize:       '22px',
+              cursor:         'pointer',
+              padding:        '0 8px',
+              lineHeight:     1,
+              minWidth:       '44px',
+              height:         '44px',
+              display:        'flex',
+              alignItems:     'center',
+              justifyContent: 'center',
             }}
           >
             ☰
           </button>
         ) : (
-          /* Desktop nav links */
-          <div style={{ display: 'flex', alignItems: 'center', gap: '28px' }}>
+          /* Desktop: links + CTA */
+          <>
             {LINKS.map(link => (
               <a
                 key={link.label}
                 href={link.href}
                 style={{
-                  fontFamily:     'var(--font-dm-mono)',
+                  fontFamily:     'var(--font-ibm-plex-mono, var(--font-dm-mono))',
                   fontSize:       '10px',
-                  letterSpacing:  '0.16em',
+                  letterSpacing:  '0.14em',
                   textTransform:  'uppercase',
-                  color:          'rgba(239,235,226,0.6)',
+                  color:          'rgba(239,235,226,0.65)',
                   textDecoration: 'none',
+                  padding:        '0 14px',
+                  height:         '48px',
+                  display:        'flex',
+                  alignItems:     'center',
                   transition:     'color 0.2s ease',
                 }}
                 onMouseEnter={e => (e.currentTarget.style.color = 'var(--cream)')}
-                onMouseLeave={e => (e.currentTarget.style.color = 'rgba(239,235,226,0.6)')}
+                onMouseLeave={e => (e.currentTarget.style.color = 'rgba(239,235,226,0.65)')}
               >
                 {link.label}
               </a>
@@ -199,22 +216,36 @@ export default function CinemaNav() {
                 lastFocusRef.current = e.currentTarget
                 setModalOpen(true)
               }}
-              className="btn-teal"
               style={{
-                fontFamily:    'var(--font-dm-mono)',
+                fontFamily:    'var(--font-ibm-plex-mono, var(--font-dm-mono))',
                 fontSize:      '10px',
                 letterSpacing: '0.16em',
                 textTransform: 'uppercase',
-                padding:       '9px 22px',
+                background:    'var(--cream)',
+                color:         'var(--teal)',
+                border:        'none',
+                borderRadius:  '9999px',
+                padding:       '9px 20px',
+                cursor:        'pointer',
+                fontWeight:    500,
+                marginLeft:    '6px',
+                transition:    'background 0.2s ease, color 0.2s ease',
+                flexShrink:    0,
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.background = '#fff'
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.background = 'var(--cream)'
               }}
             >
               Work With Me
             </button>
-          </div>
+          </>
         )}
       </nav>
 
-      {/* TC Intake Modal */}
+      {/* TC Intake Modal — all focus-trap / Escape / scroll-lock logic preserved */}
       {mounted && modalOpen && createPortal(
         <div
           className={modalStyles.overlay}
@@ -243,7 +274,7 @@ export default function CinemaNav() {
         <div style={{
           position:       'fixed',
           inset:          0,
-          background:     'rgba(42,40,39,0.97)',
+          background:     'rgba(17,75,77,0.97)',
           zIndex:         600,
           display:        'flex',
           flexDirection:  'column',
@@ -251,7 +282,6 @@ export default function CinemaNav() {
           justifyContent: 'center',
           gap:            '12px',
         }}>
-          {/* Close button */}
           <button
             onClick={() => setMenuOpen(false)}
             aria-label="Close menu"
@@ -300,14 +330,19 @@ export default function CinemaNav() {
               setMenuOpen(false)
               setModalOpen(true)
             }}
-            className="btn-teal"
             style={{
-              fontFamily:    'var(--font-dm-mono)',
+              fontFamily:    'var(--font-ibm-plex-mono, var(--font-dm-mono))',
               fontSize:      '11px',
               letterSpacing: '0.18em',
               textTransform: 'uppercase',
-              padding:       '14px 32px',
-              marginTop:     '8px',
+              background:    'var(--cream)',
+              color:         'var(--teal)',
+              border:        'none',
+              borderRadius:  '9999px',
+              padding:       '14px 36px',
+              cursor:        'pointer',
+              fontWeight:    500,
+              marginTop:     '16px',
             }}
           >
             Work With Me
