@@ -3,7 +3,7 @@
 export default function PSearchSection() {
   return (
     <section
-      data-panel="3"
+      data-panel="8"
       className="search-section-pad"
       style={{
         background:     '#302d2c',

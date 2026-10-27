@@ -1196,7 +1196,7 @@ img {
 
 /* ── P7 CTA — restore content padding on mobile (cinema CSS strips it) */
 @media (max-width: 768px) {
-  [data-panel="4"] > div {
+  [data-panel="9"] > div {
     padding-left:  clamp(24px, 6vw, 48px) !important;
     padding-right: clamp(24px, 6vw, 48px) !important;
   }

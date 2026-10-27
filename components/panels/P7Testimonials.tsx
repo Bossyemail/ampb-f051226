@@ -256,7 +256,7 @@ export default function P7Testimonials() {
     <section
       ref={sectionRef}
       id="reviews"
-      data-panel="1"
+      data-panel="3"
       onClick={toggle}
       title={paused ? 'Click to resume' : 'Click to pause'}
       style={{

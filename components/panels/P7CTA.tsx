@@ -39,7 +39,7 @@ export default function P7CTA() {
   return (
     <section
       ref={sectionRef}
-      data-panel="4"
+      data-panel="9"
       style={{
         background:     'var(--teal)',
         height:         '100vh',
