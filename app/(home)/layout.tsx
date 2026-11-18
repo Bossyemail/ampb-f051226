@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 
 export const metadata: Metadata = {
   title: { absolute: 'Transaction Coordinator in South Florida | Aylen Montenegro' },
+  description: 'Contract-to-close transaction coordination and contract management for agents in Miami-Dade, Broward and Palm Beach. 3,000+ closings supported since 2004.',
   alternates: {
     canonical: 'https://aylenmontenegro.com/',
   },
