@@ -482,9 +482,19 @@ details[open] .details-chevron {
   transform: rotate(180deg);
 }
 
-details[open] .faq-icon {
-  transform: rotate(45deg);
+/* FAQ icon: + on closed, − on open */
+.faq-icon::after {
+  content: '+';
+  font-size: 22px;
+  line-height: 1;
+  color: #bcafaf;
+  display: inline-block;
 }
+details[open] .faq-icon::after {
+  content: '−';
+}
+/* Ivory FAQ variant — cognac icon */
+.faq-icon--ivory::after { color: #8B5E3C; }
 
 details .details-content {
   display: none;
@@ -690,6 +700,294 @@ body .formkit-form input[type="email"]:focus {
   --font-body:      var(--font-ibm-plex-mono);
 }
 
+/* ── Homepage redesign — scoped utility classes (hp-) ──────────────────
+   All selectors prefixed with .homepage-root so zero bleed to other pages.
+   ──────────────────────────────────────────────────────────────────────── */
+
+/* Layout */
+.homepage-root .hp-container {
+  width: min(calc(100% - 176px), 1336px);
+  margin-inline: auto;
+}
+.homepage-root .hp-section-pad {
+  padding-block: 100px;
+}
+
+/* Typography */
+.homepage-root .hp-heading {
+  font-family: var(--font-manrope, sans-serif);
+  font-size: clamp(34px, 4.1vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.06em;
+  font-weight: 700;
+  margin: 0;
+}
+.homepage-root .hp-cta-heading {
+  font-family: var(--font-manrope, sans-serif);
+  font-size: clamp(44px, 6.8vw, 82px);
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+  font-weight: 600;
+  margin: 0;
+}
+.homepage-root .hp-eyebrow {
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.homepage-root .hp-body {
+  font-size: 15px;
+  line-height: 2.05;
+  margin: 0;
+}
+.homepage-root .hp-subhead {
+  font-family: var(--font-manrope, sans-serif);
+  font-size: clamp(17px, 1.5vw, 19px);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+/* Buttons — rectangular (no border-radius) */
+.homepage-root .hp-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  background: #eee9e3;
+  color: #114b4d;
+  padding: 18px 32px;
+  border: 1px solid #eee9e3;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  border-radius: 0;
+  white-space: nowrap;
+}
+.homepage-root .hp-btn-primary:hover {
+  background: #dcd6d0;
+  border-color: #dcd6d0;
+}
+.homepage-root .hp-btn-primary--sm {
+  padding: 12px 20px;
+}
+.homepage-root .hp-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  background: transparent;
+  color: inherit;
+  padding: 18px 32px;
+  border: 1px solid rgba(238, 233, 227, 0.6);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  border-radius: 0;
+  white-space: nowrap;
+}
+.homepage-root .hp-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Text link with underline rule */
+.homepage-root .hp-linkline {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 9px;
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.homepage-root .hp-linkline:hover {
+  opacity: 0.7;
+}
+
+/* Nav dropdown link */
+.homepage-root .hp-nav-link {
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+/* Responsive overrides */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .homepage-root .hp-container {
+    width: calc(100% - 144px);
+  }
+}
+@media (max-width: 767px) {
+  .homepage-root .hp-container {
+    width: min(calc(100% - 40px), 1336px);
+  }
+  .homepage-root .hp-section-pad {
+    padding-block: 72px;
+  }
+  .homepage-root .hp-heading {
+    font-size: 34px;
+  }
+  .homepage-root .hp-body {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+}
+
+/* Nav responsive visibility */
+.hp-nav-desktop-links { display: flex; }
+.hp-nav-hamburger     { display: grid; }
+@media (max-width: 1023px) {
+  .hp-nav-desktop-links { display: none !important; }
+}
+@media (min-width: 1024px) {
+  .hp-nav-hamburger { display: none !important; }
+}
+@media (max-width: 767px) {
+  .hp-nav-work-with-me { display: none !important; }
+}
+
+/* Nav classes — global so CinemaNav renders correctly on all pages (no .homepage-root wrapper).
+   The .homepage-root .hp-* rules above have higher specificity and still govern the homepage. */
+.hp-eyebrow {
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.hp-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  background: #eee9e3;
+  color: #114b4d;
+  padding: 18px 32px;
+  border: 1px solid #eee9e3;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  border-radius: 0;
+  white-space: nowrap;
+}
+.hp-btn-primary:hover {
+  background: #dcd6d0;
+  border-color: #dcd6d0;
+}
+.hp-btn-primary--sm {
+  padding: 12px 20px;
+}
+.hp-nav-link {
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+/* Hero left gutter — clears fixed SocialBar (left:28px) on desktop, compact on mobile */
+.homepage-root .hp-hero-pad {
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+@media (min-width: 769px) {
+  .homepage-root .hp-hero-pad {
+    padding-left: clamp(88px, 7vw, 120px);
+    padding-right: 0;
+  }
+}
+
+/* Responsive grid utilities for homepage panels */
+.homepage-root .hp-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+@media (min-width: 1024px) {
+  .homepage-root .hp-grid-2 {
+    grid-template-columns: 1fr 1fr;
+    gap: 96px;
+  }
+}
+.homepage-root .hp-grid-experience {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .homepage-root .hp-grid-experience {
+    grid-template-columns: 0.7fr 1.3fr;
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+/* Section 02 — overrides html.cinema section[data-panel] { padding:0 !important } */
+.homepage-root #experience { padding-top: 120px !important; padding-bottom: 120px !important; }
+@media (max-width: 767px) {
+  .homepage-root #experience { padding-top: 80px !important; padding-bottom: 80px !important; }
+}
+
+/* Section 05 Field Notes — responsive grid */
+@media (max-width: 1023px) {
+  .hp-field-notes-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 639px) {
+  .hp-field-notes-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+}
+/* Field notes 3-col grid */
+.homepage-root .hp-grid-fieldnotes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .homepage-root .hp-grid-fieldnotes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Section 07 Snarkletter — two-column grid */
+.snarkletter-grid {
+  display:             grid;
+  grid-template-columns: 1fr;
+  gap:                 48px;
+  align-items:         start;
+}
+@media (min-width: 768px) {
+  .snarkletter-grid {
+    grid-template-columns: 1fr 1fr;
+    gap:                   72px;
+  }
+}
+/* Right column desktop-only offset — aligns body with heading rather than eyebrow */
+@media (min-width: 769px) {
+  .snarkletter-right-offset {
+    padding-top: 35px;
+  }
+}
+
 html.cinema,
 html.cinema * {
   cursor: none !important;
@@ -801,10 +1099,6 @@ html.cinema [class*="bottom-6"][class*="right-6"] {
   }
 }
 
-/* Seam tabs — hide on mobile */
-@media (max-width: 768px) {
-  .seam-tab { display: none !important; }
-}
 
 /* Responsive section inner padding — uses --mobile-space-lg token */
 @media (max-width: 768px) {
@@ -869,7 +1163,188 @@ html.cinema [class*="bottom-6"][class*="right-6"] {
   }
 }
 
-/* TC Services hero — hide pillars + rule on mobile */
+/* TC Services — reference two-col grid: 0.85fr 1.15fr */
+.tc-two-col {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 9%;
+}
+@media (max-width: 700px) {
+  .tc-two-col {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
+/* TC Services — What This Is section inner padding */
+.tc-section-pad {
+  padding-top:    115px;
+  padding-bottom: 115px;
+}
+@media (max-width: 700px) {
+  .tc-section-pad {
+    padding-top:    80px;
+    padding-bottom: 80px;
+  }
+}
+
+/* TC Services — Scope 4-col card grid → 2-col → 1-col */
+.tc-cards4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.14);
+}
+@media (max-width: 700px) {
+  .tc-cards4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+@media (max-width: 440px) {
+  .tc-cards4 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* TC Services — Operating Map: protocol intro 2-col grid → 1-col */
+.tc-protocol-intro {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 8%;
+  margin: 0 0 45px;
+}
+@media (max-width: 530px) {
+  .tc-protocol-intro {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 27px;
+  }
+}
+
+/* TC Services — Operating Map: 3-col border milestone grid → 2-col → 1-col */
+.tc-mile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #c8bfbb;
+  border-left: 1px solid #c8bfbb;
+}
+@media (max-width: 800px) {
+  .tc-mile-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 530px) {
+  .tc-mile-grid { grid-template-columns: 1fr; }
+}
+
+/* TC Services — Operating Map: individual milestone cell */
+.tc-mile {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 23px 18px 20px;
+  border-bottom: 1px solid #c8bfbb;
+  border-right: 1px solid #c8bfbb;
+  min-height: 135px;
+}
+@media (max-width: 530px) {
+  .tc-mile { min-height: 0; }
+}
+
+/* TC Services — Operating Map: explanatory text below grid */
+.tc-protocol-explanation {
+  max-width: 790px;
+  margin: 38px 0 0;
+}
+
+/* TC Services — Rules 2-col grid → 1-col */
+.tc-rules-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  margin-top: 34px;
+  align-items: start;
+}
+@media (max-width: 700px) {
+  .tc-rules-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.tc-capacity-text { max-width: 650px; }
+@media (max-width: 700px) { .tc-capacity-text { max-width: 100%; } }
+
+/* CloseAdmin — The Suite section */
+.ca-suite-wrap { padding-top: 115px; padding-bottom: 115px; }
+.ca-suite-two-col { display: grid; grid-template-columns: 1fr 1.2fr; gap: 70px; align-items: start; }
+@media (max-width: 768px) {
+  .ca-suite-wrap { padding-top: 80px; padding-bottom: 80px; }
+  .ca-suite-two-col { grid-template-columns: 1fr; gap: 48px; }
+}
+
+/* CloseAdmin — Suite ivory redesign (Operating Map visual language) */
+.ca-suite-intro-cols {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 8%;
+  align-items: start;
+}
+.ca-module-grid-ivory {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #c8bfbb;
+  border-left: 1px solid #c8bfbb;
+}
+.ca-module-cell-ivory {
+  padding: 26px 22px;
+  border-bottom: 1px solid #c8bfbb;
+  border-right: 1px solid #c8bfbb;
+  min-height: 160px;
+}
+@media (max-width: 800px) {
+  .ca-suite-intro-cols    { grid-template-columns: 1fr; gap: 20px; }
+  .ca-module-grid-ivory   { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 500px) {
+  .ca-module-grid-ivory   { grid-template-columns: 1fr; }
+  .ca-module-cell-ivory   { min-height: 0; }
+}
+
+/* TC Services — Field Notes 3-col article grid → 2-col → 1-col */
+.tc-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 32px;
+}
+@media (max-width: 700px) {
+  .tc-articles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tc-articles-grid a {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
+@media (max-width: 440px) {
+  .tc-articles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* TC Services hero — credibility note row */
+.tc-hero-note {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+@media (max-width: 500px) {
+  .tc-hero-note { gap: 9px; }
+  .tc-hero-note span + span { padding-left: 10px !important; }
+}
+
+.tc-h2-nowrap { white-space: nowrap; }
+@media (max-width: 700px) { .tc-h2-nowrap { white-space: normal; } }
+
+/* TC Services hero — hide old pillars + rule on mobile */
 @media (max-width: 768px) {
   .tc-hero-pillars { display: none !important; }
   .tc-hero-rule    { display: none !important; }
@@ -961,24 +1436,21 @@ html.cinema [class*="bottom-6"][class*="right-6"] {
   }
 }
 
-/* Snarkletter subscribe section — collapse min-height and left-align content on mobile */
+/* Snarkletter subscribe section — natural height, responsive padding */
 @media (max-width: 768px) {
   .snark-subscribe-section {
     justify-content: flex-start !important;
     min-height:      0 !important;
     height:          auto !important;
   }
-  /* High-specificity rule: same as cinema (0,2,2) but later in file → wins on cascade */
-  html.cinema section.snark-subscribe-section {
-    padding-top:    72px !important;
-    padding-bottom: 72px !important;
-  }
-  /* Content block — horizontal padding so form/text share one edge */
+  /* Content block — padding here is immune to cinema CSS */
   .snark-subscribe-content {
-    width:         100% !important;
-    box-sizing:    border-box !important;
-    padding-left:  clamp(24px, 6vw, 48px) !important;
-    padding-right: clamp(24px, 6vw, 48px) !important;
+    width:          100% !important;
+    box-sizing:     border-box !important;
+    padding-top:    90px !important;
+    padding-bottom: 90px !important;
+    padding-left:   clamp(24px, 6vw, 48px) !important;
+    padding-right:  clamp(24px, 6vw, 48px) !important;
   }
 }
 
@@ -1004,6 +1476,22 @@ html.cinema [class*="bottom-6"][class*="right-6"] {
   }
   .about-img-col {
     height: 45vh !important;
+  }
+}
+
+/* PCloseAdmin homepage section */
+.ca-hp-container-pad {
+  padding-top:    120px;
+  padding-bottom: 120px;
+}
+@media (max-width: 767px) {
+  .ca-hp-container-pad {
+    padding-top:    72px;
+    padding-bottom: 72px;
+  }
+  .ca-hp-portrait {
+    right:  -2% !important;
+    height: clamp(220px, 52vw, 320px) !important;
   }
 }
 
@@ -1098,21 +1586,22 @@ img {
 @media (max-width: 768px) {
   .footer-cols {
     grid-template-columns: 1fr !important;
-    gap: 40px !important;
-    /* Mobile: no sidebar, so normal edge padding is fine */
-    padding: 48px clamp(20px, 5vw, 40px) !important;
+    gap: 32px !important;
+    padding: 44px clamp(20px, 5vw, 40px) 36px !important;
   }
   .footer-bottom-row {
     flex-direction: column !important;
     align-items: flex-start !important;
-    gap: 6px !important;
-    padding-left: clamp(20px, 5vw, 40px) !important;
-    padding-right: clamp(20px, 5vw, 40px) !important;
+    gap: 4px !important;
+    padding-left:   clamp(20px, 5vw, 40px) !important;
+    padding-right:  clamp(20px, 5vw, 40px) !important;
+    padding-top:    12px !important;
+    padding-bottom: 12px !important;
   }
   .footer-disclaimer {
-    padding-left: clamp(20px, 5vw, 40px) !important;
-    padding-right: clamp(20px, 5vw, 40px) !important;
-    padding-bottom: 56px !important;
+    padding-left:   clamp(20px, 5vw, 40px) !important;
+    padding-right:  clamp(20px, 5vw, 40px) !important;
+    padding-bottom: 36px !important;
   }
 }
 
@@ -1194,11 +1683,17 @@ img {
   .cinema-cursor { display: none !important; }
 }
 
-/* ── P7 CTA — restore content padding on mobile (cinema CSS strips it) */
+/* ── Final CTA — padding (ID beats html.cinema section[data-panel] !important) */
+.homepage-root #final-cta {
+  padding-top:    180px !important;
+  padding-bottom: 180px !important;
+}
 @media (max-width: 768px) {
-  [data-panel="9"] > div {
-    padding-left:  clamp(24px, 6vw, 48px) !important;
-    padding-right: clamp(24px, 6vw, 48px) !important;
+  .homepage-root #final-cta {
+    padding-top:    100px !important;
+    padding-bottom: 100px !important;
+    padding-left:   clamp(24px, 6vw, 48px) !important;
+    padding-right:  clamp(24px, 6vw, 48px) !important;
   }
 }
 
@@ -1211,30 +1706,11 @@ img {
   }
 }
 
-/* About horizontal scroll cards — mobile layout fixes */
+/* About horizontal scroll cards — mobile counter position */
 @media (max-width: 768px) {
-  /* Content block: clear the absolutely-positioned labels at the top and
-     prevent ghost-number overlap at the bottom */
-  .about-card-content {
-    padding-top:    88px !important;  /* clears section-label (top:48px) + h2 breathing room */
-    padding-bottom: 48px !important;  /* clears ghost-number area at bottom */
-    padding-left:   6% !important;
-    padding-right:  6% !important;
-    justify-content: flex-start !important;
-    height: auto !important;
-  }
-  /* Ghost number: hide on mobile — 6rem at narrow viewport overlaps body text */
-  .about-ghost-num {
-    display: none !important;
-  }
-  /* Counter: tighten right margin for 375px viewports */
   .about-card-counter {
     right: 20px !important;
     top:   20px !important;
-  }
-  /* Section label: anchor it closer to the top so padding-top clearance is consistent */
-  .about-section-label {
-    top: 48px !important;
   }
 }
 
@@ -1257,22 +1733,16 @@ img {
   }
 }
 
-/* About "If This Resonates" CTA — mobile overflow + spacing fix */
+/* About CTA — natural height, responsive padding (immune to cinema CSS) */
 @media (max-width: 768px) {
-  /* Breathing room at the top — content was flush against section edge */
-  .about-cta-section {
-    padding-top:    60px !important;
-    padding-bottom: 60px !important;
-    height:         auto !important;
-    min-height:     85vh !important;
-  }
-
-  /* Give content div a fixed width so children respect horizontal padding.
-     Without this, the flex child sizes to intrinsic content width and the
-     long quoted string overflows the section's 6% padding on each side.  */
+  /* Content block — padding here is immune to cinema section[data-panel] zeroing */
   .about-cta-content {
-    width:      100% !important;
-    box-sizing: border-box !important;
+    width:          100% !important;
+    box-sizing:     border-box !important;
+    padding-top:    90px !important;
+    padding-bottom: 90px !important;
+    padding-left:   clamp(24px, 6vw, 48px) !important;
+    padding-right:  clamp(24px, 6vw, 48px) !important;
   }
 
   /* Paragraph containing the quoted text — constrain to container,
@@ -1355,11 +1825,11 @@ img {
   }
 }
 
-/* CloseAdmin CTA section — remove fixed height on mobile */
+/* CloseAdmin CTA section — natural height, responsive padding */
 @media (max-width: 768px) {
   .ca-cta-section {
-    height:    auto !important;
-    min-height: 0 !important;
+    padding-top:    90px !important;
+    padding-bottom: 90px !important;
   }
   /* High-specificity rule: overrides cinema padding:0 (same specificity, later in file wins) */
   html.cinema section.ca-cta-section {
@@ -1369,8 +1839,8 @@ img {
   .ca-cta-content {
     width:          100% !important;
     box-sizing:     border-box !important;
-    padding-top:    64px !important;
-    padding-bottom: 64px !important;
+    padding-top:    90px !important;
+    padding-bottom: 90px !important;
     padding-left:   clamp(24px, 6vw, 48px) !important;
     padding-right:  clamp(24px, 6vw, 48px) !important;
   }
@@ -1397,18 +1867,44 @@ img {
   .legal-nobody { display: none !important; }
 }
 
-/* ── About ExperienceTimeline — mobile layout ───────────────────────────────
-   Desktop: two-column flex. Mobile: stack left col above timeline entries.   */
+/* ── About CTA button — typography (immune to cinema section[data-panel] zeroing) */
+.about-cta-btn {
+  font-family:    var(--font-ibm-plex-mono);
+  font-size:      10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding:        16px 44px;
+  display:        inline-block;
+}
+
+/* ── About ExperienceTimeline — 4-column bordered grid ──────────────────── */
+.about-timeline-grid {
+  display:               grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top:            1px solid #c8bfbb;
+  border-left:           1px solid #c8bfbb;
+}
+
+.about-timeline-cell {
+  border-bottom: 1px solid #c8bfbb;
+  border-right:  1px solid #c8bfbb;
+  padding:       28px 24px;
+}
+
+/* ── About ExperienceTimeline — responsive grid + section padding ────────── */
+@media (max-width: 1024px) {
+  .about-timeline-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
   .about-experience-inner {
-    flex-direction: column !important;
-    gap:            48px !important;
-    padding-top:    64px !important;
-    padding-bottom: 64px !important;
+    padding-top:    80px !important;
+    padding-bottom: 80px !important;
   }
-  .about-experience-left {
-    flex:      unset !important;
-    max-width: 100% !important;
+  .about-timeline-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1436,11 +1932,17 @@ img {
   }
 }
 
-/* ── PSearchSection — mobile padding ─────────────────────────────────────
-   16% padding on 375px = 60px per side → only 255px of content. Drop to 6%.  */
+/* ── PSearchSection — padding (ID beats html.cinema section[data-panel] !important) */
+.homepage-root #plainly {
+  padding-top:    210px !important;
+  padding-bottom: 210px !important;
+  min-height:     0     !important;
+}
 @media (max-width: 768px) {
-  .search-section-pad {
-    padding-left:  6% !important;
-    padding-right: 6% !important;
+  .homepage-root #plainly {
+    padding-top:    88px !important;
+    padding-bottom: 88px !important;
+    padding-left:   6%   !important;
+    padding-right:  6%   !important;
   }
 }

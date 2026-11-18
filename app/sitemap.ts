@@ -8,9 +8,8 @@ export const revalidate = 3600
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://aylenmontenegro.com'
 
-  // ── Published articles ─────────────────────────────────────────────────────
-  // getAllArticles() already excludes drafts in production.
-  // Use the actual publication/update date from frontmatter.
+  // getAllArticles() already excludes drafts and future-scheduled articles
+  // in production. TC Resources articles are now native Field Notes articles.
   const articleEntries: MetadataRoute.Sitemap = getAllArticles().map(article => ({
     url:             `${baseUrl}/field-notes/${article.slug}`,
     lastModified:    new Date(article.updatedAt ?? article.publishedAt),

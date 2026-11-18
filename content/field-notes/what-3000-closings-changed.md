@@ -34,15 +34,15 @@ Eventually, I became the only person in an office of roughly 600 with a direct l
 
 Was I young? Absolutely.
 
-Was I going to let that stop me? Cry me a river.
+Was I going to let that stop me? Absolutely not.
 
 Back then, there was no Instagram to help you look important. No professionally edited videos announcing that you were crushing it. No personal branding consultant to explain which shade of beige communicated authority.
 
-You had a reputation, a production record, and people who could tell you apart from someone who was just very good at talking.
+You had a reputation, a production record and people who could tell you apart from someone who was just very good at talking.
 
 It wasn't a perfect industry. Far from it. But it was considerably harder to confuse visibility with competence.
 
-Today, I watch agents spend extraordinary amounts of energy managing the appearance of their business. The photography is beautiful. The branding is immaculate. The Instagram profile looks like it belongs to a luxury resort in the Maldives.
+Today, an agent can have beautiful photography, immaculate branding and an Instagram profile that looks like it belongs to a luxury resort in the Maldives.
 
 And then someone asks for the contract's effective date.
 
@@ -60,11 +60,11 @@ Because getting a contract signed is one accomplishment. Getting everyone to the
 
 And the second part has very little interest in how successful you look.
 
-It requires people to read things. Respond to questions. Make decisions. Follow up. Recognize problems before they become emergencies. Know when something requires the attention of a broker, lender, attorney or title company.
+It requires people to read things, respond to questions, make decisions and follow up. They have to recognize problems before they become emergencies and know when something requires the attention of a broker, lender, attorney or title company.
 
 A surprising amount of professional competence consists of doing very ordinary things consistently well.
 
-The best agents I've worked with aren't necessarily the loudest, the busiest or the ones with the most impressive online presence.
+The best agents I've worked with aren't necessarily the loudest or the busiest.
 
 They're the ones who know what's happening in their transactions.
 
@@ -78,11 +78,9 @@ Experience should make you more careful, not more casual.
 
 ## The client isn't in the room
 
-Here's something I wish more sellers understood.
+When a client hires you, they're trusting you to represent them in conversations they'll probably never hear.
 
-When you hire an agent, you're trusting that person to represent you in conversations you'll probably never hear.
-
-With the buyer's agent. The lender. The title company. The attorney. The association. The people trying to solve whatever happened between the contract being signed and the closing date.
+With the other agent. The lender. The title company. The attorney. The association. The people trying to solve whatever happened between the contract being signed and the closing date.
 
 And I've read emails that made me stop and think: *Would you say that to your client?*
 
@@ -100,15 +98,17 @@ Come on now.
 
 Professionalism isn't a performance reserved for the people paying you. It's how you behave when the people paying you aren't watching.
 
-Your clients might never know that someone spent three days trying to reach you. They might never see the unnecessary argument you started, the information you failed to provide, or the number of people who had to work around you to keep the transaction moving.
+Your clients might never know that someone spent three days trying to reach you. They might never see the unnecessary argument you started, the information you failed to provide or the number of people who had to work around you to keep the transaction moving.
 
-On a good day, everyone involved quietly does the heavy lifting, the closing happens, and the client goes home happy.
+And there are plenty of people doing that work. The lender trying to clear another condition, the title officer resolving a problem with ownership, the assistant gathering documents and the transaction coordinator making sure somebody notices what's still missing.
+
+Most of them won't appear in the closing photograph.
+
+On a good day, everyone involved quietly does the heavy lifting, the closing happens and the client goes home happy.
 
 On a bad day, a solvable problem becomes an expensive one because someone was unavailable when a decision needed to be made.
 
-Sometimes the agent finally resurfaces at 8 p.m., fresh from a productive afternoon filming content, wondering why nobody is answering.
-
-Well, Janet, the rest of the transaction also contains human beings. Some of them have gone home.
+The client may never know which version of the afternoon took place.
 
 ## Three thousand transactions start looking like patterns
 
@@ -150,41 +150,13 @@ Because a good agent doesn't prevent every problem. That would be impossible.
 
 A good agent prevents one problem from becoming five.
 
-## The people doing the work are often invisible
+When that work is done well, the client barely notices it. A smooth closing is supposed to feel uneventful. The trouble starts when the agent forgets it took work.
 
-There's another pattern I've noticed.
+I've met agents who understand that a transaction is a group of professionals working toward the same result. I've also met agents who treat everyone around them as a supporting character in the extraordinary motion picture of their own success.
 
-When a transaction closes smoothly, people tend to remember the person who sold them the property.
+The people on the other side of the transaction remember which one you were.
 
-Fair enough. That's an important relationship.
-
-But they rarely see the lender who spent three days resolving a condition, the title officer who caught a discrepancy, the assistant who followed up six times, or the transaction manager who recognized that something was about to become a problem.
-
-And that's how a successful closing should feel to the client.
-
-The work is supposed to produce a reliable outcome, not a dramatic story about everything that nearly went wrong.
-
-The problem begins when the people benefiting from that work forget it exists.
-
-I've met agents who understand that a transaction is a collection of professionals working toward the same result.
-
-I've also met agents who treat everyone around them as a supporting character in the extraordinary motion picture of their own success.
-
-The first group tends to build relationships people want to maintain.
-
-The second group eventually discovers that being technically successful doesn't necessarily make you pleasant—or easy—to do business with.
-
-And the people on the other side of the transaction remember.
-
-They remember who answered.
-
-Who followed through.
-
-Who took responsibility.
-
-Who made the work unnecessarily difficult.
-
-Your reputation is being built in conversations you aren't part of.
+They remember who answered, who followed through, who took responsibility and who made the work unnecessarily difficult.
 
 ## What I respect now
 
@@ -196,7 +168,7 @@ Twenty-two years later, my definition has changed.
 
 I respect the person who knows what they're doing and doesn't need everyone to know it.
 
-The professional who can explain a complicated situation without making the client feel stupid. The agent who acknowledges a mistake and corrects it. The person who asks a question instead of pretending to know the answer.
+I respect the professional who can explain a complicated situation without making the client feel stupid, the agent who acknowledges a mistake and corrects it and the person who asks a question instead of pretending to know the answer.
 
 I respect people who understand that their responsibilities don't end where someone else's job begins.
 
@@ -206,20 +178,10 @@ Not because they never have problems.
 
 Because they know what to do when problems appear.
 
-Social media has made it easier than ever to look established, successful and in demand. There are talented agents who use it brilliantly, and I have no objection to good marketing.
-
-But a beautiful brand can't negotiate an extension, explain a contract or make an unanswered email disappear.
+There are talented agents who market themselves brilliantly, and I have no objection to good marketing. But a beautiful brand can't negotiate an extension, explain a contract or make an unanswered email disappear.
 
 And no amount of production value changes what happens when somebody needs you to make a decision.
 
-After 3,000 closings, I've become much less interested in who looks important.
+At eighteen, I thought the people who looked important were the ones who knew what they were doing.
 
-I'm interested in who understands the assignment.
-
-Because one deal can feel random.
-
-Three thousand deals start looking like patterns.
-
-And the people who consistently get good outcomes tend to have something in common.
-
-They do the work when nobody is watching.
+Three thousand closings later, I've learned that the people who know what they're doing rarely need to announce it.

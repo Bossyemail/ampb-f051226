@@ -1,6 +1,6 @@
 declare global {
   interface Window {
-    gtag?: (...args: unknown[]) => void
+    gtag: (...args: unknown[]) => void
   }
 }
 
@@ -17,10 +17,26 @@ function analyticsConsented(): boolean {
 
 export function trackEvent(
   name: string,
-  params?: Record<string, string | number | boolean>
+  paramsOrCategory?: Record<string, string | number | boolean> | string,
+  label?: string,
+  value?: number
 ): void {
   if (typeof window === 'undefined') return
   if (!window.gtag) return
   if (!analyticsConsented()) return
-  window.gtag('event', name, params ?? {})
+
+  let params: Record<string, string | number | boolean> = {}
+  if (typeof paramsOrCategory === 'object' && paramsOrCategory !== null) {
+    params = paramsOrCategory
+  } else if (typeof paramsOrCategory === 'string') {
+    params.event_category = paramsOrCategory
+    if (label !== undefined) params.event_label = label
+    if (value !== undefined) params.value = value
+  }
+
+  window.gtag('event', name, params)
+}
+
+export function trackEmailCapture(source: string): void {
+  trackEvent('email_capture', { source })
 }

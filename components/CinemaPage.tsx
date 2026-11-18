@@ -26,14 +26,14 @@ import type { ArticleMeta } from '@/lib/field-notes'
 gsap.registerPlugin(ScrollTrigger)
 
 const BG = [
-  '#363231', // 0  P1 Intro
-  '#114B4D', // 1  PService
-  '#363231', // 2  PExperience
-  '#363231', // 3  P7 Testimonials
-  '#363231', // 4  P8 About
-  '#8B5E3C', // 5  PCloseAdmin
-  '#363231', // 6  PFieldNotes
-  '#363231', // 7  PSnarkletter
+  '#151219', // 0  P1 Intro
+  '#151219', // 1  PService
+  '#eee9e3', // 2  PExperience
+  '#302d2c', // 3  P7 Testimonials
+  '#eee9e3', // 4  P8 About
+  '#eee9e3', // 5  PFieldNotes
+  '#151219', // 6  PCloseAdmin
+  '#eee9e3', // 7  PSnarkletter
   '#302d2c', // 8  PSearchSection / Plainly
   '#114B4D', // 9  P7 CTA
 ]
@@ -119,8 +119,8 @@ export default function CinemaPage({ articles }: Props) {
         <PExperience />
         <P7Testimonials />
         <P8About />
-        <PCloseAdmin />
         <PFieldNotes articles={articles} />
+        <PCloseAdmin />
         <PSnarkletter />
         <PSearchSection />
         <P8CTA />

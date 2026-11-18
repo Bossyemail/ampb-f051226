@@ -141,7 +141,7 @@ export async function POST(req: NextRequest) {
     await resend.emails.send({
       from:    'TC Intake <noreply@aylenmontenegro.com>',
       to,
-      replyTo: email as string,
+      reply_to: email as string,
       subject: `New TC Intake: ${firstName} ${lastName}`,
       html:    buildEmail(data),
     })

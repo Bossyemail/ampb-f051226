@@ -12,30 +12,31 @@
   flex-shrink: 0;
 }
 .eyebrowText {
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
+  font-size: 10px;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--greige);
+  color: var(--teal);
 }
 
 .heading {
-  font-family: var(--font-cormorant), serif;
-  font-style: italic;
-  font-weight: 600;
-  font-size: 34px;
-  line-height: 1.3;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   margin-bottom: 24px;
   color: var(--black);
 }
 
 .introCopy p {
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 12px;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-size: 15px;
+  font-weight: 400;
   color: var(--black);
-  opacity: 0.85;
-  margin-bottom: 10px;
-  line-height: 1.55;
+  margin-bottom: 12px;
+  line-height: 1.75;
 }
 
 .expectBox {
@@ -45,9 +46,9 @@
   margin: 40px 0;
 }
 .expectTitle {
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
+  font-size: 10px;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--teal);
   margin-bottom: 16px;
@@ -57,11 +58,12 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 13.5px;
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
+  font-size: 12px;
+  letter-spacing: 0.06em;
   color: var(--black);
 }
-.expectArrow { color: var(--teal-mid); font-size: 12px; }
+.expectArrow { color: var(--teal); opacity: 0.5; font-size: 11px; }
 .stepFinal { color: var(--teal); font-weight: 500; }
 
 .noteLine {
@@ -81,10 +83,10 @@
   margin: 0 0 48px;
 }
 .rateTitle {
-  font-family: var(--font-cormorant), serif;
-  font-style: italic;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-style: normal;
   font-weight: 600;
-  font-size: 20px;
+  font-size: 15px;
   color: var(--teal);
   margin-bottom: 12px;
 }
@@ -95,21 +97,21 @@
   align-items: baseline;
   padding: 7px 0;
   border-bottom: 1px solid var(--lavender);
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 13.5px;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-size: 14px;
 }
 .rateRow:last-of-type { border-bottom: none; }
-.rateTier { color: var(--black); opacity: 0.8; }
-.ratePrice { color: var(--teal); font-weight: 500; }
+.rateTier { color: var(--black); font-weight: 400; }
+.ratePrice { color: var(--teal); font-weight: 600; }
 .rateFoot {
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--lavender);
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 12px;
-  color: var(--greige);
-  letter-spacing: 0.02em;
-  line-height: 1.5;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(54, 50, 49, 0.7);
+  line-height: 1.6;
   text-align: center;
 }
 
@@ -119,12 +121,12 @@
 
 .subLabel {
   display: block;
-  font-family: var(--font-dm-mono), monospace;
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
   font-size: 10px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--greige);
-  margin-bottom: 4px;
+  color: rgba(54, 50, 49, 0.65);
+  margin-bottom: 6px;
 }
 
 .textInput {
@@ -132,15 +134,16 @@
   background: transparent;
   border: none;
   border-bottom: 1.5px solid var(--greige);
-  font-family: var(--font-dm-mono), monospace;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
   font-size: 15px;
+  font-weight: 400;
   color: var(--black);
   padding: 6px 0;
   outline: none;
   transition: border-color 0.2s ease;
 }
 .textInput:focus { border-bottom-color: var(--teal); }
-.textInput::placeholder { color: var(--lavender); }
+.textInput::placeholder { color: rgba(54, 50, 49, 0.35); }
 
 .formSection {
   margin: 60px 0 8px;
@@ -151,10 +154,10 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 14px;
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--teal);
   margin-bottom: 8px;
@@ -169,30 +172,33 @@
 
 .qBlock { display: flex; gap: 20px; margin-bottom: 36px; }
 .qNum {
-  font-family: var(--font-cormorant), serif;
-  font-style: italic;
-  font-weight: 600;
-  font-size: 34px;
-  color: var(--teal-mid);
-  line-height: 1;
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--teal);
+  line-height: 1.4;
   flex-shrink: 0;
   width: 44px;
+  padding-top: 2px;
 }
 .qContent { flex: 1; min-width: 0; }
 .qTitle {
-  font-family: var(--font-cormorant), serif;
-  font-size: 20px;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-size: 15px;
   font-weight: 600;
+  font-style: normal;
   color: var(--black);
   margin-bottom: 14px;
-  line-height: 1.25;
+  line-height: 1.5;
 }
 
 .qSelectNote {
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 11px;
-  color: var(--greige);
-  letter-spacing: 0.04em;
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
+  font-size: 10px;
+  color: rgba(54, 50, 49, 0.5);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   margin: -8px 0 14px;
 }
@@ -206,25 +212,26 @@
   cursor: pointer;
   transition: border-color 0.2s ease;
 }
-.option:hover { border-bottom-color: var(--teal-mid); }
+.option:hover { border-bottom-color: var(--teal); }
 .optionInput { accent-color: var(--teal); width: 15px; height: 15px; flex-shrink: 0; cursor: pointer; }
 .optionLabel {
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 13px;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-size: 14px;
+  font-weight: 400;
   color: var(--black);
   cursor: pointer;
   flex: 1;
-  line-height: 1.4;
-  opacity: 0.85;
+  line-height: 1.5;
 }
 
 .subgroup { margin-bottom: 18px; }
 .subgroup:last-of-type { margin-bottom: 0; }
 .subgroupTitle {
-  font-family: var(--font-cormorant), serif;
-  font-style: italic;
-  font-size: 14px;
-  color: var(--teal-mid);
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--teal);
   margin-bottom: 4px;
 }
 
@@ -235,25 +242,26 @@
   background: transparent;
   border: none;
   border-bottom: 1.5px solid var(--greige);
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 14px;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-size: 15px;
+  font-weight: 400;
   color: var(--black);
   padding: 10px 0;
   resize: vertical;
   min-height: 90px;
-  line-height: 1.6;
+  line-height: 1.7;
   outline: none;
   transition: border-color 0.2s ease;
 }
 .textarea:focus { border-bottom-color: var(--teal); }
-.textarea::placeholder { color: var(--lavender); }
+.textarea::placeholder { color: rgba(54, 50, 49, 0.35); }
 
 .optionalTag {
-  font-family: var(--font-dm-mono), monospace;
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
   font-size: 10px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--greige);
+  color: rgba(54, 50, 49, 0.5);
   margin-bottom: 14px;
 }
 
@@ -264,20 +272,20 @@
   border-left: 3px solid var(--cognac);
 }
 .preSubmitTitle {
-  font-family: var(--font-cormorant), serif;
-  font-style: italic;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-style: normal;
   font-weight: 600;
-  font-size: 21px;
+  font-size: 17px;
   color: var(--teal);
   margin-bottom: 16px;
 }
 .preSubmit p {
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 13.5px;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-size: 14px;
+  font-weight: 400;
   color: var(--black);
-  opacity: 0.85;
   margin-bottom: 14px;
-  line-height: 1.65;
+  line-height: 1.75;
 }
 .preSubmit p:last-of-type { margin-bottom: 0; }
 
@@ -297,22 +305,22 @@
   cursor: pointer;
 }
 .consentLabel {
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 13px;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-size: 14px;
+  font-weight: 400;
   color: var(--black);
-  opacity: 0.9;
-  line-height: 1.5;
+  line-height: 1.6;
   cursor: pointer;
 }
 
 .submitBtn {
   background: var(--teal);
   color: var(--cream);
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
+  font-size: 11px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  padding: 16px 40px;
+  padding: 18px 40px;
   border: none;
   cursor: pointer;
   width: 100%;
@@ -323,20 +331,21 @@
 .submitBtn:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .errorMsg {
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 12px;
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
+  font-size: 11px;
   color: #c0392b;
   margin-top: 16px;
   text-align: center;
+  letter-spacing: 0.04em;
 }
 
 .footnote {
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 11px;
-  color: var(--greige);
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
+  font-size: 10px;
+  color: rgba(54, 50, 49, 0.55);
   text-align: center;
   margin-top: 20px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 
 .success {
@@ -344,24 +353,25 @@
   padding: 48px 0;
 }
 .successTitle {
-  font-family: var(--font-cormorant), serif;
-  font-style: italic;
-  font-size: 36px;
-  font-weight: 600;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: -0.02em;
   color: var(--teal);
   margin-bottom: 20px;
 }
 .successBody {
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 13px;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-size: 15px;
+  font-weight: 400;
   color: var(--black);
   line-height: 1.75;
-  opacity: 0.85;
   max-width: 420px;
   margin: 0 auto;
 }
 
 @media (max-width: 560px) {
   .nameRow, .contactRow { flex-direction: column; gap: 0; }
-  .heading { font-size: 28px; }
+  .heading { font-size: 26px; }
 }

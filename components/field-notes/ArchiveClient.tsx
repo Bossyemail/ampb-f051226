@@ -311,7 +311,19 @@ export default function ArchiveClient({ articles }: { articles: ArticleMeta[] })
   const isFiltering   = activeSection !== null || query.trim().length > 0
   const lead          = articles[0]
   const rowArticles   = articles.slice(1, 4)
-  const latestDate    = articles[0]?.publishedAt
+
+  const [today, setToday] = useState('')
+
+  useEffect(() => {
+    const d = new Date()
+    setToday(d.toLocaleDateString('en-US', {
+      weekday: 'long',
+      year:    'numeric',
+      month:   'long',
+      day:     'numeric',
+      timeZone: 'America/New_York',
+    }).toUpperCase())
+  }, [])
 
   const editorPicks = useMemo(() => {
     return EDITOR_PICK_SLUGS
@@ -324,31 +336,16 @@ export default function ArchiveClient({ articles }: { articles: ArticleMeta[] })
     setQuery('')
   }
 
-  function formatMastheadDate(iso: string): string {
-    const [year, month, day] = iso.split('-').map(Number)
-    return new Date(year, month - 1, day).toLocaleDateString('en-US', {
-      weekday: 'long',
-      year:    'numeric',
-      month:   'long',
-      day:     'numeric',
-    })
-  }
-
   return (
     <>
       {/* ── Masthead ──────────────────────────────────────────────── */}
       <header className="fn-masthead" role="banner">
-        {latestDate && (
-          <p className="fn-masthead-date">{formatMastheadDate(latestDate)}</p>
-        )}
-
-        <p className="fn-masthead-byline">Aylen Montenegro / An Editorial Journal</p>
-
         <h1 className="fn-pub-title">Field Notes</h1>
 
-        <hr className="fn-masthead-rule" aria-hidden="true" />
-
-        <p className="fn-masthead-tag">Real Estate · Business · Human Nature</p>
+        <div className="fn-masthead-meta">
+          <p className="fn-masthead-byline">Aylen Montenegro / An Editorial Journal</p>
+          {today && <p className="fn-masthead-date" aria-label={`Today's date: ${today}`}>{today}</p>}
+        </div>
 
         {/* Section nav with inline search toggle — single band */}
         <nav className="fn-section-nav" aria-label="Browse by section">

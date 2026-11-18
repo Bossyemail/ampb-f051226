@@ -4,37 +4,48 @@ import { createPortal } from 'react-dom'
 import TCIntakeForm from './TCIntakeForm'
 import modalStyles from './TCIntakeModal.module.css'
 
-const LINKS = [
-  { label: 'TC Services',     href: '/tc-services'  },
-  { label: 'CloseAdmin',      href: '/closeadmin'   },
-  { label: 'Client Reviews',  href: '#reviews'      },
-  { label: 'Field Notes',     href: '/field-notes'  },
-  { label: 'About',           href: '/about'        },
+/* Five links shown inline on desktop */
+const DESKTOP_LINKS = [
+  { label: 'TC Services',  href: '/tc-services'  },
+  { label: 'CloseAdmin',   href: '/closeadmin'   },
+  { label: 'Snarkletter',  href: '/snarkletter'  },
+  { label: 'Field Notes',  href: '/field-notes'  },
+  { label: 'About',        href: '/about'        },
 ]
 
+/* Dropdown always shows all five */
+const DROPDOWN_LINKS = DESKTOP_LINKS
+
 export default function CinemaNav() {
-  const [isMobile, setIsMobile]   = useState(false)
   const [menuOpen, setMenuOpen]   = useState(false)
   const [modalOpen, setModalOpen] = useState(false)
   const [mounted, setMounted]     = useState(false)
 
-  // Focus management: track the triggering element; ref to the close button
+  const menuPinnedRef = useRef(false)
+  const isPointerRef  = useRef(false)
+  const headerRef     = useRef<HTMLDivElement>(null)
+
+  // Focus management for TC modal
   const lastFocusRef  = useRef<HTMLElement | null>(null)
   const modalCloseRef = useRef<HTMLButtonElement>(null)
 
-  useEffect(() => setMounted(true), [])
-
-  // Allow external components (hero CTA, final CTA) to open this modal via custom event.
   useEffect(() => {
-    const handleOpen = () => {
+    setMounted(true)
+    isPointerRef.current =
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  }, [])
+
+  // External open-tc-intake event (fired by hero CTA etc.)
+  useEffect(() => {
+    const handle = () => {
       lastFocusRef.current = document.activeElement as HTMLElement
       setModalOpen(true)
     }
-    window.addEventListener('open-tc-intake', handleOpen)
-    return () => window.removeEventListener('open-tc-intake', handleOpen)
+    window.addEventListener('open-tc-intake', handle)
+    return () => window.removeEventListener('open-tc-intake', handle)
   }, [])
 
-  // Focus close button when modal opens; restore focus to trigger when it closes.
+  // Focus close button on open; restore on close
   useEffect(() => {
     if (modalOpen) {
       modalCloseRef.current?.focus()
@@ -44,206 +55,240 @@ export default function CinemaNav() {
     }
   }, [modalOpen])
 
-  // Escape key closes the modal
+  // Escape closes modal
   useEffect(() => {
     if (!modalOpen) return
-    const handle = (e: KeyboardEvent) => { if (e.key === 'Escape') setModalOpen(false) }
-    window.addEventListener('keydown', handle)
-    return () => window.removeEventListener('keydown', handle)
+    const h = (e: KeyboardEvent) => { if (e.key === 'Escape') setModalOpen(false) }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
   }, [modalOpen])
 
-  // Focus trap: cycle Tab/Shift+Tab within the dialog while the modal is open.
+  // Focus trap inside modal
   useEffect(() => {
     if (!modalOpen) return
-
-    const trapFocus = (e: KeyboardEvent) => {
+    const trap = (e: KeyboardEvent) => {
       if (e.key !== 'Tab') return
-
       const panel = document.querySelector<HTMLElement>('[role="dialog"]')
       if (!panel) return
-
       const focusable = Array.from(
         panel.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), ' +
-          'select:not([disabled]), textarea:not([disabled]), ' +
-          '[tabindex]:not([tabindex="-1"])'
+          'button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),' +
+          'textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
         )
       ).filter(el => el.offsetParent !== null)
-
-      if (focusable.length === 0) return
-
-      const first = focusable[0]
-      const last  = focusable[focusable.length - 1]
-
-      if (e.shiftKey) {
-        if (document.activeElement === first) { e.preventDefault(); last.focus() }
-      } else {
-        if (document.activeElement === last)  { e.preventDefault(); first.focus() }
-      }
+      if (!focusable.length) return
+      const first = focusable[0], last = focusable[focusable.length - 1]
+      if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus() } }
+      else            { if (document.activeElement === last)  { e.preventDefault(); first.focus() } }
     }
-
-    window.addEventListener('keydown', trapFocus)
-    return () => window.removeEventListener('keydown', trapFocus)
+    window.addEventListener('keydown', trap)
+    return () => window.removeEventListener('keydown', trap)
   }, [modalOpen])
 
+  // Body scroll lock when modal open
   useEffect(() => {
     document.body.style.overflow = modalOpen ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
   }, [modalOpen])
 
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 900)
-    check()
-    window.addEventListener('resize', check)
-    return () => window.removeEventListener('resize', check)
-  }, [])
-
+  // Escape closes dropdown
   useEffect(() => {
     if (!menuOpen) return
-    const handle = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false) }
-    window.addEventListener('keydown', handle)
-    return () => window.removeEventListener('keydown', handle)
+    const h = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { menuPinnedRef.current = false; setMenuOpen(false) }
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
   }, [menuOpen])
+
+  // Click outside header closes dropdown
+  useEffect(() => {
+    const h = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        menuPinnedRef.current = false
+        setMenuOpen(false)
+      }
+    }
+    document.addEventListener('click', h)
+    return () => document.removeEventListener('click', h)
+  }, [])
+
+  const openModal = (trigger: HTMLElement) => {
+    lastFocusRef.current = trigger
+    menuPinnedRef.current = false
+    setMenuOpen(false)
+    setModalOpen(true)
+  }
+
+  const handleToggleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation()
+    const next = !menuPinnedRef.current
+    menuPinnedRef.current = next
+    setMenuOpen(next)
+  }
+
+  const handleToggleMouseEnter = () => {
+    if (isPointerRef.current) setMenuOpen(true)
+  }
+
+  const handleHeaderMouseLeave = () => {
+    if (isPointerRef.current && !menuPinnedRef.current) setMenuOpen(false)
+  }
+
+  const closeDropdown = () => {
+    menuPinnedRef.current = false
+    setMenuOpen(false)
+  }
 
   return (
     <>
-      {/* Gradient scrim — keeps hero text legible behind the pill */}
+      {/* Gradient scrim — keeps hero text legible */}
       <div style={{
         position:      'fixed',
-        top:           0,
-        left:          0,
-        right:         0,
-        height:        '110px',
-        background:    'linear-gradient(to bottom, rgba(20,18,17,0.55) 0%, transparent 100%)',
+        top:           0, left: 0, right: 0,
+        height:        '140px',
+        background:    'linear-gradient(to bottom, rgba(21,18,25,0.65) 0%, transparent 100%)',
         zIndex:        499,
         pointerEvents: 'none',
       }} />
 
-      {/* ── Pill nav ── */}
-      <nav
-        className="cinema-nav"
-        aria-label="Main navigation"
+      {/* Fixed header shell */}
+      <div
+        ref={headerRef}
+        onMouseLeave={handleHeaderMouseLeave}
         style={{
-          position:        'fixed',
-          top:             '18px',
-          left:            '50%',
-          transform:       'translateX(-50%)',
-          zIndex:          500,
-          display:         'flex',
-          alignItems:      'center',
-          gap:             '4px',
-          background:      'rgba(17,75,77,0.82)',
-          backdropFilter:  'blur(18px)',
-          WebkitBackdropFilter: 'blur(18px)',
-          borderRadius:    '9999px',
-          padding:         isMobile ? '0 8px 0 20px' : '0 6px 0 24px',
-          height:          '48px',
-          boxShadow:       '0 2px 24px rgba(0,0,0,0.28)',
-          border:          '0.5px solid rgba(239,235,226,0.12)',
-          whiteSpace:      'nowrap',
+          position: 'fixed',
+          top:      0, left: 0, right: 0,
+          zIndex:   500,
+          padding:  '14px 30px 0',
         }}
       >
-        {/* Logo */}
-        <a
-          href="/"
+        {/* ── Pill nav ── */}
+        <nav
+          aria-label="Main navigation"
           style={{
-            fontFamily:     'var(--font-ibm-plex-mono, var(--font-dm-mono))',
-            fontSize:       '11px',
-            fontWeight:     500,
-            color:          'var(--cream)',
-            letterSpacing:  '0.18em',
-            textTransform:  'uppercase',
-            textDecoration: 'none',
-            flexShrink:     0,
-            marginRight:    isMobile ? '0' : '8px',
+            maxWidth:            '1200px',
+            margin:              '0 auto',
+            display:             'flex',
+            alignItems:          'center',
+            justifyContent:      'space-between',
+            gap:                 '16px',
+            background:          'rgba(17,75,77,0.95)',
+            backdropFilter:      'blur(20px)',
+            WebkitBackdropFilter:'blur(20px)',
+            borderRadius:        '9999px',
+            padding:             '0 28px 0 36px',
+            height:              '52px',
+            border:              '1px solid rgba(255,255,255,0.18)',
+            boxShadow:           '0 8px 32px rgba(0,0,0,0.35)',
           }}
         >
-          AM
-        </a>
-
-        {isMobile ? (
-          /* Mobile: hamburger */
-          <button
-            onClick={() => setMenuOpen(true)}
-            aria-label="Open menu"
-            style={{
-              background:     'none',
-              border:         'none',
-              color:          'var(--cream)',
-              fontSize:       '22px',
-              cursor:         'pointer',
-              padding:        '0 8px',
-              lineHeight:     1,
-              minWidth:       '44px',
-              height:         '44px',
-              display:        'flex',
-              alignItems:     'center',
-              justifyContent: 'center',
-            }}
+          {/* Logo */}
+          <a
+            href="/"
+            className="hp-nav-link"
+            style={{ color: '#f4f0eb', fontSize: '12px', fontWeight: 600, letterSpacing: '0.2em', flexShrink: 0 }}
           >
-            ☰
-          </button>
-        ) : (
-          /* Desktop: links + CTA */
-          <>
-            {LINKS.map(link => (
+            AYLEN MONTENEGRO
+          </a>
+
+          {/* Desktop links — hidden below 1024px */}
+          <div
+            className="hp-nav-desktop-links"
+            style={{ gap: '24px', alignItems: 'center', marginLeft: 'auto', marginRight: '16px' }}
+          >
+            {DESKTOP_LINKS.map(l => (
               <a
-                key={link.label}
-                href={link.href}
-                style={{
-                  fontFamily:     'var(--font-ibm-plex-mono, var(--font-dm-mono))',
-                  fontSize:       '10px',
-                  letterSpacing:  '0.14em',
-                  textTransform:  'uppercase',
-                  color:          'rgba(239,235,226,0.65)',
-                  textDecoration: 'none',
-                  padding:        '0 14px',
-                  height:         '48px',
-                  display:        'flex',
-                  alignItems:     'center',
-                  transition:     'color 0.2s ease',
-                }}
-                onMouseEnter={e => (e.currentTarget.style.color = 'var(--cream)')}
-                onMouseLeave={e => (e.currentTarget.style.color = 'rgba(239,235,226,0.65)')}
+                key={l.label}
+                href={l.href}
+                className="hp-eyebrow"
+                style={{ color: '#eee9e3', textDecoration: 'none', transition: 'color 0.15s' }}
+                onMouseEnter={e => (e.currentTarget.style.color = '#d9cddd')}
+                onMouseLeave={e => (e.currentTarget.style.color = '#eee9e3')}
               >
-                {link.label}
+                {l.label.toUpperCase()}
               </a>
             ))}
+          </div>
 
+          {/* Right controls */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginLeft: 'auto' }}
+               className="lg:ml-0">
+            {/* Work With Me — hidden on mobile */}
             <button
               type="button"
-              onClick={e => {
-                lastFocusRef.current = e.currentTarget
-                setModalOpen(true)
-              }}
-              style={{
-                fontFamily:    'var(--font-ibm-plex-mono, var(--font-dm-mono))',
-                fontSize:      '10px',
-                letterSpacing: '0.16em',
-                textTransform: 'uppercase',
-                background:    'var(--cream)',
-                color:         'var(--teal)',
-                border:        'none',
-                borderRadius:  '9999px',
-                padding:       '9px 20px',
-                cursor:        'pointer',
-                fontWeight:    500,
-                marginLeft:    '6px',
-                transition:    'background 0.2s ease, color 0.2s ease',
-                flexShrink:    0,
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.background = '#fff'
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.background = 'var(--cream)'
-              }}
+              className="hp-btn-primary hp-btn-primary--sm hp-nav-work-with-me"
+              onClick={e => openModal(e.currentTarget)}
+              style={{ lineHeight: 1 }}
             >
-              Work With Me
+              WORK WITH ME
             </button>
-          </>
+
+            {/* Hamburger */}
+            <button
+              type="button"
+              className="hp-nav-hamburger"
+              aria-expanded={menuOpen}
+              aria-controls="hp-menu-panel"
+              aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+              onClick={handleToggleClick}
+              onMouseEnter={handleToggleMouseEnter}
+              style={{
+                width: '40px', height: '40px',
+                display: 'grid', placeItems: 'center',
+                background: 'none', border: 'none',
+                color: '#eee9e3', cursor: 'pointer',
+                transition: 'opacity 0.15s',
+                flexShrink: 0,
+              }}
+
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h11" />
+              </svg>
+            </button>
+          </div>
+        </nav>
+
+        {/* ── Dropdown panel ── */}
+        {menuOpen && (
+          <div
+            id="hp-menu-panel"
+            style={{
+              maxWidth:            '1450px',
+              margin:              '8px auto 0',
+              background:          'rgba(17,75,77,0.95)',
+              backdropFilter:      'blur(20px)',
+              WebkitBackdropFilter:'blur(20px)',
+              borderRadius:        '26px',
+              padding:             '28px',
+              boxShadow:           '0 8px 32px rgba(0,0,0,0.35)',
+              border:              '1px solid rgba(255,255,255,0.12)',
+            }}
+          >
+            <div style={{
+              display:             'grid',
+              gridTemplateColumns: 'repeat(2, 1fr)',
+              gap:                 '24px 36px',
+            }}>
+              {DROPDOWN_LINKS.map(l => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  onClick={closeDropdown}
+                  className="hp-nav-link"
+                  style={{ color: '#f4f0eb', textDecoration: 'none' }}
+                  onMouseEnter={e => (e.currentTarget.style.color = '#d9cddd')}
+                  onMouseLeave={e => (e.currentTarget.style.color = '#f4f0eb')}
+                >
+                  {l.label.toUpperCase()}
+                </a>
+              ))}
+            </div>
+          </div>
         )}
-      </nav>
+      </div>
 
       {/* TC Intake Modal — all focus-trap / Escape / scroll-lock logic preserved */}
       {mounted && modalOpen && createPortal(
@@ -258,96 +303,13 @@ export default function CinemaNav() {
               onClick={() => setModalOpen(false)}
               className={modalStyles.closeBtn}
               aria-label="Close"
-            >
-              ×
-            </button>
+            >×</button>
             <div className={modalStyles.panelInner}>
               <TCIntakeForm />
             </div>
           </div>
         </div>,
         document.body
-      )}
-
-      {/* Mobile full-screen overlay */}
-      {menuOpen && (
-        <div style={{
-          position:       'fixed',
-          inset:          0,
-          background:     'rgba(17,75,77,0.97)',
-          zIndex:         600,
-          display:        'flex',
-          flexDirection:  'column',
-          alignItems:     'center',
-          justifyContent: 'center',
-          gap:            '12px',
-        }}>
-          <button
-            onClick={() => setMenuOpen(false)}
-            aria-label="Close menu"
-            style={{
-              position:   'absolute',
-              top:        '24px',
-              right:      '28px',
-              background: 'none',
-              border:     'none',
-              color:      'var(--cream)',
-              fontSize:   '22px',
-              cursor:     'pointer',
-              padding:    '8px',
-              lineHeight: 1,
-            }}
-          >
-            ✕
-          </button>
-
-          {LINKS.map(link => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              style={{
-                fontFamily:     'var(--font-cormorant)',
-                fontSize:       '40px',
-                fontWeight:     300,
-                color:          'var(--cream)',
-                textDecoration: 'none',
-                letterSpacing:  '-0.01em',
-                opacity:        0.85,
-                transition:     'opacity 0.2s',
-              }}
-              onMouseEnter={e => (e.currentTarget.style.opacity = '1')}
-              onMouseLeave={e => (e.currentTarget.style.opacity = '0.85')}
-            >
-              {link.label}
-            </a>
-          ))}
-
-          <button
-            type="button"
-            onClick={e => {
-              lastFocusRef.current = e.currentTarget
-              setMenuOpen(false)
-              setModalOpen(true)
-            }}
-            style={{
-              fontFamily:    'var(--font-ibm-plex-mono, var(--font-dm-mono))',
-              fontSize:      '11px',
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              background:    'var(--cream)',
-              color:         'var(--teal)',
-              border:        'none',
-              borderRadius:  '9999px',
-              padding:       '14px 36px',
-              cursor:        'pointer',
-              fontWeight:    500,
-              marginTop:     '16px',
-            }}
-          >
-            Work With Me
-          </button>
-        </div>
       )}
     </>
   )

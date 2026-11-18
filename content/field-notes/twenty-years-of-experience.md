@@ -18,23 +18,13 @@ cta:
   type: snarkletter
 ---
 
-I don't care whether you've had your real estate license for twenty minutes or twenty years. You deserve to be treated with professional respect.
+Experience matters. I've been working in South Florida real estate since 2004, and I know what time in this business can give you: judgment you won't find in a textbook and the ability to see where a transaction is heading before it gets there.
 
-That's the minimum. It shouldn't require a credential check.
+But time only turns into experience if something gets learned along the way.
 
-I've worked with newer agents who were organized, diligent, punctual, and remarkably good at recognizing what they didn't know. They asked questions, followed through, paid attention, and took their responsibilities seriously.
+Twenty years in a business can mean twenty years of development. It can also mean repeating the same habits for twenty years, with increasing confidence that nobody should question them.
 
-I've also worked with experienced agents who made an otherwise ordinary transaction feel like a competitive endurance event.
-
-Which raises a question I've been thinking about for some time: when did years in the industry become an acceptable substitute for professional behavior?
-
-Experience matters. Of course it does. I've been working in South Florida real estate since 2004, and I know that time spent doing this work can develop judgment you won't find in a textbook.
-
-But experience is only useful when something has been learned from it.
-
-Twenty years in a business doesn't automatically mean twenty years of development. Sometimes it means repeating the same habits for twenty years, with increasing confidence that nobody should question them.
-
-## The Industry Has Changed. Your Anniversary Hasn't Stopped It.
+From the outside, those two look identical. Same license date, same bio, sometimes the same confidence. You find out which one you're dealing with the first time something changes.
 
 Every industry has people who remember how things used to be done. Real estate has a particularly dedicated collection of them.
 
@@ -44,64 +34,42 @@ You know the conversation.
 
 Congratulations. That still doesn't answer the question about the missing document.
 
-Or my personal favorite:
+Or my personal favorite: *"That's not how we've ever done it."*
 
-*"That's not how we've ever done it."*
-
-That might be true. It might also be completely irrelevant.
-
-Contracts evolve. Disclosure requirements change. Brokerage procedures change. Technology changes. What was standard practice ten years ago may no longer be appropriate today.
-
-When a new requirement takes effect, pointing to your license anniversary doesn't make it disappear.
+That might be true. It might also be completely irrelevant. Contracts get revised. Disclosure requirements change. Brokerage procedures change. Technology changes. Something that was standard practice ten years ago may not be acceptable today, and a license anniversary doesn't make a new requirement go away.
 
 I didn't invent the requirement, Janet. I'm just asking for the paperwork.
 
-There's nothing wrong with preferring familiar processes or questioning whether a new procedure is useful. There is a problem when refusing to adapt becomes part of your professional identity.
+Questioning whether a new procedure is useful is fine. Some of them deserve questioning. The problem starts when refusing to adapt becomes part of someone's professional identity, because everyone else still has to finish the transaction.
 
-Because other people still have to finish the transaction.
+I have enormous respect for anyone who can say, "I'm not familiar with that. Can you walk me through it?"
 
-## Confidence and Competence Aren't the Same Thing
+That sentence saves time. It turns a possible argument into a two-minute clarification.
 
-I have considerable respect for people who can say, "I'm not familiar with that. Can you explain it?"
+The alternative is the person who treats every unfamiliar request as a personal attack on their résumé. Now the two-minute clarification requires several emails, a phone call and, somehow, an audience. All because someone needed a document.
 
-That sentence saves time.
+What I've noticed is that newer agents often ask more questions precisely because they know they're still learning. They don't feel pressure to perform expertise they haven't built yet. Some experienced professionals seem to believe that admitting a gap would undo everything they've accomplished.
 
-It creates an opportunity to clarify the issue, identify the correct process, and move forward.
+I think it works the other way. The longer you've been in a field, the more comfortable you should be with not knowing everything. That isn't a threat to your expertise. It's how you keep it current.
 
-Compare that with the person who responds to every unfamiliar request as though their professional reputation has been personally attacked. Suddenly, what could have been a two-minute clarification requires multiple emails, phone calls, and an audience.
+## The standard applies to me too
 
-All because somebody needed a document.
+Which brings me to the uncomfortable part of writing this, as someone whose bio starts with 2004 and a closing count.
 
-One of the patterns I've noticed is that some newer professionals are more comfortable asking questions precisely because they understand they're still learning. They don't necessarily feel pressure to perform expertise they haven't acquired.
+If years don't prove anything on their own, they don't prove anything for me either. My time in this business only matters if I'm still noticing what's changed, still willing to be corrected and still able to say "I don't know, let me check" without feeling diminished by it.
 
-Some experienced professionals, on the other hand, seem to believe acknowledging a gap in their knowledge would undermine everything they've accomplished.
+The day my answer to a new requirement is "that's not how we've ever done it," my closing count becomes trivia.
 
-I think the opposite is true.
+I've worked with newer agents who were organized, punctual and remarkably good at recognizing what they didn't know. They asked questions, followed through and took the responsibility seriously. I've also worked with veterans who made an ordinary transaction feel like a competitive endurance event.
 
-The longer you've worked in a field, the more comfortable you should become with the fact that you will never know everything.
+Everyone deserves professional respect, whether they've been licensed for twenty minutes or twenty years. Experience doesn't make someone more entitled to it, and inexperience doesn't make someone less deserving of it.
 
-That's not a threat to your expertise. It's part of maintaining it.
+But nobody earns the right to make everyone else's work harder, no matter how long they've been here.
 
-## Professionalism Isn't a Seniority Benefit
-
-Respect should work in both directions.
-
-A new agent doesn't deserve to be dismissed because they're new. A veteran doesn't deserve to be treated poorly simply because their methods seem outdated. Both deserve straightforward communication, accurate information, and a reasonable opportunity to do their jobs.
-
-But nobody earns the right to make everybody else's work unnecessarily difficult.
-
-Experience may explain why someone has certain expectations. It doesn't excuse refusing to respond, withholding information, talking down to colleagues, or turning routine requests into arguments about who has been in the business longer.
-
-And professionalism isn't measured by how often you remind other people of your accomplishments.
-
-It's visible in how you handle questions, corrections, disagreements, and situations where you don't have an immediate answer.
-
-After years of managing transactions, I've come to value something more than an impressive professional biography: the ability to work through a problem without creating three new ones.
-
-Give me the newer agent who takes responsibility, follows through, and wants to learn over the seasoned professional who believes their tenure entitles them to make everyone miserable.
+Give me the newer agent who takes responsibility, follows through and wants to learn over the seasoned professional who believes tenure entitles them to make everyone miserable.
 
 Every time.
 
-Because the number of years you've been working tells me how long you've been here.
+The number of years you've been working tells me how long you've been here.
 
 How you work tells me what you've learned.

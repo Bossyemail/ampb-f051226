@@ -361,10 +361,10 @@ export default function TCIntakeForm() {
             <RadioOption name="q5" value="varies"          label="My process varies depending on the transaction."                                                                  checked={data.q5 === 'varies'}          onChange={() => setRadio('q5', 'varies')}          />
             <RadioOption name="q5" value="needs-info"      label="I'm not familiar with these submission requirements and would like more information."                              checked={data.q5 === 'needs-info'}      onChange={() => setRadio('q5', 'needs-info')}      />
             <p style={{
-              fontFamily:  'var(--font-dm-mono), monospace',
-              fontSize:    '11.5px',
-              color:       'var(--greige)',
-              lineHeight:  1.65,
+              fontFamily:  'var(--font-ibm-plex-mono, "IBM Plex Mono", monospace)',
+              fontSize:    '11px',
+              color:       'rgba(54, 50, 49, 0.65)',
+              lineHeight:  1.7,
               margin:      '16px 0 0 0',
               paddingTop:  '14px',
               borderTop:   '1px solid var(--lavender)',
@@ -454,7 +454,7 @@ export default function TCIntakeForm() {
       <p className={styles.footnote}>If it looks like we may be a good fit, I&rsquo;ll reach out with the next step.</p>
       <p className={styles.footnote} style={{ marginTop: '8px', opacity: 0.6 }}>
         Your information is used only to evaluate fit and respond to your inquiry. We do not sell or share your data.{' '}
-        <a href="/privacy" style={{ color: '#5f9ea0', textDecoration: 'none' }}>Privacy Policy</a>.
+        <a href="/privacy" style={{ color: 'var(--teal)', textDecoration: 'none' }}>Privacy Policy</a>.
       </p>
     </form>
   )

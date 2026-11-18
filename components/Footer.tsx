@@ -2,15 +2,15 @@
 
 export default function Footer({ hideSocial, easterEgg }: { hideSocial?: boolean; easterEgg?: boolean } = {}) {
   const linkBase: React.CSSProperties = {
-    display: 'block', fontFamily: 'var(--font-dm-mono)', fontSize: '12px',
-    color: 'rgba(239,235,226,0.5)', textDecoration: 'none', marginBottom: '12px', transition: 'color 0.2s',
+    display: 'block', fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '12px',
+    color: 'rgba(239,235,226,0.55)', textDecoration: 'none', marginBottom: '9px', transition: 'color 0.2s',
   }
   const colHead: React.CSSProperties = {
-    display: 'block', fontFamily: 'var(--font-dm-mono)', fontSize: '9px',
-    letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--cognac)', marginBottom: '20px',
+    display: 'block', fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '9px',
+    letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--cognac)', marginBottom: '14px',
   }
   const hIn  = (e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.color = 'var(--cream)' }
-  const hOut = (e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.color = 'rgba(239,235,226,0.5)' }
+  const hOut = (e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.color = 'rgba(239,235,226,0.55)' }
 
   return (
     <footer style={{ background: '#2a2827', position: 'relative' }}>
@@ -35,7 +35,7 @@ export default function Footer({ hideSocial, easterEgg }: { hideSocial?: boolean
           Nobody
         </div>
         <div style={{
-          fontFamily:    'var(--font-dm-mono)',
+          fontFamily:    'var(--font-ibm-plex-mono)',
           fontSize:      '9px',
           letterSpacing: '0.16em',
           textTransform: 'uppercase',
@@ -45,17 +45,15 @@ export default function Footer({ hideSocial, easterEgg }: { hideSocial?: boolean
           reads this
         </div>
       </div>}
-      <div className="footer-cols" style={{ padding: '64px 64px 64px 80px', display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr', gap: '8%' }}>
+
+      <div className="footer-cols" style={{ padding: '56px 64px 44px 80px', display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr', gap: '8%' }}>
         <div>
-          <div style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--cream)', marginBottom: '16px' }}>Aylen Montenegro</div>
-          <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '12px', fontWeight: 300, lineHeight: 1.7, color: 'rgba(239,235,226,0.60)', maxWidth: '280px', margin: '0 0 16px 0' }}>
-            Aylen Montenegro — transaction coordination and operational software for South Florida real estate.
+          <div style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--cream)', marginBottom: '14px' }}>Aylen Montenegro</div>
+          <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '12px', fontWeight: 400, lineHeight: 1.65, color: 'rgba(239,235,226,0.60)', maxWidth: '280px', margin: '0 0 10px 0' }}>
+            Transaction coordination and operational software for South Florida real estate.
           </p>
-          <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '11px', fontWeight: 300, lineHeight: 1.7, color: 'rgba(239,235,226,0.55)', maxWidth: '280px', margin: '0 0 28px 0' }}>
-            Miami, Florida. Serving Miami-Dade, Broward, and Palm Beach.
-          </p>
-          <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '11px', fontWeight: 300, lineHeight: 1.7, color: 'rgba(239,235,226,0.55)', maxWidth: '280px', margin: '0 0 28px 0' }}>
-            The operational spine for real estate professionals closing real volume.
+          <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '11px', fontWeight: 400, lineHeight: 1.65, color: 'rgba(239,235,226,0.45)', maxWidth: '280px', margin: '0' }}>
+            Serving Miami-Dade, Broward, and Palm Beach.
           </p>
         </div>
         <div>
@@ -83,12 +81,14 @@ export default function Footer({ hideSocial, easterEgg }: { hideSocial?: boolean
           ))}
         </div>
       </div>
-      <div className="footer-bottom-row" style={{ borderTop: '0.5px solid rgba(239,235,226,0.08)', padding: '24px 64px 24px 80px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-        <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '9px', color: 'rgba(239,235,226,0.2)' }}>© {new Date().getFullYear()} Aylen Montenegro. All rights reserved.</span>
-        <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '9px', color: 'rgba(239,235,226,0.2)' }}>Built in Miami. Engineered for every closing table in Florida.</span>
+
+      <div className="footer-bottom-row" style={{ borderTop: '0.5px solid rgba(239,235,226,0.08)', padding: '14px 64px 14px 80px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+        <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '12px', color: 'rgba(239,235,226,0.45)' }}>© {new Date().getFullYear()} Aylen Montenegro. All rights reserved.</span>
+        <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '12px', color: 'rgba(239,235,226,0.45)' }}>Built in Miami. Engineered for every closing table in Florida.</span>
       </div>
-      <div className="footer-disclaimer" style={{ padding: '0 64px 72px 80px' }}>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', lineHeight: 1.7, color: 'rgba(239,235,226,0.25)', maxWidth: '800px', margin: '24px 0 0 0' }}>
+
+      <div className="footer-disclaimer" style={{ padding: '0 64px 32px 80px' }}>
+        <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', lineHeight: 1.7, color: 'rgba(239,235,226,0.32)', maxWidth: '900px', margin: '14px 0 0 0' }}>
           Information on this website is provided for general educational and operational purposes and does not constitute legal, tax, financial, brokerage, or professional advice. Users should confirm transaction-specific requirements with their broker, attorney, title professional, lender, or other appropriate adviser.
         </p>
       </div>

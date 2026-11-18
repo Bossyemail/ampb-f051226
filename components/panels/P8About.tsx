@@ -88,8 +88,21 @@ export default function P8About() {
         background:          '#363231',
         overflow:            'hidden',
         marginTop:           '-2px',
+        position:            'relative',
       }}
     >
+      {/* Full-width top fade — covers entire section width to blend from Reviews (#302d2c) */}
+      <div style={{
+        position:      'absolute',
+        top:           0,
+        left:          0,
+        right:         0,
+        height:        '220px',
+        background:    'linear-gradient(to bottom, #302d2c 0%, rgba(54,50,49,0.55) 45%, transparent 100%)',
+        zIndex:        10,
+        pointerEvents: 'none',
+      }} />
+
       {/* LEFT — image */}
       <div className="about-img-col" style={{ position: 'relative', overflow: 'hidden' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -108,17 +121,7 @@ export default function P8About() {
         {/* Photo protection overlay */}
         <div className="img-protect-overlay" style={{ zIndex: 2 }} />
 
-        {/* Top fade — image emerges from shared background */}
-        <div style={{
-          position:   'absolute',
-          top:        0,
-          left:       0,
-          right:      0,
-          height:     '250px',
-          background: 'linear-gradient(to bottom, #363231 0%, transparent 100%)',
-          zIndex:     3,
-          pointerEvents: 'none',
-        }} />
+        {/* Top fade handled by section-level overlay above */}
 
         {/* Left edge blend */}
         <div style={{
@@ -127,7 +130,7 @@ export default function P8About() {
           left:       0,
           bottom:     0,
           width:      '120px',
-          background: 'linear-gradient(to right, #363231 0%, transparent 100%)',
+          background: 'linear-gradient(to right, #302d2c 0%, transparent 100%)',
           zIndex:     3,
           pointerEvents: 'none',
         }} />
@@ -172,15 +175,15 @@ export default function P8About() {
           marginBottom: '28px',
           opacity:      0,
         }}>
-          <div style={{ width: '24px', height: '0.5px', background: 'var(--cognac)', flexShrink: 0 }} />
+          <div style={{ width: '32px', height: '1px', background: '#BCAFAF', flexShrink: 0 }} />
           <span style={{
-            fontFamily:    'var(--font-dm-mono)',
+            fontFamily:    'var(--font-ibm-plex-mono, var(--font-dm-mono), monospace)',
             fontSize:      '10px',
             letterSpacing: '0.22em',
             textTransform: 'uppercase',
-            color:         'var(--cognac)',
+            color:         '#BCAFAF',
           }}>
-            The person behind it
+            04 — About Aylen
           </span>
         </div>
 
@@ -189,47 +192,48 @@ export default function P8About() {
           <span style={{ overflow: 'hidden', display: 'block' }}>
             <span ref={line1Ref} style={{
               display:       'block',
-              fontFamily:    'var(--font-cormorant)',
-              fontSize:      'clamp(36px, 4vw, 52px)',
-              fontWeight:    400,
-              color:         'var(--cream)',
+              fontFamily:    'var(--font-manrope, sans-serif)',
+              fontSize:      'clamp(34px, 4vw, 48px)',
+              fontWeight:    700,
+              letterSpacing: '-0.06em',
+              color:         '#eee9e3',
               transform:     'translateY(105%)',
             }}>
-              I&apos;m not a consultant.
-            </span>
-          </span>
-          <span style={{ overflow: 'hidden', display: 'block' }}>
-            <span ref={line2Ref} style={{
-              display:       'block',
-              fontFamily:    'var(--font-cormorant)',
-              fontSize:      'clamp(36px, 4vw, 52px)',
-              fontWeight:    400,
-              color:         'var(--cream)',
-              transform:     'translateY(105%)',
-            }}>
-              I&apos;m a builder{' '}
-              <em style={{ color: 'var(--teal-mid)' }}>in the trenches.</em>
+              There&apos;s a person behind the process.
             </span>
           </span>
         </h2>
+        <p style={{ overflow: 'hidden', margin: '24px 0 0 0' }}>
+          <span ref={line2Ref} style={{
+            display:    'block',
+            fontFamily: 'var(--font-manrope, sans-serif)',
+            fontSize:   'clamp(17px, 1.5vw, 19px)',
+            fontWeight: 500,
+            color:      '#BEB8B3',
+            transform:  'translateY(105%)',
+          }}>
+            And an entire career behind the protocols.
+          </span>
+        </p>
 
         {/* Body copy */}
-        <div style={{ marginTop: '28px' }}>
+        <div style={{ marginTop: '32px' }}>
           {[
-            "20+ years managing real transactions — not hypotheticals. When the same problems showed up over and over, I stopped firefighting and started building systems that prevent the fires.",
-            "Now I do both: running TC services for South Florida's top agents and building the SaaS tools I always wished existed.",
-            "Based in Miami. Still in the files every day.",
+            "When we work together, you won't get a call center, a ticket number or an app that sends reminders without context. You get me, on every file, every single time.",
+            "Call, text or email, whichever works best for you.",
+            "I read the contract, I know your file, and I know the people working on it, from the lender to title to the agent on the other side.",
+            "Every protocol I use was earned on a real closing.",
           ].map((text, i) => (
             <p
               key={i}
               ref={el => { paraRefs.current[i] = el }}
               style={{
-                fontFamily: 'var(--font-dm-mono)',
+                fontFamily: 'var(--font-manrope, sans-serif)',
                 fontSize:   '15px',
-                fontWeight: 300,
-                lineHeight: 1.85,
-                color:      'var(--greige)',
-                margin:     i < 2 ? '0 0 1.4em 0' : '0',
+                fontWeight: 400,
+                lineHeight: 2,
+                color:      'rgba(238,233,227,0.65)',
+                margin:     i < 3 ? '0 0 20px 0' : '0',
                 opacity:    0,
               }}
             >
@@ -238,46 +242,24 @@ export default function P8About() {
           ))}
         </div>
 
-        {/* CTAs */}
-        <div className="about-cta-row" style={{ display: 'flex', gap: '16px', marginTop: '44px', flexWrap: 'wrap' }}>
-          <a href="/about" className="btn-teal" style={{
-            fontFamily:    'var(--font-dm-mono)',
-            fontSize:      '10px',
-            letterSpacing: '0.16em',
-            textTransform: 'uppercase',
-            padding:       '16px 36px',
-            display:       'inline-block',
-            flexShrink:    0,
-          }}>
-            Read my story
-          </a>
-          <a href="/field-notes" className="btn-outline" style={{
-            fontFamily:    'var(--font-dm-mono)',
-            fontSize:      '10px',
-            letterSpacing: '0.16em',
-            textTransform: 'uppercase',
-            padding:       '16px 36px',
-            display:       'inline-block',
-            flexShrink:    0,
-          }}>
-            Field Notes
-          </a>
+        {/* CTA — READ MY STORY with underline treatment */}
+        <div style={{ marginTop: '40px', display: 'inline-block' }}>
           <a
-            href="https://instagram.com/aylenbuilds"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-outline"
+            href="/about"
+            className="hp-linkline"
             style={{
-              fontFamily:    'var(--font-dm-mono)',
-              fontSize:      '10px',
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              padding:       '16px 36px',
-              display:       'inline-block',
-              flexShrink:    0,
+              fontFamily:      'var(--font-ibm-plex-mono, var(--font-dm-mono), monospace)',
+              fontSize:        '11px',
+              letterSpacing:   '0.1em',
+              textTransform:   'uppercase',
+              color:           '#eee9e3',
+              paddingBottom:   '8px',
+              borderBottomColor: '#eee9e3',
             }}
+            onMouseEnter={e => { e.currentTarget.style.borderBottomColor = '#BEB8B3' }}
+            onMouseLeave={e => { e.currentTarget.style.borderBottomColor = '#eee9e3' }}
           >
-            Instagram
+            READ MY STORY ↗
           </a>
         </div>
       </div>

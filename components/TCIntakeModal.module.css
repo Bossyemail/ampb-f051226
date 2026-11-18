@@ -39,8 +39,8 @@
   border: 1px solid var(--greige);
   border-radius: 2px;
   color: var(--black);
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 20px;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-size: 18px;
   line-height: 1;
   cursor: pointer;
   display: flex;

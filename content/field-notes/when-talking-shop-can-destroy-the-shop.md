@@ -9,30 +9,28 @@ layout: standard
 section: Communication
 editorialOrder: 1
 deck: "What impressive sounds like to the person hiring you."
-archiveDescription: "I told a prospect I'd already closed about 200 transactions that year. She heard: please take a number. Your estimated wait time is three to five business days."
+archiveDescription: "I told an agent I'd already closed about 200 transactions that year. She heard: please take a number. Your estimated wait time is three to five business days."
 heroImage:
-  src: /images/field-notes-talking-shop.jpg
-  alt: Two professional figures in calm editorial conversation across a table.
+  src: /images/when-talking-shop-can-destroy-the-shop.jpg
+  alt: A black studio microphone on a boom arm in a recording studio, with a second numbered microphone stand blurred in the background.
 archiveImage:
-  src: /images/field-notes-talking-shop.jpg
-  alt: Two professional figures in calm editorial conversation across a table.
+  src: /images/when-talking-shop-can-destroy-the-shop.jpg
+  alt: A black studio microphone on a boom arm in a recording studio, with a second numbered microphone stand blurred in the background.
 pullQuotes:
-  - "Credentials only work if the person hearing them understands what they mean for them."
+  - "Don't make the client translate your credentials into a benefit. Do that part for them."
 cta:
   type: snarkletter
 ---
 
 *The credentials that impress your colleagues might be the very things making your next client nervous.*
 
-I once told a prospective client I'd already closed about 200 transactions that year.
+I once told an agent I'd already closed about 200 transactions that year.
+
+She had never worked with a transaction coordinator before. She was exploring the idea, asking good questions and trying to figure out whether handing off contract-to-close would actually make her life easier.
 
 I thought I was establishing credibility.
 
 She thought I was telling her I had absolutely no time for her.
-
-And you know what?
-
-She wasn't wrong.
 
 In my head, I was saying, *You're in very capable hands. I've done this hundreds of times. I've seen the problems. I know how to handle them.*
 
@@ -40,15 +38,31 @@ Apparently, what she heard was, *Please take a number. Your estimated wait time 
 
 Same conversation. Two completely different interpretations.
 
-That experience taught me something I wish I'd understood much earlier in my career.
+## She was measuring my job with her ruler
 
-**What impresses some people can terrify others.**
+It took me a while to understand what happened, and it wasn't what I assumed.
 
-And nowhere is that more obvious than in an industry where we've become exceptionally good at talking about how successful we are.
+She wasn't doubting my experience. She was doing math. Her math.
 
-## We love talking shop
+For an agent, a transaction is an enormous amount of work: finding the client, showing properties, writing offers, negotiating, holding hands and then everything between contract and closing on top of it. When an agent hears 200 transactions, they picture 200 of those. The reaction is some version of: *I could never close that many deals. I'd have to clone myself.*
 
-Real estate professionals have an entire language dedicated to explaining their importance to one another.
+So if I'm closing 200, when exactly am I going to get to hers?
+
+But contract-to-close is my entire job. I'm not prospecting, showing properties or negotiating offers. I've spent years building systems around exactly this work. At 200 transactions, I wasn't overwhelmed. I had room.
+
+Here I am, managing transactions ten steps from my kitchen, explaining a number that was supposed to reassure her and watching it accomplish the opposite.
+
+Of course, volume doesn't guarantee capacity. Some people are overwhelmed at fifty transactions, while others have built operations that can handle hundreds. The number alone doesn't tell you which one you're hiring.
+
+She was measuring my job with her ruler. By her ruler, 200 sounded impossible.
+
+I'd given her a number and expected her to reach the conclusion I wanted. She reached a different one.
+
+Apparently, competence also needs a publicist.
+
+That conversation changed how I think about something real estate does constantly.
+
+We love talking shop. We have an entire language for explaining our importance to one another.
 
 Fifty million in sales volume.
 
@@ -58,262 +72,84 @@ Top one percent.
 
 Number-one team.
 
-Three hundred units.
-
 Chairman's Platinum Double-Diamond Whatever.
 
 There are more number-one agents in Miami than there are neighborhoods.
 
-And I'm not questioning the accomplishments. Building a successful real estate business takes considerable work, and people deserve recognition for what they've achieved.
+I'm not questioning the accomplishments. Building a real estate business takes considerable work, and people deserve recognition for it.
 
-But here's where we get ourselves into trouble.
+But every one of those numbers gets heard through the listener's lens, not yours.
 
-We're so accustomed to speaking to other industry professionals that we forget the person sitting across the table may have absolutely no idea what those numbers mean.
+The same thing happens when an agent tells a buyer or seller they've closed 72 transactions. Other professionals may hear an impressive production number. The client may hear 72 people competing for the same person's attention.
 
-An agent hears 200 transactions and thinks experience.
-
-A broker hears 200 transactions and thinks production.
-
-A lender hears 200 transactions and might see an opportunity for a valuable professional relationship.
-
-A prospective client hears 200 transactions and wonders whether you'll remember her name.
-
-She isn't necessarily impressed.
-
-She's doing math.
-
-Two hundred clients?
-
-How many people are calling you?
+Seventy-two clients?
 
 Who's answering the phone?
 
 Am I actually going to work with you?
 
-Or am I about to become transaction number 201?
+Or am I about to become number seventy-three?
 
 Perfectly reasonable questions.
 
-We sell volume as proof of competence. The consumer can hear volume as proof of neglect.
+We sell volume as proof of competence. The person hiring us can hear it as proof of neglect.
 
-## Your résumé isn't the client's question
+I've spent more than two decades in South Florida real estate, across lending, title, contracts, operations and transaction management. I've supported thousands of closings.
 
-I've spent more than two decades inside South Florida real estate, working across lending, title, contracts, operations, and transaction management.
+See? I just did it again.
 
-I've supported thousands of closings, and today I manage transactions for producing agents.
+Those credentials mean something to me because I know what it took to earn them. But the person hiring me is trying to figure out whether I can help them, not whether I qualify for an award at an industry luncheon.
 
-Those credentials mean something to me because I know what it takes to acquire them.
+What I should have told that agent wasn't the number. It was what the number meant for her.
 
-But the person hiring me doesn't necessarily understand that world.
+Two hundred transactions meant pattern recognition. I'd seen financing complications, shifting deadlines, missing documents, last-minute surprises and enough unusual situations to fill a reasonably entertaining book. It meant I could spot a problem before it got expensive. And it meant I'd built systems so the work never depended on me remembering everything.
 
-And frankly, why should they?
+In other words, the experience and systems behind that volume were reasons I could give her more reliable attention, not less.
 
-They're trying to determine whether I can help them.
+I didn't say any of that.
 
-Not whether I qualify for an award at an industry luncheon.
+## Looking unavailable is dating advice
 
-When I told that prospective client about my production, I gave her information about myself.
+There's a peculiar belief in professional services that the busier you look, the more people will want to hire you. The packed calendar. The phone that never stops ringing. *Sorry, can't talk, back-to-back appointments.*
 
-I hadn't explained what any of it meant for her.
+That's dating advice. I'm not convinced it's a client-service strategy.
 
-Two hundred transactions meant I'd developed pattern recognition. I'd encountered financing complications, difficult negotiations, shifting deadlines, missing documents, last-minute surprises, and enough unusual situations to fill a reasonably entertaining book.
+Clients want someone experienced and confident. They also want access to the person they're trusting with something that matters. And high production raises a question a lot of professionals forget to answer: *Who am I actually hiring?*
 
-It meant I had experience recognizing problems before they became expensive.
-
-It also meant I'd learned the importance of building systems so the work didn't depend on remembering everything myself.
-
-But I didn't say any of that.
-
-I gave her a number and expected her to reach the conclusion I wanted.
-
-She reached a different one.
-
-**Credentials only work if the person hearing them understands what they mean for them.**
-
-Which seems obvious.
-
-It wasn't obvious to me that day.
-
-## We've been taught that looking unavailable makes us desirable
-
-There is a peculiar belief in professional services that the busier you appear, the more successful people will assume you are.
-
-The calendar is packed.
-
-The phone never stops ringing.
-
-Another closing. Another listing. Another award.
-
-Sorry, can't talk. Back-to-back appointments.
-
-Perhaps somewhere along the way, we decided that being difficult to reach was a form of social proof.
-
-There's a lie in real estate that if you can make yourself look sufficiently unavailable, people will desperately want to hire you.
-
-That's dating advice.
-
-I'm not convinced it's a client-service strategy.
-
-Of course, clients want someone experienced. They want confidence. They want evidence that you're capable of handling an important transaction.
-
-But they also want access to the professional they're trusting with one of the largest financial decisions of their lives.
-
-And high production introduces a question that a lot of professionals forget to answer.
-
-*Who am I actually hiring?*
-
-You?
-
-Your assistant?
-
-Your buyer's agent?
-
-Your showing assistant?
-
-Somebody called Kyle whom I've never met?
+You? Your assistant? Your buyer's agent? Somebody called Kyle whom I've never met?
 
 I hired Beyoncé and somehow I'm on tour with the backup dancers.
 
-Now, there's nothing wrong with having a team. Some of the best-run businesses I've encountered depend on excellent support staff and clearly defined responsibilities.
+There's nothing wrong with having a team. Some of the best-run businesses I know depend on excellent support staff. The problem is when the client discovers the arrangement after they've already committed. A team is reassuring when the client knows who does what and who's accountable. Otherwise, it's just another source of uncertainty.
 
-The problem comes when the client discovers the arrangement after they've already committed.
+This is also why newer agents sometimes win clients away from people with far bigger numbers. Not by pretending to have experience they don't, but by being prepared, listening and following through. There's nothing wrong with being hungry when you're competent. And availability isn't evidence that you're unsuccessful. Sometimes it's the advantage.
 
-A strong team can mean better coverage, faster communication, and more consistent service.
+I'd never tell anyone to hide their experience or apologize for their success. But I've changed how I present it.
 
-But only if the client understands who does what, who remains accountable, and how they can get help when they need it.
-
-Otherwise, the team isn't reassuring.
-
-It's another source of uncertainty.
-
-## Sometimes the less impressive résumé wins
-
-I've watched newer agents do exceptionally well with clients despite competing against professionals who had far more production, larger teams, and better-established names.
-
-Not because the newer agent pretended to have experience they didn't.
-
-Because they were prepared.
-
-They listened.
-
-They answered questions.
-
-They followed through.
-
-They made the person sitting across from them feel like a priority.
-
-There is nothing wrong with being hungry when you're competent.
-
-And availability is not evidence that you're unsuccessful. Sometimes it's your competitive advantage.
-
-I think this gets overlooked because we spend so much time teaching professionals how to establish authority.
-
-Talk about your results.
-
-Mention your awards.
-
-Show your production.
-
-Demonstrate expertise.
-
-Fine.
-
-But while you're busy explaining why you're impressive, someone else might be explaining exactly how they're going to take care of the client.
-
-Guess which conversation is more useful to the person making the decision.
-
-The most successful agent isn't automatically the right agent for every client.
-
-Neither is the newest.
-
-The question is whether the professional's capabilities, service model, and communication style fit what that particular client needs.
-
-A client who wants substantial personal access may prefer a different arrangement from someone who values the infrastructure and coverage of a large team.
-
-Neither preference is irrational.
-
-But neither client should have to guess what they're getting.
-
-## Learn to translate
-
-I still believe accomplishments matter.
-
-I wouldn't tell anyone to hide their experience, apologize for their success, or pretend their production isn't meaningful.
-
-But I've changed how I think about presenting those credentials.
-
-If you've closed a hundred transactions, that isn't just a number.
-
-It may mean you've encountered enough complications to recognize warning signs earlier.
-
-If you've worked in a neighborhood for fifteen years, your value isn't simply that you've been around.
-
-It's that you may understand the local market, properties, relationships, and history beyond what's visible in today's listing data.
-
-If you have a team, the benefit isn't that you've assembled an impressive organizational chart.
-
-It's that your clients may receive better coverage, provided the responsibilities are clear.
-
-If you've built systems, your clients don't need a lecture on your software stack.
-
-They need to understand how those systems help prevent things from getting overlooked.
-
-And if you've managed hundreds of transactions, explain how your business is structured to provide consistent attention rather than assuming the number speaks for itself.
-
-Never make the client translate your credentials into a benefit.
-
-Do that part for them.
-
-There's a simple question I wish I'd asked myself before that conversation years ago.
+There's a simple question I wish I'd asked myself before that conversation:
 
 *Which means for my client… what?*
 
-I've been doing this for twenty years.
+I've been doing this for twenty years. Which means for my client…?
 
-Which means for my client…?
+I've closed two hundred transactions. Which means for my client…?
 
-I've closed two hundred transactions.
+I have a team of ten. Which means for my client…?
 
-Which means for my client…?
+Twenty years might mean you recognize warning signs earlier. Fifteen years in one neighborhood might mean you know the properties, the history and the people in ways today's listing data doesn't show. A team might mean better coverage, if the responsibilities are clear.
 
-I have a team of ten.
+And systems might mean fewer things fall through the cracks, without the client needing a tour of your software stack to understand that.
 
-Which means for my client…?
+If you can't finish the sentence with something that genuinely benefits the person across the table, the credential is about you, not them.
 
-If you can't finish the sentence with something that genuinely benefits the person hiring you, the credential may be more about you than the client.
+Don't make the client translate your credentials into a benefit. Do that part for them.
 
-And that's useful information to have before your next sales appointment.
+I don't remember every prospective client I've spoken with over the years. I remember that one.
 
-## The conversation I remember
+I walked in believing I had an incredibly strong case: experience, production and proof that I knew what I was doing. And without meaning to, I gave her a reason to wonder whether she'd get the attention she needed.
 
-I don't remember every prospective client I've spoken with over the years.
-
-But I remember that one.
-
-Because I walked into the conversation believing I had an incredibly strong argument for why she should hire me.
-
-I had experience.
-
-I had production.
-
-I had proof that I knew what I was doing.
-
-And without intending to, I gave her a reason to question whether she'd receive the attention she needed.
-
-The fact was true.
-
-My interpretation of what it communicated was incomplete.
-
-That's what talking shop can do.
-
-We get comfortable using the language of our industry, surrounded by people who understand our accomplishments, and forget that the person on the other side of the table has a completely different set of concerns.
+The number was true. What it communicated was incomplete.
 
 I thought she was shopping for my résumé.
 
-She was deciding whether I would take care of her.
-
-And if there's one thing I took from that conversation, it's this:
-
-**The most important part of a credential isn't what it says about you. It's what it means for the person trusting you.**
-
-Sometimes the smartest thing you can do with an impressive number is stop talking long enough to explain why it matters.
+She was deciding whether I'd take care of her.

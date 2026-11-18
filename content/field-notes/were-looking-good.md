@@ -19,88 +19,54 @@ cta:
   type: tc-services
 ---
 
-There's a sentence I hear in real estate transactions that tells me almost nothing while somehow managing to sound reassuring.
+There's a sentence in real estate that tells me almost nothing while sounding enormously reassuring.
 
-*"We're looking good."*
+"We're looking good."
 
-Excellent. Looking good at what?
+Wonderful. Looking good at what?
 
-Has underwriting reviewed the file? Have the outstanding conditions been satisfied? Is the appraisal complete? Has the lender issued the required approval? Are we waiting on documentation from the borrower, or has someone simply had a positive feeling about the transaction this morning?
+Has underwriting reviewed the file? Are there outstanding conditions? Is the appraisal back? Are we waiting on documents from the borrower, or did someone just have a positive feeling about the transaction this morning?
 
-Because those are very different situations, and they can all apparently be described as looking good.
+Those are very different situations. Apparently they can all be described as looking good.
 
-After thousands of financed transactions, I've learned that positive language and meaningful information are not necessarily the same thing.
+Optimism is pleasant. It's also very hard to put on a closing calendar.
 
-And optimism, while pleasant, is difficult to put on a closing calendar.
+I understand where it comes from. Buying a property is stressful, agents are trying to keep clients calm, lenders are juggling a lot of files, and nobody enjoys delivering news that might worry someone. Reassurance feels like good service.
 
-## A Feeling Is Not a Milestone
+It stops being good service when it replaces information.
 
-I understand why people want to keep everyone comfortable during a transaction. Buying a property is stressful. Agents need to keep clients informed, lenders are managing numerous moving parts, and nobody enjoys delivering news that might cause concern.
+When I ask where a loan stands, I'm not asking for a read on the team's emotional state. I want to know whether underwriting has reviewed the file, what's outstanding, who's responsible for providing it and when we can reasonably expect the next update. Most importantly, I need to know whether anything could affect a contractual deadline or closing.
 
-But reassurance becomes a problem when it substitutes for information.
+Those questions aren't an accusation. They're what it takes to manage a transaction responsibly.
 
-If I ask where a loan stands, I'm not looking for a general assessment of the team's emotional condition.
+And no, nobody can promise when underwriting will finish. Conditions change, and new ones appear. That's exactly why the update needs to be specific. "We're waiting on underwriting" tells me where the file is. "The file was submitted Tuesday, two conditions remain and we expect another update Thursday" tells me what to do with that information.
 
-I'm looking for something concrete.
+Lenders aren't the only ones who do this. Real estate has an impressive collection of answers that only sound like answers.
 
-Has the file been reviewed? What remains outstanding? Who is responsible for providing it? Is there a realistic timeline for the next approval milestone? And has anything happened that might affect a contractual deadline or the expected closing?
+"Should be fine."
 
-Those questions aren't an accusation. They're the information needed to manage a transaction responsibly.
+"Almost done."
 
-Of course, not every lender can predict exactly when underwriting will finish or guarantee a closing date. Conditions can change, and new issues can appear.
+"We're on it."
 
-That's precisely why accurate status updates matter.
+And my personal favorite: "Received."
 
-There's a meaningful difference between saying, "We're waiting on underwriting," and explaining that the file has been submitted, which conditions remain, and when another update is expected.
+You send an email asking whether the deposit came in, whether the application went out, and whether the buyer signed the outstanding documents. The reply comes back: "Received."
 
-One gives people a general feeling. The other gives them something they can plan around.
+Received what? The email? The questions? A sudden calling from God?
 
-## The Problem With Answers That Sound Like Answers
+We still have three open questions.
 
-This isn't exclusive to lenders.
+The person who sent it usually believes they communicated. They acknowledged the message, they were polite, and they were presumably working on it. But a reply isn't the same as an answer. If the next person has to ask the same question again, the exchange didn't do its job.
 
-Real estate has an impressive collection of responses that sound cooperative without resolving the question.
+This matters more than it seems, because nobody in a transaction has the whole picture by default. The agent is talking to the client. The lender is working through underwriting. Title is doing title. Whoever is managing the file is tracking documents and deadlines across all of them. The full picture only exists if people put it together, one update at a time.
 
-You send an email asking whether the deposit was received, whether the application was submitted, and whether the buyer signed the outstanding documents.
+When those updates are vague, the cost isn't just a few extra emails. People start assuming, and follow-ups multiply. You also lose the ability to tell something that's actually delayed from something that's simply unconfirmed, which is exactly the distinction you need when a deadline is coming.
 
-The reply comes back:
+A useful update doesn't have to be long. It just has to answer one of three questions: what happened, what's left, or when you'll know more. Even "I don't have confirmation yet, I followed up this morning and expect an answer tomorrow" beats a confident statement that everything looks wonderful. It's less cheerful, but it's something I can use.
 
-*"Received."*
+Over the years I've gotten much less interested in how reassuring an update sounds and much more interested in whether I can do anything with it.
 
-Received what? The email? The information? A sudden calling from God?
+When a deadline is close, a positive attitude is appreciated. An answer is better.
 
-We still have three unanswered questions.
-
-And sometimes the person responding genuinely believes they've communicated effectively. They acknowledged the message, offered reassurance, or confirmed they're working on something.
-
-But communication isn't complete simply because someone replied.
-
-The point is to exchange the information necessary for the next person to do their job.
-
-If the next person has to ask the same question again, the exchange probably wasn't as useful as it could have been.
-
-## Clarity Is a Form of Professional Courtesy
-
-A transaction involves people working from different offices, systems, schedules, and professional responsibilities. The agent is communicating with a client. The lender is managing underwriting requirements. The title company is handling its work. The transaction manager is monitoring documentation, deadlines, and the movement of information.
-
-Nobody has the complete picture automatically.
-
-That picture has to be assembled through communication.
-
-And when the answers are vague, the cost isn't limited to a few extra emails. People begin making assumptions. Follow-ups multiply. Risks become harder to evaluate, and the distinction between something that's delayed and something that's simply unconfirmed starts to disappear.
-
-I don't expect every update to come with a detailed report. Sometimes a brief message is perfectly sufficient.
-
-But a useful update should tell the recipient what has happened, what remains, or when they'll know more.
-
-Even "I don't have confirmation yet; I've followed up and expect an answer tomorrow" is more valuable than a confident statement that everything looks wonderful.
-
-At least everyone knows where things stand.
-
-Over the years, I've become less interested in how reassuring a status update sounds and more interested in whether I can do something with the information.
-
-Because when a deadline is approaching, a positive attitude is appreciated.
-
-An actual answer is considerably more useful.
-
-And "we're looking good" is still a weather forecast with no location.
+"We're looking good" is a weather forecast with no location.

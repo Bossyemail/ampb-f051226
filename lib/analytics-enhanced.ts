@@ -27,7 +27,7 @@ interface UserJourney {
 }
 
 interface UserAction {
-  type: 'click' | 'scroll' | 'form_interaction' | 'page_view' | 'exit_intent' | 'hover';
+  type: 'click' | 'scroll' | 'form_interaction' | 'page_view' | 'exit_intent' | 'hover' | 'page_hide' | 'page_show';
   element: string;
   timestamp: number;
   metadata?: Record<string, any>;

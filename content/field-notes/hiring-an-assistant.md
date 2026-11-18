@@ -15,113 +15,61 @@ archiveImage:
   src: /images/field-notes-hiring-an-assistant.jpg
   alt: Minimalist workspace with keyboard, smartphone, mouse and writing tools.
 pullQuotes:
-  - "Follow-up without follow-through is a recipe for disaster."
+  - "Sending the email is the action. Getting the information the transaction needs is the job."
 cta:
   type: article
   slug: twenty-years-of-experience
   title: "Twenty Years of Experience Doesn't Mean Twenty Years of Learning"
 ---
 
-There's a particular kind of optimism that appears when someone decides to hire an assistant.
+There's a particular kind of optimism that shows up when someone decides to hire an assistant.
 
-They're overwhelmed. The inbox is overflowing, the phone keeps ringing, and half the workday disappears answering questions that somehow produce three more questions. So they decide to hire help.
+They're overwhelmed. The inbox is overflowing, the phone keeps ringing and half the day disappears answering questions that somehow produce three more questions. So they hire help. Finally, someone is going to take things off their plate.
 
-Finally, someone is going to take things off their plate.
+There's just one small problem. Nobody has written down what's on the plate, where it goes or what to do with it once it's been picked up.
 
-Except there's one small problem.
+I've seen this play out in real estate often enough to recognize the pattern. An agent hires someone to help with contracts, follow-ups, documents and general organization. The new assistant starts asking questions, reasonable ones by the way. Where are the files? Which documents do we need? Who gets copied? What does "follow up with the lender" actually mean? When does something become urgent?
 
-Nobody has written down what's on the plate, where it belongs, or what to do with it once it's been picked up.
-
-I've seen this play out in real estate operations often enough to recognize the pattern. An agent hires someone to help with contracts, follow-ups, documents, and general organization. The new assistant starts asking questions. Reasonable questions, by the way. Where are the files? Which documents are needed? What exactly does following up with the lender mean? Who should be copied? When does something become urgent?
-
-The agent answers those questions while continuing to manage clients, write offers, handle negotiations, and keep transactions moving. By the end of the first week, they're doing their own work, explaining their own work, and checking whether somebody else completed the work they explained.
+The agent answers those questions in between clients, offers and negotiations. By the end of the first week, they're doing their own work, explaining their own work and checking whether somebody else did the work they explained.
 
 An impressive expansion of responsibilities for someone who was trying to get their time back.
 
-## Task Completion Is Not Agency
+What usually passes for training is a sentence like "just keep an eye on the file," followed by a lot of frustration when the assistant doesn't know what that means.
 
-There's something I wish more business owners understood: completing a task and taking ownership of an outcome are two different things.
+Keep an eye on what? The escrow deposit? The inspection deadline? The financing contingency? The condo application? The missing signature? The lender who hasn't answered since Tuesday?
 
-Someone can send the email, check the box, update the spreadsheet, and mark a task complete without actually moving anything forward.
+"Help me with everything" has the same problem. It sounds generous, but it's a job with no edges. A job with no edges can't be done well by anyone, including the person who created it.
 
-Consider a simple instruction: follow up with the lender.
+I don't expect assistants to arrive knowing how every agent runs their business. Even experienced people need orientation in a new operation. A good assistant can learn your systems, anticipate what you need and eventually take an enormous amount off your day. But they need a system to walk into. Otherwise they're trying to learn an operation that only makes sense inside one person's head.
 
-The assistant sends an email. No response arrives. The task gets marked complete because, technically, the follow-up happened.
+## Sending the Email Is Not the Job
+
+Take a simple instruction: follow up with the lender.
+
+The assistant sends an email. No response. The task gets marked complete, because technically the follow-up happened.
 
 Wonderful. We have successfully sent an email into the universe.
 
-But where is the answer?
+But where's the answer?
 
-**Follow-up without follow-through is a recipe for disaster.**
+Sending the email is the action. Getting the information the transaction needs is the job. Plenty of people can do the first one all day without ever touching the second. They update the spreadsheet, check the box, mark the task done and nothing has moved.
 
-Agency is knowing what needs to happen, when it needs to happen, and what to do next based on the protocols, guidelines, and responsibilities established by the business.
+What you want from an assistant is ownership of the outcome. If the lender doesn't answer, they know whether the next move is another follow-up, a phone call, an escalation or a heads-up to the agent. That doesn't mean improvising or making decisions that belong to someone else. It means moving the work forward on their own, inside clear boundaries.
 
-It means understanding that sending an email is an action, while obtaining the information necessary to move the transaction forward is the objective.
+And here's the catch: those boundaries have to exist before anyone can work inside them. You can't expect someone to know when to escalate if nobody ever decided what counts as an escalation. You can hire someone capable of ownership. You still have to define what they own.
 
-If the lender doesn't respond, the next step might be another follow-up, an escalation, or a status update to the appropriate person. Which action is appropriate should already be addressed in the business's operating procedures.
+Before handing off a recurring task, you need to know what starts it, what information it requires, who owns the decisions and what finished actually looks like. Most importantly, the person taking it over needs to know when to ask for help instead of improvising.
 
-Agency doesn't mean improvising beyond your authority or making decisions that belong to someone else. It means being capable of moving work forward independently **within clearly defined boundaries**.
+That doesn't require a forty-page manual or a software subscription with a dashboard nobody opens. It requires sitting down and thinking about how the work actually gets done.
 
-And that's what eventually gives a business owner their time back.
+It also means accepting that some things don't get handed off at all. Contract decisions, client representation and activities requiring a real estate license stay with the appropriately licensed professional. An assistant can make a transaction run smoother. They can't make the decisions an agent is avoiding.
 
-## Help Requires Something to Work With
+I understand the contradiction. You hire someone because you don't have enough time, and the first thing the new arrangement requires is more of your time. It's frustrating, but avoiding that investment doesn't eliminate the work. It just spreads it across the next several months in the form of interruptions, corrections and conversations you thought you'd already had.
 
-I don't believe assistants are supposed to arrive knowing how every agent runs their business. Even experienced professionals need orientation when they enter a new operation.
+The real return on an assistant usually comes after an upfront investment in training and documentation. That's normal. What isn't normal is expecting independence on day one, providing almost no guidance and then deciding the hire failed.
 
-A good assistant can learn your systems, anticipate needs, organize information, and eventually remove an enormous amount of work from your day.
-
-But they need a system to enter.
-
-What commonly passes for training is an agent saying, "Just keep an eye on the file," followed by considerable frustration when the assistant doesn't know what that means.
-
-Keep an eye on what? The escrow deposit? Inspection deadline? Financing contingency? Condo application? Missing signatures? The lender who hasn't answered since Tuesday?
-
-If you're asking another person to be responsible for something, you have to define the responsibility clearly enough that both of you recognize when it has been fulfilled.
-
-That means identifying where information lives, who makes decisions, how deadlines are recorded, what requires escalation, and what the assistant is actually authorized to do.
-
-Without those distinctions, delegation turns into a continuous series of interruptions.
-
-And the agent eventually concludes that hiring help didn't work.
-
-Sometimes that's true. The person may be unqualified, unreliable, or simply wrong for the role.
-
-But sometimes the assistant was handed an undefined job inside an operation that only made sense to the person who created it.
-
-## There's a Difference Between Delegating and Disappearing
-
-One of the most expensive misunderstandings in business is the belief that assigning a task transfers all responsibility for the outcome.
-
-It doesn't.
-
-The person doing the work needs appropriate authority, information, and a clear standard. The person delegating remains responsible for deciding what success looks like and making sure the arrangement works.
-
-In real estate, that distinction matters because some responsibilities cannot simply be handed to an assistant. Contractual decisions, professional judgment, client representation, and activities requiring a license remain with the appropriately responsible person.
-
-Administrative support can make a transaction run more smoothly. It cannot compensate indefinitely for an agent who refuses to make decisions or communicate clearly.
-
-And when those distinctions are missing, the assistant often becomes the messenger for problems they didn't create and aren't empowered to resolve.
-
-It's an uncomfortable position for everyone involved.
-
-## The Work Before the Work
-
-The real return on hiring assistance often comes after an initial investment in training, documentation, and supervision.
-
-That's normal.
-
-What's not normal is expecting immediate independence while providing almost no guidance, and then deciding the employee failed when the arrangement becomes frustrating.
-
-Before delegating a recurring task, an operator should know what starts it, what information is required, who owns the decision, what completion looks like, and when to escalate rather than improvise.
-
-Those answers don't require a forty-page manual or a software subscription with a dashboard nobody opens. They require some thought about how the work actually gets done.
-
-I've built systems around transaction operations because repeated confusion is expensive. Not always in ways that appear on an invoice. Sometimes the cost is an extra hour of explanation, another missed follow-up, or a client who receives conflicting information because nobody established who was responsible.
-
-The goal of delegation is to create the conditions under which someone else can do good work without requiring your constant intervention.
-
-That takes time, but it also demands clarity.
+Sometimes the hire did fail. Some people are unreliable or simply wrong for the role. But sometimes the assistant was handed an undefined job and blamed for not defining it.
 
 Hiring an assistant can absolutely give you your time back.
 
-You just can't outsource the responsibility of figuring out how your business works.
+You just can't outsource figuring out how your business works.

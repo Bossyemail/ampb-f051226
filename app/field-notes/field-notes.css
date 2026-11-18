@@ -72,34 +72,45 @@
   margin: 0 auto;
 }
 
+/* Metadata row beneath the title: byline left, date right */
+.fn-masthead-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  padding-bottom: 32px;
+  text-align: left;
+}
+
 .fn-masthead-date {
-  font-family: var(--fn-mono);
-  font-size: 11px;
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--fn-ink-soft);
-  margin: 0 0 14px;
+  margin: 0;
+  text-align: right;
 }
 
 .fn-pub-title {
-  font-family: var(--fn-display);
-  font-size: clamp(44px, 5.8vw, 72px);
-  font-weight: 400;
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+  font-size: clamp(48px, 6vw, 76px);
+  font-weight: 700;
   font-style: normal;
   line-height: 1;
   color: var(--fn-ink);
-  margin: 0 0 20px;
-  letter-spacing: -0.02em;
+  margin: 0;
+  letter-spacing: -0.03em;
 }
 
-/* Byline above wordmark: "AYLEN MONTENEGRO / AN EDITORIAL JOURNAL" */
+/* Byline — left side of metadata row */
 .fn-masthead-byline {
-  font-family: var(--fn-mono);
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
   font-size: 10px;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--fn-ink-soft);
-  margin: 0 0 18px;
+  margin: 0;
 }
 
 /* Fine rule beneath wordmark */
@@ -113,7 +124,7 @@
 
 /* Category line beneath rule: "REAL ESTATE · BUSINESS · HUMAN NATURE" */
 .fn-masthead-tag {
-  font-family: var(--fn-mono);
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -131,15 +142,17 @@
   align-items: center;
 }
 
-/* Centered section link list inside the nav band */
+/* Section link list inside the nav band — no wrap, scrolls on overflow */
 .fn-section-links {
   list-style: none;
   margin: 0;
   padding: 0;
   flex: 1;
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   gap: 4px 34px;
 }
 
@@ -158,6 +171,7 @@
   transition: color 0.15s, border-color 0.15s;
   white-space: nowrap;
   line-height: 1;
+  flex-shrink: 0;
 }
 
 .fn-section-btn:hover {
@@ -468,10 +482,10 @@
 
 .fn-band-quote {
   font-family: var(--fn-display);
-  font-size: clamp(24px, 3.4vw, 49px);
+  font-size: clamp(21px, 2.9vw, 42px);
   font-weight: 300;
   font-style: italic;
-  line-height: 1.1;
+  line-height: 1.15;
   color: var(--fn-paper);
   margin: 0;
   padding: 0;
@@ -1514,27 +1528,17 @@
 /* ── 600px: mobile adjustments ───────────────────────────────── */
 
 @media (max-width: 600px) {
-  .fn-pub-title {
-    font-size: clamp(36px, 10.5vw, 72px);
+  .fn-masthead-meta {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    margin-top: 20px;
+    padding-bottom: 24px;
   }
 
-  .fn-masthead-byline {
-    letter-spacing: 0.14em;
-  }
-
-  .fn-masthead-tag {
-    letter-spacing: 0.12em;
-  }
-
-  .fn-section-links {
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .fn-section-btn {
-    flex-shrink: 0;
+  .fn-masthead-date {
+    text-align: center;
   }
 
   .fn-search-input {

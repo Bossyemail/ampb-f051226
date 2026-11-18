@@ -47,3 +47,10 @@ next-env.d.ts
 # Video assets — binary files, managed outside git (two files exceed GitHub 100MB limit)
 public/videos/
 public/hero-bg-3.mp4
+
+# Operational audit and inventory reports — not source code
+AUDIT-publishing-calendar-2026-11-16.md
+WORD-COUNT-INVENTORY-2026-11-16.csv
+
+# Legacy TC Resources — archived outside repo; not routed by application
+content/tc-resources/

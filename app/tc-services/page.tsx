@@ -16,7 +16,7 @@ import modalStyles  from '@/components/TCIntakeModal.module.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-const BG = ['var(--black)', '#114B4D', '#2a2827', '#363231', '#2a2827', '#114B4D', '#2a2827', '#363231']
+const BG = ['var(--black)', '#114B4D', '#2a2827', '#363231', '#2a2827', '#302d2c', '#114B4D', '#2a2827', '#363231']
 
 const PILLARS = [
   { title: 'INDUSTRY SPECIFIC',     sub: 'Florida RE only'       },
@@ -38,17 +38,16 @@ const WHAT_CARDS = [
 ]
 
 const SCOPE_ITEMS = [
-  { num: '01', label: 'DEADLINE CONTROL',    body: "Tracking with proactive reminders." },
-  { num: '02', label: 'DOCUMENT DISCIPLINE', body: "Collection, compliance packaging, audit-ready files." },
-  { num: '03', label: 'AGENT COMMUNICATION', body: "Clear status updates so you're never chasing your own file." },
-  { num: '04', label: 'CONTRACT TO CLOSE',   body: "Both buyer-side and seller-side transactions, from fully executed contract through closing." },
+  { num: '01', label: 'Deadline control',    body: "Tracking with proactive reminders." },
+  { num: '02', label: 'Document discipline', body: "Collection, compliance packaging and audit-ready files." },
+  { num: '03', label: 'Agent communication', body: "Clear status updates so you're never chasing your own file." },
+  { num: '04', label: 'Contract to close',   body: "Buyer and seller-side transactions, from executed contract to closing." },
 ]
 
 // ─── Panel 1 — Hero ───────────────────────────────────────────────────────────
 function P1Hero({ onOpen }: { onOpen: () => void }) {
   const eyebrowRef = useRef<HTMLDivElement>(null)
   const line1Ref   = useRef<HTMLSpanElement>(null)
-  const ruleRef    = useRef<HTMLDivElement>(null)
   const body1Ref   = useRef<HTMLParagraphElement>(null)
   const body2Ref   = useRef<HTMLParagraphElement>(null)
   const ctaRef     = useRef<HTMLDivElement>(null)
@@ -56,7 +55,7 @@ function P1Hero({ onOpen }: { onOpen: () => void }) {
 
   useEffect(() => {
     const line1 = line1Ref.current
-    const fades = [eyebrowRef.current, ruleRef.current, body1Ref.current, body2Ref.current, ctaRef.current, pillarsRef.current]
+    const fades = [eyebrowRef.current, body1Ref.current, body2Ref.current, ctaRef.current, pillarsRef.current]
     if (!line1 || fades.some(e => !e)) return
 
     gsap.set(line1, { y: '110%' })
@@ -64,7 +63,6 @@ function P1Hero({ onOpen }: { onOpen: () => void }) {
 
     gsap.to(line1,              { y: '0%', duration: 0.9, ease: 'cubic-bezier(0.16,1,0.3,1)', delay: 0.2 })
     gsap.to(eyebrowRef.current, { opacity: 1, y: 0, duration: 0.7, delay: 0.5  })
-    gsap.to(ruleRef.current,    { opacity: 1, y: 0, duration: 0.6, delay: 0.85 })
     gsap.to(body1Ref.current,   { opacity: 1, y: 0, duration: 0.7, delay: 0.95 })
     gsap.to(body2Ref.current,   { opacity: 1, y: 0, duration: 0.7, delay: 1.05 })
     gsap.to(ctaRef.current,     { opacity: 1, y: 0, duration: 0.7, delay: 1.15 })
@@ -98,36 +96,36 @@ function P1Hero({ onOpen }: { onOpen: () => void }) {
 
       {/* Scroll indicator */}
       <div style={{ position: 'absolute', bottom: '48px', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', zIndex: 10 }}>
-        <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '9px', letterSpacing: '0.3em', color: 'var(--greige)', textTransform: 'uppercase', opacity: 0.45 }}>Scroll</span>
+        <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '9px', letterSpacing: '0.3em', color: 'var(--greige)', textTransform: 'uppercase', opacity: 0.45 }}>Scroll</span>
         <div className="scroll-line" />
       </div>
 
       {/* Text content */}
-      <div className="hero-text-col-mobile" style={{ position: 'relative', zIndex: 10, width: '44%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingTop: '80px', paddingBottom: '40px', paddingLeft: '6%' }}>
+      <div className="hero-text-col-mobile" style={{ position: 'relative', zIndex: 10, width: '52%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingTop: '80px', paddingBottom: '40px', paddingLeft: '6%' }}>
 
         {/* Eyebrow */}
         <div ref={eyebrowRef} style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-          <div style={{ width: '32px', height: '0.5px', background: 'rgba(239,235,226,0.45)', flexShrink: 0 }} />
-          <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.3em', color: 'rgba(239,235,226,0.65)', textTransform: 'uppercase' }}>TC Services</span>
+          <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+          <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.24em', color: 'var(--greige)', textTransform: 'uppercase' }}>TC Services</span>
         </div>
 
         {/* Headline */}
         <h1 style={{ margin: '20px 0 0 0', lineHeight: 1 }}>
           <div style={{ overflow: 'hidden' }}>
-            <span ref={line1Ref} style={{ display: 'block', fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(36px,5vw,72px)', fontWeight: 300, color: 'var(--cream)', lineHeight: 1, letterSpacing: '-0.02em', paddingBottom: '0.04em' }}>
-              South Florida Real Estate Transaction Coordination
+            <span ref={line1Ref} style={{ display: 'block', fontFamily: 'var(--font-manrope)', fontSize: 'clamp(28px,3.5vw,46px)', fontWeight: 700, color: 'var(--cream)', lineHeight: 1.1, letterSpacing: '-0.03em', paddingBottom: '0.04em' }}>
+              <span className="tc-h2-nowrap">South Florida Real Estate</span><br />
+              Transaction Coordination
             </span>
           </div>
         </h1>
 
-        {/* Rule */}
-        <div ref={ruleRef} className="tc-hero-rule" style={{ width: '48px', height: '0.5px', background: 'rgba(239,235,226,0.15)', margin: '28px 0' }} />
+        {/* Rule removed — eyebrow carries the horizontal accent */}
 
         {/* Body */}
-        <p ref={body1Ref} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: 'clamp(13px,1.1vw,15px)', fontWeight: 300, lineHeight: 1.85, color: 'rgba(239,235,226,0.82)', maxWidth: '420px', margin: 0 }}>
+        <p ref={body1Ref} style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(13px,1.1vw,15px)', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.82)', maxWidth: '420px', margin: '20px 0 0 0' }}>
           Contract-to-close management for South Florida agents and teams.
         </p>
-        <p ref={body2Ref} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: 'clamp(13px,1.1vw,14px)', fontWeight: 300, lineHeight: 1.85, color: 'rgba(239,235,226,0.65)', maxWidth: '420px', margin: '12px 0 0 0' }}>
+        <p ref={body2Ref} style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(13px,1.1vw,14px)', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.65)', maxWidth: '420px', margin: '12px 0 0 0' }}>
           Licensed, high-precision contract-to-close coordination designed to protect your reputation, timelines, and peace of mind under real volume.
         </p>
 
@@ -136,20 +134,17 @@ function P1Hero({ onOpen }: { onOpen: () => void }) {
           <button
             onClick={onOpen}
             className="btn-teal"
-            style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.16em', textTransform: 'uppercase', padding: '15px 36px', border: 'none', flexShrink: 0 }}
+            style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', fontWeight: 500, letterSpacing: '0.19em', textTransform: 'uppercase', padding: '0 30px', minHeight: '48px', border: 'none', flexShrink: 0, display: 'inline-flex', alignItems: 'center' }}
           >
-            Request availability
+            REQUEST AVAILABILITY
           </button>
         </div>
 
-        {/* Pillars */}
-        <div ref={pillarsRef} className="tc-hero-pillars" style={{ display: 'flex', gap: 0, marginTop: '40px' }}>
-          {PILLARS.map((p, i) => (
-            <div key={p.title} style={{ paddingRight: '24px', borderRight: i < PILLARS.length - 1 ? '0.5px solid rgba(239,235,226,0.1)' : 'none', marginRight: i < PILLARS.length - 1 ? '24px' : 0, whiteSpace: 'nowrap' }}>
-              <span style={{ display: 'block', fontFamily: 'var(--font-dm-mono)', fontSize: '8px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--cognac)', marginBottom: '4px' }}>{p.title}</span>
-              <span style={{ display: 'block', fontFamily: 'var(--font-dm-mono)', fontSize: '8px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,235,226,0.55)' }}>{p.sub}</span>
-            </div>
-          ))}
+        {/* Credibility row */}
+        <div ref={pillarsRef} className="tc-hero-note" style={{ marginTop: '26px' }}>
+          <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '9px', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#c8c0bc' }}>Florida only</span>
+          <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '9px', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#c8c0bc', borderLeft: '1px solid rgba(255,255,255,0.2)', paddingLeft: '25px' }}>3,000+ transactions</span>
+          <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '9px', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#c8c0bc', borderLeft: '1px solid rgba(255,255,255,0.2)', paddingLeft: '25px' }}>Fit-based engagement</span>
         </div>
       </div>
 
@@ -181,10 +176,10 @@ function P1bCredibility() {
           ref={el => { statsRef.current[i] = el }}
           style={{ textAlign: 'center', padding: '16px 0', borderRight: i < CRED_STATS.length - 1 ? '0.5px solid rgba(239,235,226,0.1)' : 'none', background: 'transparent' }}
         >
-          <span style={{ display: 'block', fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(24px,2.8vw,36px)', fontWeight: 300, color: 'var(--cream)', lineHeight: 1, fontStyle: 'normal' }}>
-            {stat.num}<span style={{ color: 'rgba(239,235,226,0.55)', fontStyle: 'italic' }}>{stat.suffix}</span>
+          <span style={{ display: 'block', fontFamily: 'var(--font-manrope)', fontSize: 'clamp(22px,2.4vw,32px)', fontWeight: 700, color: 'var(--cream)', lineHeight: 1 }}>
+            {stat.num}<span style={{ color: 'rgba(239,235,226,0.55)' }}>{stat.suffix}</span>
           </span>
-          <span style={{ display: 'block', fontFamily: 'var(--font-dm-mono)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'rgba(239,235,226,0.5)', marginTop: '8px' }}>{stat.label}</span>
+          <span style={{ display: 'block', fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'rgba(239,235,226,0.5)', marginTop: '8px' }}>{stat.label}</span>
         </div>
       ))}
 
@@ -219,52 +214,53 @@ function P2WhatThisIs() {
   }, { scope: sectionRef })
 
   return (
-    <section ref={sectionRef} data-panel="2" style={{ background: '#2a2827', position: 'relative', zIndex: 5, minHeight: '100vh', display: 'flex', alignItems: 'center', padding: 0 }}>
+    <section ref={sectionRef} data-panel="2" style={{ background: '#292727', position: 'relative' }}>
+      <div className="tc-section-pad">
+      <div style={{ maxWidth: '1220px', margin: '0 auto', padding: '0 6.5%' }}>
+        <div className="tc-two-col">
 
-      <div className="section-pad-inner" style={{ width: '100%', paddingTop: '96px', paddingBottom: '96px', paddingLeft: '80px', paddingRight: '6%' }}>
-      <div className="two-col-flex" style={{ display: 'flex', gap: '64px', alignItems: 'flex-start', maxWidth: '1200px' }}>
-
-        {/* Left — 40% */}
-        <div style={{ flex: '0 0 38%' }}>
-          <div ref={eyebrowRef} style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '24px' }}>
-            <div style={{ width: '32px', height: '0.5px', background: 'var(--cognac)', flexShrink: 0 }} />
-            <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.3em', color: 'var(--cognac)', textTransform: 'uppercase' }}>What This Is</span>
-          </div>
-          <h2 ref={headRef} style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(36px,4vw,52px)', fontWeight: 400, color: 'var(--cream)', margin: '0 0 32px 0', lineHeight: 1.1, letterSpacing: '-0.01em' }}>
-            High-precision<br />
-            execution —<br />
-            <span style={{ fontStyle: 'italic', color: 'var(--teal-mid)' }}>not &ldquo;help.&rdquo;</span>
-          </h2>
-          <p ref={bodyRef} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', color: 'var(--greige)', lineHeight: 1.85, margin: 0, maxWidth: '300px' }}>
-            Deep contract fluency, proactive communication, and clean documentation — from executed contract through closing. Agent negotiations, lender underwriting, and title or attorney work remain with their respective professionals.
-          </p>
-        </div>
-
-        {/* Right — 60%, editorial numbered list */}
-        <div style={{ flex: 1 }}>
-          {WHAT_CARDS.map((card, i) => (
-            <div
-              key={i}
-              ref={el => { cardsRef.current[i] = el }}
-              style={{
-                borderTop: '0.5px solid rgba(239,235,226,0.1)',
-                borderBottom: i === WHAT_CARDS.length - 1 ? '0.5px solid rgba(239,235,226,0.1)' : 'none',
-                display: 'flex',
-                gap: '32px',
-                padding: '24px 0 32px 0',
-              }}
-            >
-              <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--teal-mid)', flexShrink: 0, minWidth: '40px', paddingTop: '4px' }}>{card.num}</span>
-              <div>
-                <h3 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(22px,2vw,28px)', fontWeight: 400, color: 'var(--cream)', margin: '0 0 8px 0', lineHeight: 1.15 }}>{card.title}</h3>
-                <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '12px', color: 'rgba(188,175,175,0.75)', lineHeight: 1.75, margin: 0 }}>{card.body}</p>
-              </div>
+          {/* Left — 0.85fr */}
+          <div>
+            <div ref={eyebrowRef} style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '28px' }}>
+              <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+              <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: '#bcafaf', textTransform: 'uppercase' }}>01 / What This Is</span>
             </div>
-          ))}
-        </div>
+            <h2 ref={headRef} style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,3.8vw,50px)', fontWeight: 700, color: 'var(--cream)', margin: '0 0 27px 0', lineHeight: 1.12, letterSpacing: '-0.055em' }}>
+              <span className="tc-h2-nowrap">High-precision execution</span><br />
+              — not &ldquo;help.&rdquo;
+            </h2>
+            <p ref={bodyRef} style={{ fontFamily: 'var(--font-manrope)', fontSize: '16px', fontWeight: 400, color: '#bcafaf', lineHeight: 1.77, margin: 0, maxWidth: '490px' }}>
+              Deep contract fluency, proactive communication and clean documentation — from executed contract through closing.
+              <span style={{ display: 'block', marginTop: '12px' }}>Agent negotiations, lender underwriting and title or attorney work remain with their respective professionals.</span>
+            </p>
+          </div>
 
+          {/* Right — 1.15fr, rule list */}
+          <div style={{ borderTop: '1px solid rgba(255,255,255,0.19)' }}>
+            {WHAT_CARDS.map((card, i) => (
+              <div
+                key={i}
+                ref={el => { cardsRef.current[i] = el }}
+                style={{
+                  display:             'grid',
+                  gridTemplateColumns: '38px 1fr',
+                  gap:                 '20px',
+                  padding:             '26px 0',
+                  borderBottom:        '1px solid rgba(255,255,255,0.13)',
+                }}
+              >
+                <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', color: '#bcafaf' }}>{card.num}</span>
+                <div>
+                  <h3 style={{ fontFamily: 'var(--font-manrope)', fontSize: '18px', fontWeight: 600, color: 'var(--cream)', margin: '0 0 9px 0', lineHeight: 1.3, letterSpacing: '-0.03em' }}>{card.title}</h3>
+                  <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '13px', fontWeight: 400, color: '#bcafaf', lineHeight: 1.77, margin: 0 }}>{card.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
       </div>
-      </div>
+      </div>{/* tc-section-pad */}
     </section>
   )
 }
@@ -291,7 +287,7 @@ const HOW_ITEMS = [
 ]
 
 const DONT_ITEMS = [
-  "Follow up indefinitely without clear ownership or escalation.",
+  "Follow up indefinitely without clear ownership.",
   "Cut corners for speed.",
   "Absorb chaos from ignored deadlines.",
   "Operate in gray areas.",
@@ -329,149 +325,92 @@ function P3Scope({ onOpen }: { onOpen: () => void }) {
   }, { scope: sectionRef })
 
   return (
-    <section ref={sectionRef} data-panel="3" style={{ background: '#363231', minHeight: '100vh', display: 'flex', alignItems: 'center', padding: 0, position: 'relative' }}>
-      {/* Background image — covers the top header block area only, not the card grid */}
+    <section ref={sectionRef} data-panel="3" style={{ background: '#363231', position: 'relative' }}>
+      {/* Background image — covers top header area */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/images/scope-tc-services.jpg"
         alt=""
         style={{
-          position:       'absolute',
-          top:            0,
-          left:           0,
-          right:          0,
-          height:         'clamp(360px, 44vh, 500px)',
-          width:          '100%',
-          objectFit:      'cover',
-          objectPosition: 'top center',
-          zIndex:         0,
-          pointerEvents:  'none',
+          position: 'absolute', top: 0, left: 0, right: 0,
+          height: 'clamp(360px, 44vh, 500px)', width: '100%',
+          objectFit: 'cover', objectPosition: 'top center',
+          zIndex: 0, pointerEvents: 'none', opacity: 0.31,
         }}
       />
-      {/* Dark overlay for legibility */}
+      {/* Directional overlay */}
       <div style={{
-        position:      'absolute',
-        top:           0,
-        left:          0,
-        right:         0,
-        height:        'clamp(360px, 44vh, 500px)',
-        background:    'rgba(15,13,12,0.65)',
-        zIndex:        1,
-        pointerEvents: 'none',
+        position: 'absolute', top: 0, left: 0, right: 0,
+        height: 'clamp(360px, 44vh, 500px)',
+        background: 'linear-gradient(90deg, #252222dd, #25222290)',
+        zIndex: 1, pointerEvents: 'none',
       }} />
-      {/* Bottom fade — image into solid section bg */}
+      {/* Bottom fade into section bg */}
       <div style={{
-        position:      'absolute',
-        top:           'calc(clamp(360px, 44vh, 500px) - 140px)',
-        left:          0,
-        right:         0,
-        height:        '140px',
-        background:    'linear-gradient(to bottom, transparent, #363231)',
-        zIndex:        2,
-        pointerEvents: 'none',
+        position: 'absolute', top: 'calc(clamp(360px, 44vh, 500px) - 140px)',
+        left: 0, right: 0, height: '140px',
+        background: 'linear-gradient(to bottom, transparent, #363231)',
+        zIndex: 2, pointerEvents: 'none',
       }} />
 
-      <div className="seam-tab" style={{
-        position:   'absolute',
-        top:        0,
-        left:       '64px',
-        transform:  'translateY(-100%)',
-        background: '#363231',
-        padding:    '16px 24px',
-        zIndex:     10,
-      }}>
-        <div style={{
-          fontFamily:  'var(--font-cormorant)',
-          fontSize:    '28px',
-          fontWeight:  600,
-          color:       'var(--cream)',
-          lineHeight:  1,
-        }}>
-          Scope
-        </div>
-        <div style={{
-          fontFamily:    'var(--font-dm-mono)',
-          fontSize:      '9px',
-          letterSpacing: '0.16em',
-          textTransform: 'uppercase',
-          color:         'rgba(239,235,226,0.65)',
-          marginTop:     '5px',
-        }}>
-          of work
-        </div>
-      </div>
-      <div className="section-pad-inner" style={{ width: '100%', paddingTop: '96px', paddingBottom: '96px', paddingLeft: '80px', paddingRight: '6%', position: 'relative', zIndex: 5 }}>
+      {/* Wrap */}
+      <div style={{ maxWidth: '1220px', margin: '0 auto', padding: '0 6.5%', position: 'relative', zIndex: 5 }}>
 
-      {/* Top — header block */}
-      <div ref={leftRef} style={{ maxWidth: '720px', paddingBottom: '32px', borderBottom: '0.5px solid rgba(239,235,226,0.1)', marginBottom: '32px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '16px' }}>
-          <div style={{ width: '32px', height: '0.5px', background: 'rgba(239,235,226,0.45)', flexShrink: 0 }} />
-          <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.3em', color: 'rgba(239,235,226,0.65)', textTransform: 'uppercase' }}>Scope</span>
-        </div>
-        <h2 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(36px,4.5vw,56px)', fontWeight: 400, color: 'var(--cream)', margin: '0 0 24px 0', lineHeight: 1.1, letterSpacing: '-0.01em' }}>
-          The outcome is{' '}
-          <span style={{ fontStyle: 'italic' }}>a quiet closing.</span>
-        </h2>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', color: 'var(--greige)', lineHeight: 1.85, margin: '0 0 32px 0', maxWidth: '480px' }}>
-          You&apos;re hiring control: deadlines, documentation, and clear communication — handled like it matters.
-        </p>
-        <button
-          onClick={onOpen}
-          className="btn-teal"
-          style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '11px', letterSpacing: '0.16em', textTransform: 'uppercase', padding: '16px 40px', border: 'none' }}
-        >
-          Request availability
-        </button>
-      </div>
-
-      {/* Bottom — 2×2 grid */}
-      <div className="grid-2x2-responsive" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-        {SCOPE_ITEMS.map((item, i) => (
-          <div
-            key={i}
-            ref={el => { itemsRef.current[i] = el }}
-            style={{
-              position: 'relative',
-              overflow: 'hidden',
-              padding: '32px',
-              background: 'rgba(239,235,226,0.03)',
-              border: '0.5px solid rgba(239,235,226,0.07)',
-              display: 'flex',
-              flexDirection: 'column',
-            }}
-          >
-            <span style={{ display: 'block', fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--teal-mid)', marginBottom: '12px' }}>
-              {item.label}
-            </span>
-            <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(20px,2vw,26px)', fontWeight: 400, color: 'var(--cream)', lineHeight: 1.35, margin: 0 }}>
-              {item.body}
-            </p>
-            {/* Watermark — absolute, out of flow */}
-            <span style={{
-              position: 'absolute', bottom: '16px', right: '16px',
-              fontFamily: 'var(--font-cormorant)', fontSize: '3rem', fontWeight: 300,
-              color: 'rgba(239,235,226,0.04)', lineHeight: 1,
-              pointerEvents: 'none', userSelect: 'none',
-            }}>{item.num}</span>
+        {/* Scope-top: 115px top, 54px bottom */}
+        <div ref={leftRef} style={{ paddingTop: '115px', paddingBottom: '54px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '28px' }}>
+            <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+            <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: '#bcafaf', textTransform: 'uppercase' }}>02 / Scope</span>
           </div>
-        ))}
-      </div>
+          <h2 style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,3.8vw,50px)', fontWeight: 700, color: 'var(--cream)', margin: '0 0 27px 0', lineHeight: 1.12, letterSpacing: '-0.055em' }}>
+            The outcome is a quiet closing.
+          </h2>
+          <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '15px', fontWeight: 400, color: '#bcafaf', lineHeight: 1.77, margin: '0 0 28px 0', maxWidth: '600px' }}>
+            You&apos;re hiring control of deadlines, documentation and clear communication — handled like it matters.
+          </p>
+          <button
+            onClick={onOpen}
+            className="btn-teal"
+            style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.19em', textTransform: 'uppercase', padding: '0 30px', minHeight: '48px', border: 'none' }}
+          >
+            Request Availability
+          </button>
+        </div>
 
-      {/* Pullquote */}
-      <div ref={noteRef} style={{ marginTop: '64px', borderLeft: '2px solid #5f9ea0', paddingLeft: '24px', maxWidth: '640px' }}>
-        <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: '18px', fontStyle: 'italic', color: 'rgba(239,235,226,0.6)', lineHeight: 1.65, margin: 0 }}>
-          &ldquo;This is designed to reduce fires — not absorb them. Prevention is the product.&rdquo;
-        </p>
-      </div>
+        {/* 4-col card grid */}
+        <div className="tc-cards4">
+          {SCOPE_ITEMS.map((item, i) => (
+            <div
+              key={i}
+              ref={el => { itemsRef.current[i] = el }}
+              style={{ padding: '26px', background: '#32302f' }}
+            >
+              <div style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.13em', textTransform: 'uppercase', color: '#bcafaf' }}>
+                {item.num} / {item.label}
+              </div>
+              <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '13px', fontWeight: 400, color: '#bcafaf', lineHeight: 1.77, margin: '13px 0 0' }}>
+                {item.body}
+              </p>
+            </div>
+          ))}
+        </div>
 
-      </div>{/* end paddingLeft wrapper */}
+        {/* Pullquote */}
+        <div ref={noteRef} style={{ borderLeft: '2px solid #bcafaf', paddingLeft: '22px', marginTop: '28px', maxWidth: '560px' }}>
+          <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '17px', fontWeight: 400, color: 'var(--cream)', lineHeight: 1.65, margin: 0 }}>
+            &ldquo;This is designed to reduce fires — not absorb them.<br /><span style={{ display: 'inline-block', marginTop: '10px' }}>Prevention is the product.&rdquo;</span>
+          </p>
+        </div>
+
+        {/* Bottom spacer */}
+        <div style={{ height: '90px' }} />
+
+      </div>
     </section>
   )
 }
 
 // ─── Panel 4 — Service Area ───────────────────────────────────────────────────
-const SERVICE_CITIES = ['Miami', 'Fort Lauderdale', 'Boca Raton', 'Coral Gables', 'Doral', 'Aventura']
-
 function P3bServiceArea() {
   const sectionRef = useRef<HTMLElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
@@ -486,39 +425,109 @@ function P3bServiceArea() {
   }, { scope: sectionRef })
 
   return (
-    <section ref={sectionRef} data-panel="4" style={{ background: '#2a2827', padding: 0, position: 'relative' }}>
-      <div ref={contentRef} className="section-pad-inner" style={{ width: '100%', paddingTop: '96px', paddingBottom: '96px', paddingLeft: '80px', paddingRight: '6%' }}>
-        <div style={{ maxWidth: '720px' }}>
+    <section ref={sectionRef} data-panel="4" style={{ background: '#292727', position: 'relative' }}>
+      <div className="tc-section-pad">
+        <div ref={contentRef} style={{ maxWidth: '1220px', margin: '0 auto', padding: '0 6.5%' }}>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '24px' }}>
-            <div style={{ width: '32px', height: '0.5px', background: 'rgba(239,235,226,0.45)', flexShrink: 0 }} />
-            <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.3em', color: 'rgba(239,235,226,0.65)', textTransform: 'uppercase' }}>Where</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '28px' }}>
+            <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+            <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: '#bcafaf', textTransform: 'uppercase' }}>03 / Where</span>
           </div>
 
-          <h2 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(36px,4vw,52px)', fontWeight: 400, color: 'var(--cream)', margin: '0 0 28px 0', lineHeight: 1.1, letterSpacing: '-0.01em' }}>
-            Built for South Florida&apos;s{' '}
-            <span style={{ fontStyle: 'italic' }}>closing tables.</span>
+          <h2 style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,3.8vw,50px)', fontWeight: 700, color: 'var(--cream)', margin: '0 0 27px 0', lineHeight: 1.12, letterSpacing: '-0.055em' }}>
+            Licensed throughout Florida.
           </h2>
 
-          <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', color: 'var(--greige)', lineHeight: 1.85, margin: '0 0 40px 0', maxWidth: '540px' }}>
-            Miami-Dade. Broward. Palm Beach County. If your file closes here, I know the players, the title companies, and the way local underwriting actually moves — not just what the contract says on paper.
+          <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '16px', fontWeight: 400, color: '#bcafaf', lineHeight: 1.77, margin: 0, maxWidth: '600px' }}>
+            I&apos;m licensed to work throughout Florida. Most of my clients are in Miami-Dade, Broward and Palm Beach counties, but my service is remote, so I&apos;m not restricted to a particular location or office.
           </p>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-            {SERVICE_CITIES.map(city => (
-              <span key={city} style={{
-                fontFamily:    'var(--font-dm-mono)',
-                fontSize:      '10px',
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
-                color:         'rgba(239,235,226,0.55)',
-                padding:       '8px 16px',
-                border:        '0.5px solid rgba(239,235,226,0.12)',
-                background:    'rgba(239,235,226,0.03)',
-              }}>
-                {city}
-              </span>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// ─── Panel 5 — Operating Map ──────────────────────────────────────────────────
+const MILESTONES = [
+  { num: '01', title: 'Effective Date',   body: 'Anchor the timeline to the executed agreement.'              },
+  { num: '02', title: 'Escrow',           body: 'Monitor deposit requirements and dates.'                     },
+  { num: '03', title: 'Loan Application', body: 'Track the application milestone when financing applies.'     },
+  { num: '04', title: 'Inspections',      body: 'Track the contractual inspection window.'                    },
+  { num: '05', title: 'HOA Application',  body: 'Monitor association application requirements where applicable.' },
+  { num: '06', title: 'Appraisal',        body: 'Track valuation progress when applicable.'                   },
+  { num: '07', title: 'Title',            body: 'Follow title and closing-party requests.'                    },
+  { num: '08', title: 'Loan Approval',    body: 'Monitor financing approval and contract deadlines.'          },
+  { num: '09', title: 'Survey',           body: 'Track survey delivery or related requests.'                  },
+  { num: '10', title: 'Clear to Close',   body: 'Monitor lender readiness for closing.'                      },
+  { num: '11', title: 'Walkthrough',      body: 'Track final walkthrough scheduling and readiness.'           },
+  { num: '12', title: 'Closing',          body: 'Confirm final coordination and file completion.'             },
+]
+
+function POperatingMap() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const headRef    = useRef<HTMLDivElement>(null)
+  const itemsRef   = useRef<(HTMLDivElement | null)[]>([])
+
+  useGSAP(() => {
+    gsap.fromTo(headRef.current,
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 65%', toggleActions: 'play none none reverse' },
+      }
+    )
+
+    const items = itemsRef.current.filter(Boolean) as HTMLDivElement[]
+    gsap.fromTo(items,
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.55, stagger: 0.06, ease: 'power3.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 60%', toggleActions: 'play none none reverse' },
+      }
+    )
+  }, { scope: sectionRef })
+
+  return (
+    <section ref={sectionRef} data-panel="5" style={{ background: '#EFE8E2', color: '#363231', position: 'relative' }}>
+      <div style={{ paddingTop: '116px', paddingBottom: '108px' }}>
+        <div style={{ maxWidth: '1220px', margin: '0 auto', padding: '0 6.5%' }}>
+
+          {/* Eyebrow — cognac */}
+          <div ref={headRef} style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '28px' }}>
+            <div style={{ width: '32px', height: '1px', background: '#8B5E3C', flexShrink: 0 }} />
+            <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: '#8B5E3C', textTransform: 'uppercase' }}>04 / The Operating Map</span>
+          </div>
+
+          {/* Protocol intro: h2 left, empty right */}
+          <div className="tc-protocol-intro">
+            <div>
+              <h2 style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,3.8vw,50px)', fontWeight: 700, color: '#363231', margin: 0, lineHeight: 1.12, letterSpacing: '-0.055em' }}>
+                One contract.<br />Twelve protocols.<br /><span style={{ color: '#8B5E3C' }}>No guessing.</span>
+              </h2>
+            </div>
+            <div />
+          </div>
+
+          {/* 3-col milestone border grid */}
+          <div className="tc-mile-grid">
+            {MILESTONES.map((m, i) => (
+              <div key={i} ref={el => { itemsRef.current[i] = el }} className="tc-mile">
+                <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '11px', fontWeight: 500, color: '#8B5E3C', flexShrink: 0, lineHeight: 1 }}>{m.num}</span>
+                <div>
+                  <strong style={{ display: 'block', fontFamily: 'var(--font-manrope)', fontSize: '16px', fontWeight: 600, letterSpacing: '-0.02em', color: '#363231', lineHeight: 1.2 }}>{m.title}</strong>
+                  <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '12px', lineHeight: 1.6, color: '#665f5b', margin: '9px 0 0' }}>{m.body}</p>
+                </div>
+              </div>
             ))}
+          </div>
+
+          {/* Explanatory paragraphs */}
+          <div className="tc-protocol-explanation">
+            <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '15px', lineHeight: 1.75, color: '#665f5b', margin: '0 0 14px' }}>
+              Every transaction has its own complications. My contract-to-close operating map gives the process a consistent sequence, so the right deadlines, documents and people stay visible.
+            </p>
+            <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '13px', lineHeight: 1.75, color: '#77706b', margin: 0 }}>
+              This is a typical milestone sequence, not twelve identical tasks on every file. Cash deals, condos, HOA properties and financing terms change what applies. A working protocol refined over thousands of closings. The full operating method is a separate story — and potentially a future teaching framework.
+            </p>
           </div>
 
         </div>
@@ -527,7 +536,7 @@ function P3bServiceArea() {
   )
 }
 
-// ─── Panel 5 — Fit Matters ────────────────────────────────────────────────────
+// ─── Panel 6 — Fit Matters ────────────────────────────────────────────────────
 function P4FitMatters() {
   const sectionRef  = useRef<HTMLElement>(null)
   const leftRef     = useRef<HTMLDivElement>(null)
@@ -552,102 +561,71 @@ function P4FitMatters() {
   }, { scope: sectionRef })
 
   return (
-    <section ref={sectionRef} data-panel="5" style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', margin: 0, padding: 0 }}>
-      <div className="seam-tab" style={{
-        position:   'absolute',
-        top:        0,
-        right:      0,
-        transform:  'translateY(-100%)',
-        background: '#114B4D',
-        padding:    '16px 24px',
-        zIndex:     10,
-      }}>
-        <div style={{
-          fontFamily:  'var(--font-cormorant)',
-          fontSize:    '28px',
-          fontWeight:  600,
-          color:       'var(--cream)',
-          lineHeight:  1,
-        }}>
-          Fit
-        </div>
-        <div style={{
-          fontFamily:    'var(--font-dm-mono)',
-          fontSize:      '9px',
-          letterSpacing: '0.16em',
-          textTransform: 'uppercase',
-          color:         'rgba(239,235,226,0.65)',
-          marginTop:     '5px',
-        }}>
-          matters
-        </div>
-      </div>
+    <section ref={sectionRef} data-panel="6" style={{ position: 'relative' }}>
 
-      {/* Background image */}
+      {/* Background image — protected, do not modify */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/images/clausevault-bg-71.jpg" alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', zIndex: 0, filter: 'brightness(0.25) saturate(0.6)' }} />
 
-      {/* Overlay */}
+      {/* Teal overlay */}
       <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'rgba(17,75,77,0.85)' }} />
 
-      {/* Content — stacked layout */}
-      <div className="section-pad-inner" style={{ position: 'relative', zIndex: 2, width: '100%', paddingTop: '96px', paddingBottom: '96px', paddingLeft: '80px', paddingRight: '6%' }}>
+      {/* Content */}
+      <div className="tc-section-pad" style={{ position: 'relative', zIndex: 2 }}>
+        <div style={{ maxWidth: '1220px', margin: '0 auto', padding: '0 6.5%' }}>
 
-        {/* Top — full-width header block */}
-        <div ref={leftRef} style={{ maxWidth: '720px', marginBottom: '80px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '20px' }}>
-            <div style={{ width: '32px', height: '0.5px', background: 'var(--cognac)', flexShrink: 0 }} />
-            <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.3em', color: 'var(--cognac)', textTransform: 'uppercase' }}>Fit Matters</span>
+          {/* Eyebrow */}
+          <div ref={leftRef} style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '28px' }}>
+            <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+            <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: '#bcafaf', textTransform: 'uppercase' }}>05 / Fit Matters</span>
           </div>
-          <h2 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(40px,5vw,64px)', fontWeight: 300, color: 'var(--cream)', lineHeight: 1.05, margin: 0, letterSpacing: '-0.01em' }}>
-            This isn&apos;t for everyone —{' '}
-            <span style={{ fontStyle: 'italic' }}>on purpose.</span>
+
+          <h2 style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,3.8vw,50px)', fontWeight: 700, color: 'var(--cream)', lineHeight: 1.12, margin: '0 0 24px 0', letterSpacing: '-0.055em' }}>
+            This isn&apos;t for everyone — on purpose.
           </h2>
-          <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '15px', color: 'rgba(239,235,226,0.7)', lineHeight: 1.85, margin: '24px 0 0 0' }}>
+
+          <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '15px', fontWeight: 400, color: '#bcafaf', lineHeight: 1.77, margin: 0 }}>
             This works best when expectations, communication, and responsibility are clear.
           </p>
-          <div style={{ marginTop: '32px', borderLeft: '2px solid #5f9ea0', paddingLeft: '20px' }}>
-            <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: '20px', fontStyle: 'italic', color: 'rgba(239,235,226,0.7)', lineHeight: 1.6, margin: 0 }}>
+
+          {/* Pullquote — iron border */}
+          <div style={{ borderLeft: '2px solid #bcafaf', paddingLeft: '22px', marginTop: '28px', maxWidth: '560px' }}>
+            <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '17px', fontWeight: 400, color: 'var(--cream)', lineHeight: 1.65, margin: 0 }}>
               &ldquo;If the first list felt like relief — and the second made you uncomfortable — we&apos;re probably a fit.&rdquo;
             </p>
           </div>
-        </div>
 
-        {/* Bottom — 2-column grid */}
-        <div className="fit-grid-responsive" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px', alignItems: 'stretch' }}>
+          {/* Fit grid — 2 equal cols, 22px gap */}
+          <div className="fit-grid-responsive" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '22px', marginTop: '40px' }}>
 
-          {/* For you — left column */}
-          <div style={{ background: 'rgba(255,255,255,0.03)', padding: '32px', borderRight: '1px solid rgba(239,235,226,0.1)' }}>
-            <span style={{ display: 'block', fontFamily: 'var(--font-dm-mono)', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.22em', color: 'rgba(239,235,226,0.9)', paddingBottom: '20px', borderBottom: '1px solid rgba(239,235,226,0.2)', marginBottom: '0' }}>
-              This is for you if
-            </span>
-            {FOR_ITEMS.map((text, i) => (
-              <div
-                key={i}
-                ref={el => { forItemsRef.current[i] = el }}
-                style={{ display: 'flex', gap: '16px', padding: '20px 0', borderBottom: i < FOR_ITEMS.length - 1 ? '0.5px solid rgba(239,235,226,0.2)' : 'none' }}
-              >
-                <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '9px', color: 'var(--teal-mid)', flexShrink: 0, paddingTop: '4px' }}>0{i + 1}</span>
-                <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: '20px', fontWeight: 400, color: '#e2dfd8', lineHeight: 1.7, margin: 0 }}>{text}</p>
+            {/* This is for you if */}
+            <div ref={el => { forItemsRef.current[0] = el }} style={{ padding: '33px', background: '#ffffff0b', border: '1px solid #ffffff20' }}>
+              <div style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#bcafaf', marginBottom: '0' }}>
+                This is for you if
               </div>
-            ))}
-          </div>
+              <ol style={{ listStyle: 'decimal', listStylePosition: 'outside', paddingLeft: '23px', margin: '15px 0 0' }}>
+                {FOR_ITEMS.map((text, i) => (
+                  <li key={i} style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 500, color: 'var(--cream)', lineHeight: 1.55, padding: '19px 0', borderTop: '1px solid rgba(255,255,255,0.15)' }}>
+                    {text}
+                  </li>
+                ))}
+              </ol>
+            </div>
 
-          {/* Not for you — right column */}
-          <div style={{ background: 'rgba(255,255,255,0.015)', padding: '32px' }}>
-            <span style={{ display: 'block', fontFamily: 'var(--font-dm-mono)', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.22em', color: '#a8c5c5', paddingBottom: '20px', borderBottom: '0.5px solid rgba(239,235,226,0.2)', marginBottom: '0' }}>
-              This is not for you if
-            </span>
-            {NOT_ITEMS.map((text, i) => (
-              <div
-                key={i}
-                ref={el => { notItemsRef.current[i] = el }}
-                style={{ display: 'flex', gap: '16px', padding: '20px 0', borderBottom: i < NOT_ITEMS.length - 1 ? '0.5px solid rgba(239,235,226,0.2)' : 'none' }}
-              >
-                <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '9px', color: 'rgba(239,235,226,0.4)', flexShrink: 0, paddingTop: '4px' }}>0{i + 1}</span>
-                <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: '20px', fontWeight: 400, color: 'rgba(239,235,226,0.8)', lineHeight: 1.7, margin: 0 }}>{text}</p>
+            {/* This is not for you if */}
+            <div ref={el => { notItemsRef.current[0] = el }} style={{ padding: '33px', background: '#ffffff0b', border: '1px solid #ffffff20' }}>
+              <div style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#bcafaf', marginBottom: '0' }}>
+                This is not for you if
               </div>
-            ))}
+              <ol style={{ listStyle: 'decimal', listStylePosition: 'outside', paddingLeft: '23px', margin: '15px 0 0' }}>
+                {NOT_ITEMS.map((text, i) => (
+                  <li key={i} style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 500, color: 'var(--cream)', lineHeight: 1.55, padding: '19px 0', borderTop: '1px solid rgba(255,255,255,0.15)' }}>
+                    {text}
+                  </li>
+                ))}
+              </ol>
+            </div>
+
           </div>
 
         </div>
@@ -671,106 +649,103 @@ function P5Rules() {
   }, { scope: rulesRef })
 
   return (
-    <section ref={rulesRef} data-panel="6" style={{ background: '#2a2827', minHeight: '100vh', display: 'flex', alignItems: 'center', padding: 0, position: 'relative' }}>
-      <div className="seam-tab" style={{ position: 'absolute', top: '-72px', left: '64px', background: '#2a2827', padding: '16px 24px', zIndex: 10 }}>
-        <div style={{ fontFamily: 'var(--font-cormorant)', fontSize: '28px', fontWeight: 600, color: 'var(--cream)', lineHeight: 1 }}>Rules</div>
-        <div style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '9px', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(239,235,226,0.65)', marginTop: '5px' }}>& capacity</div>
-      </div>
-      <div ref={rulesContentRef} className="section-pad-inner" style={{ width: '100%', paddingTop: '192px', paddingBottom: '96px', paddingLeft: '80px', paddingRight: '6%' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '0' }}>
-          <div style={{ width: '32px', height: '0.5px', background: 'rgba(239,235,226,0.45)', flexShrink: 0 }} />
-          <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.3em', color: 'rgba(239,235,226,0.65)', textTransform: 'uppercase' }}>Rules + Capacity</span>
-        </div>
-        <h2 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(36px,4vw,52px)', fontWeight: 400, color: 'var(--cream)', margin: '20px 0 0 0', lineHeight: 1.05, letterSpacing: '-0.01em' }}>
-          Structure is the{' '}
-          <span style={{ fontStyle: 'italic', color: 'var(--teal2)' }}>advantage.</span>
-        </h2>
+    <section ref={rulesRef} data-panel="7" style={{ background: '#292727', position: 'relative' }}>
+      <div className="tc-section-pad">
+        <div ref={rulesContentRef} style={{ maxWidth: '1220px', margin: '0 auto', padding: '0 6.5%' }}>
 
-        <div className="fit-grid-responsive" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px', marginTop: '56px', alignItems: 'start' }}>
-          <div>
-            <span style={{ display: 'block', fontFamily: 'var(--font-dm-mono)', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.22em', color: 'var(--cognac)', marginBottom: '18px' }}>How I Work</span>
-            {HOW_ITEMS.map((item, i) => (
-              <p key={i} style={{ fontFamily: 'var(--font-cormorant)', fontSize: '20px', color: 'rgba(239,235,226,0.88)', lineHeight: 1.8, margin: '0 0 4px 0' }}>· {item}</p>
-            ))}
+          {/* Eyebrow */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '28px' }}>
+            <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+            <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: '#bcafaf', textTransform: 'uppercase' }}>06 / Rules + Capacity</span>
           </div>
-          <div>
-            <span style={{ display: 'block', fontFamily: 'var(--font-dm-mono)', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.22em', color: 'rgba(239,235,226,0.35)', marginBottom: '18px' }}>What I Don&apos;t Do</span>
-            {DONT_ITEMS.map((item, i) => (
-              <p key={i} style={{ fontFamily: 'var(--font-cormorant)', fontSize: '20px', color: 'rgba(239,235,226,0.52)', lineHeight: 1.8, margin: '0 0 4px 0' }}>· {item}</p>
-            ))}
+
+          <h2 style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,3.8vw,50px)', fontWeight: 700, color: 'var(--cream)', margin: 0, lineHeight: 1.12, letterSpacing: '-0.055em' }}>
+            Structure is the advantage.
+          </h2>
+
+          {/* 2-col rules grid */}
+          <div className="tc-rules-grid">
+
+            {/* How I Work */}
+            <div>
+              <div style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#bcafaf', marginBottom: '18px' }}>How I Work</div>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                {HOW_ITEMS.map((item, i) => (
+                  <li key={i} style={{ display: 'flex', gap: '10px', fontFamily: 'var(--font-manrope)', fontSize: '15px', fontWeight: 400, color: '#d5cfca', lineHeight: 1.6, padding: '9px 0' }}>
+                    <span style={{ color: '#bcafaf', flexShrink: 0 }}>—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* What I Don't Do */}
+            <div>
+              <div style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#bcafaf', marginBottom: '18px' }}>What I Don&apos;t Do</div>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                {DONT_ITEMS.map((item, i) => (
+                  <li key={i} style={{ display: 'flex', gap: '10px', fontFamily: 'var(--font-manrope)', fontSize: '15px', fontWeight: 400, color: '#d5cfca', lineHeight: 1.6, padding: '9px 0' }}>
+                    <span style={{ color: '#bcafaf', flexShrink: 0 }}>—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
           </div>
-        </div>
 
-        <div style={{ borderTop: '0.5px solid rgba(239,235,226,0.1)', margin: '48px 0' }} />
+          {/* Capacity footnote */}
+          <div style={{ borderTop: '1px solid rgba(255,255,255,0.16)', marginTop: '35px', paddingTop: '22px' }}>
+            <div style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#bcafaf', marginBottom: '14px' }}>Capacity</div>
+            <div className="tc-capacity-text">
+              <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '16px', fontWeight: 400, color: '#bcafaf', lineHeight: 1.77, margin: 0 }}>
+                I cap active files to protect quality, speed, and accuracy. New clients are accepted by timing + fit. When capacity is full, inquiries are waitlisted — not rushed.
+              </p>
+              <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '12px', fontWeight: 400, color: 'rgba(239,235,226,0.4)', lineHeight: 1.8, margin: '20px 0 0 0' }}>
+                Operating hours: Monday through Friday, 9:00 a.m. to 5:30 p.m. Eastern. Weekends and federal holidays observed.
+              </p>
+            </div>
+          </div>
 
-        <div>
-          <span style={{ display: 'block', fontFamily: 'var(--font-dm-mono)', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.22em', color: 'var(--cognac)', marginBottom: '14px' }}>Capacity</span>
-          <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', color: 'rgba(239,235,226,0.68)', lineHeight: 1.8, margin: 0, maxWidth: '640px' }}>
-            I cap active files to protect quality, speed, and accuracy. New clients are accepted by timing + fit. When capacity is full, inquiries are waitlisted — not rushed.
-          </p>
-          <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '11px', color: 'rgba(239,235,226,0.4)', lineHeight: 1.8, margin: '20px 0 0 0', maxWidth: '640px' }}>
-            Operating hours: Monday through Friday, 9:00 a.m. to 5:00 p.m. Eastern. Weekends and federal holidays are observed.
-          </p>
         </div>
       </div>
     </section>
   )
 }
 
-// ─── Panel 7 — FAQ ───────────────────────────────────────────────────────────
+// ─── Panel 8 — FAQ ───────────────────────────────────────────────────────────
 const FAQ_ITEMS = [
   {
     q: 'What does a real estate transaction coordinator actually do?',
-    a: [
-      'A real estate transaction coordinator manages the administrative and deadline-driven work required to move a transaction from executed contract through closing.',
-      'This typically includes reviewing the contract and addenda for completeness, organizing the transaction file, tracking critical dates, confirming deposits, coordinating documents and signatures, and following up with the lender, title company, attorneys, inspectors, condominium associations, homeowners associations, and other parties involved.',
-      'The goal is to identify missing items and potential delays early, keep communication documented, and give the agent clear visibility into the file\u2019s progress.',
-      'Transaction coordination does not replace the real estate agent, the lender, or the title company or closing attorney. The agent remains responsible for negotiations, client advice, strategy, and all decisions requiring their license or judgment. Lender underwriting and loan approval are the lender\u2019s domain. Title examination, closing preparation, and disbursements remain with the title company or closing attorney. The coordinator manages the administrative and deadline-driven process around each of those roles so every party has what they need, when they need it.',
-    ],
+    a: "A real estate transaction coordinator manages the administrative contract-to-close process after a contract is executed: critical dates, document organization, written follow-up and communication with the parties involved. I don\u2019t replace your role as the agent. I keep the process moving behind it.",
   },
   {
-    q: 'How is this different from a lower-cost or marketplace TC service?',
-    a: [
-      'Lower-cost and marketplace transaction coordinator services are often designed around volume, standardized checklists, and files being assigned to whichever coordinator is available.',
-      'My service is built around direct accountability, Florida contract knowledge, documented communication, and limited capacity. You work with me rather than being passed between coordinators or placed into a general processing queue.',
-      'I review each transaction in context, flag risks early, and actively follow the file from contract to closing. The service is designed for established agents who value accuracy, responsiveness, and consistency \u2014 not simply the lowest transaction coordination fee available.',
-      'This is not a data-entry service or an emergency cleanup service. It is structured, contract-to-close transaction management for agents who want fewer missed details, fewer surprises, and better control over their files.',
-    ],
+    q: 'How much does a transaction coordinator cost in South Florida?',
+    a: "My contract-to-close coordination starts at $595 for transactions under $500,000, with tiered pricing based on sale price and a $200 dual-side add-on. The complete current rate card is displayed in the new-client intake form. My pricing reflects a direct, licensed, fit-based service rather than a one-size-fits-all marketplace fee.",
   },
   {
-    q: 'What areas do you cover?',
-    a: [
-      'I provide real estate transaction coordination throughout the state of Florida, with a primary focus on Miami-Dade County, Broward County, and Palm Beach County.',
-      'My work is designed around Florida real estate contracts, brokerage compliance requirements, and the transaction practices common throughout the South Florida market.',
-      'This includes experience with residential purchases and sales, financed and cash transactions, condominium and homeowners association requirements, title and closing coordination, and the additional documentation frequently involved in South Florida real estate.',
-      'For transactions outside these primary service areas, availability is considered based on the property location, contract type, brokerage requirements, and overall fit.',
-    ],
+    q: 'Are you a licensed Florida real estate professional?',
+    a: "Yes. I am a Florida-licensed real estate professional with more than 20 years in South Florida real estate and more than 3,000 closings supported. My transaction coordination work is defined by the agreed service scope; your agency relationship with your client stays yours.",
   },
   {
-    q: 'How much does transaction coordination cost?',
-    a: [
-      'Transaction coordination fees are based primarily on the property\u2019s purchase price range. Current pricing begins at $595. A complete breakdown of rates is listed on our Availability and Fit Check intake form.',
-      'Pricing reflects direct, licensed, contract-to-close coordination rather than checklist processing or marketplace-style support. We don\u2019t charge any setup or cancellation fees.',
-    ],
+    q: 'Do you provide transaction coordination throughout Florida?',
+    a: "I\u2019m licensed to work throughout Florida. Most of my clients are in Miami-Dade, Broward and Palm Beach counties, but my service is remote, so I\u2019m not restricted to a particular location or office.",
   },
   {
-    q: 'How do I get started?',
-    a: [
-      'Start by completing the fit and availability form.',
-      'You will be asked about your market, transaction volume, typical transaction types, brokerage, current platforms, and preferred start date. This gives me enough context to evaluate whether the service is a strong match for your business and whether capacity is currently available.',
-      'Each inquiry is personally reviewed. If the fit looks right, you may receive a brief follow-up or a short discovery call to confirm details before moving forward.',
-      'Confirmed clients receive the service agreement, onboarding requirements, and file-submission instructions.',
-      'Work begins once onboarding is complete. New-file submissions are accepted only from onboarded clients, starting with a fully executed contract delivered on the day the contract is signed by all parties.',
-    ],
+    q: 'When should I bring you into a transaction?',
+    a: "Once you\u2019re accepted as a client and have completed onboarding, loop me in when the contract is fully executed and all relevant documents are delivered. During onboarding, you\u2019ll receive a welcome package with clear instructions on how we work together and how to submit each new file.",
   },
   {
-    q: 'Do you take on new clients anytime, or is there a waitlist?',
-    a: [
-      'New clients are accepted based on capacity and fit rather than on an unlimited, first-come basis.',
-      'I limit the number of active files I manage so existing transactions receive the communication, tracking, and attention required. When capacity is available and the agent\u2019s workflow aligns with the service, onboarding can usually begin promptly.',
-      'When capacity is full, qualified inquiries may be placed on a waitlist or offered a later start date. Submitting the fit and availability form is the best way to confirm current availability.',
-      'This approach is intentional. The service is designed to prevent overload, not create another high-volume transaction coordination queue.',
-    ],
+    q: "What\u2019s the difference between hiring a transaction coordinator and a real estate assistant?",
+    a: "A real estate assistant may cover a wide range of daily administrative tasks. I\u2019m a licensed real estate professional and independent contractor providing specialized, on-demand contract-to-close coordination. My focus is on deadlines, documents, follow-up and accountability, not general administrative assistance.",
+  },
+  {
+    q: 'How do you support contract negotiations and changes?',
+    a: "I support the negotiation process with the appropriate paperwork, including preparing and tracking addenda that document agreed changes. The agent remains responsible for negotiating terms, client decisions and all verbal communication. I help ensure the resulting paperwork is accurate, executed and organized.",
+  },
+  {
+    q: 'How do we get started, and do you accept every new client?',
+    a: "Start with the new-client intake. I review your transaction volume, working style and service fit, then schedule a discovery call when appropriate. Onboarding comes before your first file. I limit active capacity, so inquiries may be waitlisted rather than rushed.",
   },
 ]
 
@@ -788,144 +763,155 @@ function P6FAQ() {
   }, { scope: sectionRef })
 
   return (
-    <section ref={sectionRef} data-panel="7" style={{ background: '#363231', padding: 0, position: 'relative' }}>
-      <div ref={contentRef} className="section-pad-inner" style={{ width: '100%', paddingTop: '96px', paddingBottom: '96px', paddingLeft: '80px', paddingRight: '6%' }}>
+    <section ref={sectionRef} data-panel="8" style={{ background: '#EFE8E2', position: 'relative' }}>
+      <div className="tc-section-pad">
+        <div ref={contentRef} style={{ maxWidth: '820px', margin: '0 auto', padding: '0 6.5%' }}>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '24px' }}>
-          <div style={{ width: '32px', height: '0.5px', background: 'rgba(239,235,226,0.45)', flexShrink: 0 }} />
-          <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.3em', color: 'rgba(239,235,226,0.65)', textTransform: 'uppercase' }}>Questions</span>
-        </div>
+          {/* Eyebrow */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '28px' }}>
+            <div style={{ width: '32px', height: '1px', background: '#8B5E3C', flexShrink: 0 }} />
+            <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: '#8B5E3C', textTransform: 'uppercase' }}>07 / Questions Agents Ask</span>
+          </div>
 
-        <h2 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(36px,4vw,52px)', fontWeight: 400, color: 'var(--cream)', margin: '0 0 56px 0', lineHeight: 1.1, letterSpacing: '-0.01em' }}>
-          Frequently{' '}
-          <span style={{ fontStyle: 'italic' }}>asked.</span>
-        </h2>
+          {/* H2 — two lines, second line in cognac */}
+          <h2 style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,3.8vw,50px)', fontWeight: 700, color: '#363231', margin: '0 0 24px 0', lineHeight: 1.12, letterSpacing: '-0.055em' }}>
+            Frequently asked questions.<br />
+            <span style={{ color: '#8B5E3C' }}>Actually answered.</span>
+          </h2>
 
-        <div style={{ maxWidth: '640px', margin: '0 auto' }}>
+          {/* Intro paragraph */}
+          <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '15px', fontWeight: 400, color: '#665f5b', lineHeight: 1.77, margin: '0 0 32px 0', maxWidth: '680px' }}>
+            Practical answers about Florida transaction coordination, the scope of my work and how my process differs from general administrative help.
+          </p>
+
+          {/* Accordion */}
           {FAQ_ITEMS.map((item, i) => (
             <details
               key={i}
               style={{
-                borderTop:    '0.5px solid rgba(239,235,226,0.1)',
-                borderBottom: i === FAQ_ITEMS.length - 1 ? '0.5px solid rgba(239,235,226,0.1)' : 'none',
+                borderBottom: '1px solid #c8bfbb',
+                padding:      '23px 0',
+                ...(i === 0 ? { borderTop: '1px solid #c8bfbb' } : {}),
               }}
             >
               <summary style={{
                 display:        'flex',
                 justifyContent: 'space-between',
                 alignItems:     'flex-start',
-                gap:            '24px',
-                padding:        '36px 0',
+                gap:            '18px',
                 cursor:         'pointer',
                 listStyle:      'none',
               }}>
                 <span style={{
-                  fontFamily:    'var(--font-cormorant)',
-                  fontSize:      'clamp(20px,1.8vw,26px)',
-                  fontWeight:    600,
-                  fontStyle:     'italic',
-                  color:         'var(--cream)',
-                  lineHeight:    1.2,
-                  letterSpacing: '-0.01em',
+                  fontFamily: 'var(--font-manrope)',
+                  fontSize:   '17px',
+                  fontWeight: 600,
+                  color:      '#363231',
+                  lineHeight: 1.3,
                 }}>
                   {item.q}
                 </span>
-                <span className="faq-icon" style={{
-                  fontFamily:  'var(--font-dm-mono)',
-                  fontSize:    '22px',
-                  fontWeight:  300,
-                  color:       'var(--teal-mid)',
-                  flexShrink:  0,
-                  marginTop:   '1px',
-                  transition:  'transform 0.25s ease',
-                  display:     'inline-block',
-                  lineHeight:  1,
-                }}>+</span>
+                <span className="faq-icon faq-icon--ivory" style={{ flexShrink: 0, lineHeight: 1, marginTop: '2px' }} />
               </summary>
-              <div style={{ paddingBottom: '36px' }}>
-                {item.a.map((para, j) => (
-                  <p key={j} style={{
-                    fontFamily: 'var(--font-dm-mono)',
-                    fontSize:   '13px',
-                    color:      'rgba(188,175,175,0.85)',
-                    lineHeight: 1.85,
-                    margin:     j === 0 ? 0 : '12px 0 0 0',
-                  }}>
-                    {para}
-                  </p>
-                ))}
-              </div>
+              <p style={{
+                fontFamily: 'var(--font-manrope)',
+                fontSize:   '15px',
+                fontWeight: 400,
+                color:      '#665f5b',
+                lineHeight: 1.77,
+                margin:     0,
+                padding:    '17px 25px 0 0',
+              }}>
+                {item.a}
+              </p>
             </details>
           ))}
-        </div>
 
+        </div>
       </div>
     </section>
   )
 }
 
 // ─── Field Notes Reading ──────────────────────────────────────────────────────
-const FIELD_NOTES_READS = [
-  {
-    section: 'Communication',
-    title:   '"We\'re Looking Good" Is Not a Status Update',
-    slug:    'were-looking-good-is-not-a-status-update',
-  },
-  {
-    section: 'Operations',
-    title:   'Hiring an Assistant Doesn\'t Automatically Give You Your Time Back',
-    slug:    'hiring-an-assistant',
-  },
-  {
-    section: 'Clients',
-    title:   'The Most Expensive Client Is Sometimes the One You\'re Afraid to Lose',
-    slug:    'the-most-expensive-client',
-  },
+type ArticlePreview = { slug: string; section: string; title: string }
+
+const FIELD_NOTES_FALLBACK: ArticlePreview[] = [
+  { section: 'Communication', title: '"We\'re Looking Good" Is Not a Status Update',              slug: 'were-looking-good-is-not-a-status-update' },
+  { section: 'Operations',    title: 'Hiring an Assistant Doesn\'t Automatically Give You Your Time Back', slug: 'hiring-an-assistant' },
+  { section: 'Clients',       title: 'The Most Expensive Client Is Sometimes the One You\'re Afraid to Lose', slug: 'the-most-expensive-client' },
 ]
 
 function PFieldNotesReading() {
+  const [articles, setArticles] = useState<ArticlePreview[]>(FIELD_NOTES_FALLBACK)
+
+  useEffect(() => {
+    fetch('/api/field-notes-preview')
+      .then(r => r.ok ? r.json() : null)
+      .then((data: ArticlePreview[] | null) => { if (data?.length) setArticles(data) })
+      .catch(() => { /* keep fallback */ })
+  }, [])
+
   return (
-    <section style={{ background: '#2a2827', padding: 0 }}>
-      <div className="section-pad-inner" style={{ width: '100%', paddingTop: '64px', paddingBottom: '64px', paddingLeft: '80px', paddingRight: '6%' }}>
+    <section style={{ background: '#292727', position: 'relative' }}>
+      <div className="tc-section-pad">
+        <div style={{ maxWidth: '1220px', margin: '0 auto', padding: '0 6.5%' }}>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '36px' }}>
-          <div style={{ width: '32px', height: '0.5px', background: 'rgba(239,235,226,0.45)', flexShrink: 0 }} />
-          <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.3em', color: 'rgba(239,235,226,0.65)', textTransform: 'uppercase' }}>From Field Notes</span>
-          <a
-            href="/field-notes"
-            style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.14em', color: 'rgba(239,235,226,0.38)', textDecoration: 'none', marginLeft: 'auto', transition: 'color 0.18s' }}
-            onMouseEnter={e => (e.currentTarget.style.color = 'rgba(239,235,226,0.72)')}
-            onMouseLeave={e => (e.currentTarget.style.color = 'rgba(239,235,226,0.38)')}
-          >
-            All articles →
-          </a>
+          {/* Eyebrow */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '28px' }}>
+            <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+            <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: '#bcafaf', textTransform: 'uppercase' }}>08 / From Field Notes</span>
+          </div>
+
+          {/* Heading row — h2 left, links right */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '20px' }}>
+            <h2 style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,3.8vw,50px)', fontWeight: 700, color: 'var(--cream)', margin: 0, lineHeight: 1.12, letterSpacing: '-0.055em' }}>
+              From the trenches.
+            </h2>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px', flexShrink: 0 }}>
+              <a
+                href="/field-notes"
+                style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#bcafaf', textDecoration: 'none', whiteSpace: 'nowrap', transition: 'color 0.18s' }}
+                onMouseEnter={e => (e.currentTarget.style.color = 'var(--cream)')}
+                onMouseLeave={e => (e.currentTarget.style.color = '#bcafaf')}
+              >
+                All Articles →
+              </a>
+              <a
+                href="/field-notes"
+                style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#bcafaf', textDecoration: 'none', whiteSpace: 'nowrap', transition: 'color 0.18s' }}
+                onMouseEnter={e => (e.currentTarget.style.color = 'var(--cream)')}
+                onMouseLeave={e => (e.currentTarget.style.color = '#bcafaf')}
+              >
+                Field Notes →
+              </a>
+            </div>
+          </div>
+
+          {/* 3-col article grid — left border separators */}
+          <div className="tc-articles-grid">
+            {articles.map((article, i) => (
+              <a
+                key={article.slug}
+                href={`/field-notes/${article.slug}`}
+                style={{
+                  display:        'block',
+                  padding:        '27px 24px',
+                  borderLeft:     i === 0 ? 'none' : '1px solid rgba(255,255,255,0.14)',
+                  textDecoration: 'none',
+                }}
+              >
+                <div style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#bcafaf' }}>
+                  {article.section}
+                </div>
+                <h3 style={{ fontFamily: 'var(--font-manrope)', fontSize: '17px', fontWeight: 600, color: 'var(--cream)', lineHeight: 1.35, margin: '18px 0 0', letterSpacing: '-0.02em' }}>
+                  {article.title}
+                </h3>
+              </a>
+            ))}
+          </div>
+
         </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1px', background: 'rgba(239,235,226,0.07)' }}>
-          {FIELD_NOTES_READS.map(article => (
-            <a
-              key={article.slug}
-              href={`/field-notes/${article.slug}`}
-              style={{
-                display:        'block',
-                background:     '#2a2827',
-                padding:        '32px 28px',
-                textDecoration: 'none',
-                transition:     'background 0.18s',
-              }}
-              onMouseEnter={e => (e.currentTarget.style.background = 'rgba(239,235,226,0.04)')}
-              onMouseLeave={e => (e.currentTarget.style.background = '#2a2827')}
-            >
-              <span style={{ display: 'block', fontFamily: 'var(--font-dm-mono)', fontSize: '9px', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--teal-mid)', marginBottom: '12px' }}>
-                {article.section}
-              </span>
-              <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(18px,1.6vw,22px)', fontWeight: 400, color: 'var(--cream)', lineHeight: 1.35, margin: 0 }}>
-                {article.title}
-              </p>
-            </a>
-          ))}
-        </div>
-
       </div>
     </section>
   )
@@ -946,29 +932,39 @@ function P6CTA({ onOpen }: { onOpen: () => void }) {
   }, { scope: ctaSectionRef })
 
   return (
-    <section ref={ctaSectionRef} style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+    <section ref={ctaSectionRef} style={{ position: 'relative', overflow: 'hidden' }}>
+      {/* Background photograph — protected, do not modify */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/images/clausevault-bg-71.jpg" alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', filter: 'brightness(0.35) saturate(0.7)', zIndex: 0 }} />
       <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'linear-gradient(to bottom, rgba(42,40,39,0.4) 0%, rgba(42,40,39,0.75) 100%)' }} />
-      <div ref={ctaRef} className="section-pad-inner" style={{ position: 'relative', zIndex: 2, textAlign: 'center', paddingTop: '96px', paddingBottom: '96px', paddingLeft: '6%', paddingRight: '6%', maxWidth: '640px' }}>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--cognac)', margin: 0 }}>
-          Next Step
-        </p>
-        <h2 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(36px,4.5vw,64px)', fontWeight: 300, color: 'var(--cream)', margin: '20px 0 0 0', lineHeight: 1.1, letterSpacing: '-0.01em' }}>
-          If you read this and nodded —{' '}
-          <span style={{ fontStyle: 'italic' }}>let&apos;s find out if we&apos;re a fit.</span>
-        </h2>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '15px', color: 'rgba(239,235,226,0.82)', lineHeight: 1.85, margin: '28px auto 0', maxWidth: '420px' }}>
-          Include your monthly volume, market, transaction types, and ideal start timeframe. We&apos;ll confirm fit quickly — and respect everyone&apos;s time.
-        </p>
-        <div style={{ marginTop: '52px', display: 'flex', justifyContent: 'center' }}>
+
+      {/* Content */}
+      <div style={{ paddingTop: '125px', paddingBottom: '125px', position: 'relative', zIndex: 2 }}>
+        <div ref={ctaRef} style={{ maxWidth: '750px', margin: '0 auto', padding: '0 6.5%', textAlign: 'center' }}>
+
+          {/* Eyebrow — centered */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '13px', marginBottom: '23px' }}>
+            <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+            <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: '#bcafaf', textTransform: 'uppercase' }}>09 / Next Step</span>
+            <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+          </div>
+
+          <h2 style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,3.8vw,50px)', fontWeight: 700, color: 'var(--cream)', margin: '0 0 23px 0', lineHeight: 1.12, letterSpacing: '-0.055em' }}>
+            If you read this and nodded, let&apos;s find out if we&apos;re a fit.
+          </h2>
+
+          <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '15px', fontWeight: 400, color: '#bcafaf', lineHeight: 1.77, margin: '0 auto 28px', maxWidth: '520px' }}>
+            Tell me about your monthly volume, market, transaction types and ideal start timeframe. I&apos;ll confirm fit quickly — and respect everyone&apos;s time.
+          </p>
+
           <button
             onClick={onOpen}
-            className="btn-teal"
-            style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '11px', letterSpacing: '0.16em', textTransform: 'uppercase', padding: '18px 44px', border: 'none' }}
+            className="btn-inverted"
+            style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.19em', textTransform: 'uppercase', padding: '0 30px', minHeight: '48px', border: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
           >
-            Request availability →
+            Request Availability →
           </button>
+
         </div>
       </div>
     </section>
@@ -1079,7 +1075,7 @@ export default function TCServicesPage() {
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-        const next = Math.min(activePanelRef.current + 1, 7)
+        const next = Math.min(activePanelRef.current + 1, 8)
         panelEls.current[next]?.scrollIntoView({ behavior: 'smooth' })
       } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
         const prev = Math.max(activePanelRef.current - 1, 0)
@@ -1096,7 +1092,7 @@ export default function TCServicesPage() {
       <ProgressBar />
       <CinemaNav />
       <SocialBar />
-      <PanelIndex activePanel={activePanel} panelEls={panelEls.current} total={8} />
+      <PanelIndex activePanel={activePanel} panelEls={panelEls.current} total={9} />
 
       <main style={{ margin: 0, padding: 0, display: 'block', gap: 0 }}>
         <P1Hero onOpen={openModal} />
@@ -1106,6 +1102,7 @@ export default function TCServicesPage() {
         <div className="border-t border-white/[0.06] mx-16" />
         <P3Scope onOpen={openModal} />
         <P3bServiceArea />
+        <POperatingMap />
         <P4FitMatters />
         <P5Rules />
         <P6FAQ />

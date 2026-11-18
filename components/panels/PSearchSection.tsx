@@ -3,16 +3,16 @@
 export default function PSearchSection() {
   return (
     <section
+      id="plainly"
       data-panel="8"
       className="search-section-pad"
       style={{
         background:     '#302d2c',
-        minHeight:      '100vh',
-        padding:        '0 16%',
         borderTop:      '0.5px solid rgba(239,235,226,0.06)',
+        minHeight:      '520px',
         display:        'flex',
         alignItems:     'center',
-        justifyContent: 'center',
+        padding:        '140px 16%',
       }}
     >
       <div style={{ maxWidth: '790px', margin: '0 auto', textAlign: 'center' }}>
@@ -23,41 +23,43 @@ export default function PSearchSection() {
           fontSize:      '9px',
           letterSpacing: '0.22em',
           textTransform: 'uppercase',
-          color:         'var(--cognac)',
-          marginBottom:  '20px',
-          opacity:       0.8,
+          color:         '#BCAFAF',
+          marginBottom:  '14px',
         }}>
           Plainly
         </div>
 
         <h2 style={{
-          fontFamily:    'var(--font-manrope, var(--font-cormorant))',
-          fontSize:      'clamp(22px, 2.8vw, 34px)',
-          fontWeight:    600,
-          color:         'rgba(239,235,226,0.75)',
-          lineHeight:    1.25,
-          margin:        '0 0 36px 0',
-          letterSpacing: '-0.02em',
+          fontFamily:    'var(--font-manrope, sans-serif)',
+          fontSize:      'clamp(28px, 3.8vw, 50px)',
+          fontWeight:    700,
+          color:         'rgba(239,235,226,0.88)',
+          lineHeight:    1.1,
+          margin:        '0 auto 40px',
+          letterSpacing: '-0.04em',
+          maxWidth:      '650px',
         }}>
           South Florida transaction coordination, plainly.
         </h2>
 
-        {[
-          'I provide contract-to-close real estate transaction coordination for agents and brokerages throughout Miami-Dade, Broward, and Palm Beach County. Since 2004, I have supported more than 3,000 closings — managing critical deadlines, transaction documents, lender and title follow-up, condominium and HOA requirements, closing preparation, and brokerage compliance.',
-          'I also build real estate operations software — including CloseAdmin — based on the systems I needed after years of managing transactions firsthand.',
-        ].map((text, i) => (
-          <p key={i} style={{
-            fontFamily: 'var(--font-ibm-plex-mono, var(--font-dm-mono))',
-            fontSize:   '13px',
-            fontWeight: 300,
-            lineHeight: 1.9,
-            color:      'rgba(239,235,226,0.60)',
-            margin:     i < 1 ? '0 0 1.6em 0' : '0',
-            textWrap:   'pretty',
-          }}>
-            {text}
-          </p>
-        ))}
+        <div style={{ maxWidth: '720px', margin: '0 auto', textAlign: 'center' }}>
+          {[
+            'I provide contract-to-close transaction coordination and contract management for real estate agents and brokerages in Miami-Dade, Broward and Palm Beach County. Since 2004, I\'ve supported more than 3,000 closings. My work covers critical deadlines, documents and compliance, from executed contract to closing day.',
+            'Agents keep their clients and their decisions. I manage the process, so they can take on more deals and grow at their own pace, without hiring in-house staff. I also build real estate operations software. It starts with the problems I solve on real files every day, turned into tools built for agents, coordinators and brokerages.',
+          ].map((text, i) => (
+            <p key={i} style={{
+              fontFamily: 'var(--font-manrope, sans-serif)',
+              fontSize:   '16px',
+              fontWeight: 400,
+              lineHeight: 1.85,
+              color:      '#C5BFBD',
+              margin:     i < 1 ? '0 0 1.5em 0' : '0',
+              textWrap:   'pretty',
+            }}>
+              {text}
+            </p>
+          ))}
+        </div>
       </div>
     </section>
   )

@@ -60,7 +60,7 @@ function SubscribeForm({ variant = 'dark' }: { variant?: 'dark' | 'teal' }) {
 
   if (status === 'active') {
     return (
-      <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '12px', color: 'var(--teal-mid)', margin: 0 }}>
+      <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '12px', color: 'var(--cream)', margin: 0 }}>
         You&apos;re on the list. First issue incoming.
       </p>
     )
@@ -68,7 +68,7 @@ function SubscribeForm({ variant = 'dark' }: { variant?: 'dark' | 'teal' }) {
 
   if (status === 'pending') {
     return (
-      <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '12px', color: 'var(--teal-mid)', margin: 0 }}>
+      <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '12px', color: 'var(--cream)', margin: 0 }}>
         Almost there — check your inbox to confirm your subscription.
       </p>
     )
@@ -91,7 +91,7 @@ function SubscribeForm({ variant = 'dark' }: { variant?: 'dark' | 'teal' }) {
             border:      isDark ? '1px solid rgba(239,235,226,0.2)' : '0.5px solid rgba(239,235,226,0.3)',
             borderRight: 'none',
             color:       'var(--cream)',
-            fontFamily:  'var(--font-dm-mono)',
+            fontFamily:  'var(--font-manrope)',
             fontSize:    '13px',
             padding:     '0 16px',
             outline:     'none',
@@ -107,7 +107,7 @@ function SubscribeForm({ variant = 'dark' }: { variant?: 'dark' | 'teal' }) {
             height:        '48px',
             background:    isDark ? 'var(--teal)' : 'var(--cream)',
             color:         isDark ? 'var(--cream)' : 'var(--teal)',
-            fontFamily:    'var(--font-dm-mono)',
+            fontFamily:    'var(--font-ibm-plex-mono)',
             fontSize:      '11px',
             letterSpacing: '0.16em',
             textTransform: 'uppercase',
@@ -136,7 +136,7 @@ function SubscribeForm({ variant = 'dark' }: { variant?: 'dark' | 'teal' }) {
         </button>
       </div>
       {status === 'error' && (
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '11px', color: 'rgba(239,100,100,0.8)', margin: '8px 0 0 0' }}>
+        <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '11px', color: 'rgba(239,100,100,0.8)', margin: '8px 0 0 0' }}>
           Something went wrong. Please try again.
         </p>
       )}
@@ -212,32 +212,32 @@ function P1Hero() {
       <div className="snarkletter-text-col" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 3% 40px 80px', position: 'relative', zIndex: 1 }}>
 
         {/* Eyebrow */}
-        <div ref={eyebrowRef} style={{ display: 'flex', alignItems: 'center', gap: '14px', opacity: 0 }}>
-          <div style={{ width: '32px', height: '0.5px', background: 'rgba(239,235,226,0.45)', flexShrink: 0 }} />
-          <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.3em', color: 'rgba(239,235,226,0.65)', textTransform: 'uppercase' }}>
+        <div ref={eyebrowRef} style={{ display: 'flex', alignItems: 'center', gap: '13px', opacity: 0 }}>
+          <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+          <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: 'rgba(188,175,175,0.7)', textTransform: 'uppercase' }}>
             The Newsletter
           </span>
         </div>
 
         {/* Headline */}
-        <h1 style={{ margin: '28px 0 0 0', lineHeight: 0.92 }}>
+        <h1 style={{ margin: '28px 0 0 0', lineHeight: 1 }}>
           <div style={{ overflow: 'hidden' }}>
-            <span ref={line1Ref} style={{ display: 'block', fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(36px,5vw,72px)', fontWeight: 300, color: 'var(--cream)', lineHeight: 1, letterSpacing: '-0.02em', paddingBottom: '0.04em' }}>
+            <span ref={line1Ref} style={{ display: 'block', fontFamily: 'var(--font-manrope)', fontSize: 'clamp(32px,4.5vw,58px)', fontWeight: 700, color: 'var(--cream)', lineHeight: 1.1, letterSpacing: '-0.055em', paddingBottom: '0.04em' }}>
               The Real Estate
             </span>
           </div>
           <div style={{ overflow: 'hidden' }}>
-            <span ref={line2Ref} style={{ display: 'block', fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(40px,5vw,68px)', fontWeight: 300, fontStyle: 'italic', color: 'var(--cream)', lineHeight: 1, paddingBottom: '0.04em' }}>
+            <span ref={line2Ref} style={{ display: 'block', fontFamily: 'var(--font-manrope)', fontSize: 'clamp(32px,4.5vw,58px)', fontWeight: 700, color: 'var(--cream)', lineHeight: 1.1, paddingBottom: '0.04em', letterSpacing: '-0.055em' }}>
               Snarkletter.
             </span>
           </div>
         </h1>
 
         {/* Rule */}
-        <div ref={ruleRef} style={{ width: '48px', height: '0.5px', background: 'rgba(239,235,226,0.15)', margin: '32px 0', opacity: 0 }} />
+        <div ref={ruleRef} style={{ width: '48px', height: '0.5px', background: 'rgba(239,235,226,0.15)', margin: '14px 0', opacity: 0 }} />
 
         {/* Body */}
-        <p ref={bodyRef} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', fontWeight: 300, lineHeight: 1.8, color: 'rgba(239,235,226,0.6)', maxWidth: '400px', margin: '0 0 40px 0', opacity: 0 }}>
+        <p ref={bodyRef} style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.6)', maxWidth: '400px', margin: '0 0 40px 0', opacity: 0 }}>
           Weekly operations intelligence for real estate professionals who are done working for cents on the dollar.
         </p>
 
@@ -251,8 +251,8 @@ function P1Hero() {
               borderRight:   i < PILLARS.length - 1 ? '0.5px solid rgba(239,235,226,0.2)' : 'none',
               marginRight:   i < PILLARS.length - 1 ? '24px' : 0,
             }}>
-              <span style={{ display: 'block', fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(20px,2.4vw,26px)', fontWeight: 300, color: 'var(--cream)', lineHeight: 1, marginBottom: '6px' }}>{p.title}</span>
-              <span style={{ display: 'block', fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(239,235,226,0.5)' }}>{p.sub}</span>
+              <span style={{ display: 'block', fontFamily: 'var(--font-manrope)', fontSize: 'clamp(16px,1.8vw,20px)', fontWeight: 600, color: 'var(--cream)', lineHeight: 1, marginBottom: '6px' }}>{p.title}</span>
+              <span style={{ display: 'block', fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(239,235,226,0.5)' }}>{p.sub}</span>
             </div>
           ))}
         </div>
@@ -267,11 +267,11 @@ function P1Hero() {
             backdropFilter: 'blur(8px)',
             padding:        '32px 24px',
           }}>
-            <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--teal-mid)', margin: '0 0 16px 0' }}>
+            <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--greige)', margin: '0 0 16px 0' }}>
               Get on the List
             </p>
             {(heroStatus === 'active' || heroStatus === 'pending') ? (
-              <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '12px', color: 'var(--teal-mid)', margin: 0 }}>
+              <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '12px', color: 'var(--cream)', margin: 0 }}>
                 {heroStatus === 'active'
                   ? "You're on the list. First issue incoming."
                   : "Almost there — check your inbox to confirm."}
@@ -293,7 +293,7 @@ function P1Hero() {
                       border:      '1px solid rgba(239,235,226,0.2)',
                       borderRight: 'none',
                       color:       'var(--cream)',
-                      fontFamily:  'var(--font-dm-mono)',
+                      fontFamily:  'var(--font-manrope)',
                       fontSize:    '13px',
                       padding:     '0 16px',
                       outline:     'none',
@@ -307,9 +307,9 @@ function P1Hero() {
                     disabled={heroStatus === 'submitting'}
                     style={{
                       height:        '48px',
-                      background:    'var(--teal-mid)',
+                      background:    'var(--teal)',
                       color:         'var(--cream)',
-                      fontFamily:    'var(--font-dm-mono)',
+                      fontFamily:    'var(--font-ibm-plex-mono)',
                       fontSize:      '11px',
                       letterSpacing: '0.16em',
                       textTransform: 'uppercase',
@@ -323,13 +323,13 @@ function P1Hero() {
                       opacity:       heroStatus === 'submitting' ? 0.6 : 1,
                     }}
                     onMouseEnter={e => { if (heroStatus !== 'submitting') e.currentTarget.style.background = 'var(--teal2)' }}
-                    onMouseLeave={e => { e.currentTarget.style.background = 'var(--teal-mid)' }}
+                    onMouseLeave={e => { e.currentTarget.style.background = 'var(--teal)' }}
                   >
                     {heroStatus === 'submitting' ? '…' : 'Subscribe'}
                   </button>
                 </div>
                 {heroStatus === 'error' && (
-                  <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '11px', color: 'rgba(239,100,100,0.8)', margin: '8px 0 0 0' }}>
+                  <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '11px', color: 'rgba(239,100,100,0.8)', margin: '8px 0 0 0' }}>
                     Something went wrong. Please try again.
                   </p>
                 )}
@@ -337,12 +337,12 @@ function P1Hero() {
             )}
           </div>
           {/* Social proof — outside card */}
-          <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', color: 'rgba(239,235,226,0.4)', margin: '16px 0 0 0' }}>
+          <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', color: 'rgba(239,235,226,0.4)', margin: '16px 0 0 0' }}>
             <span style={{ marginRight: '6px' }}>·</span>Read by the people closest to the closing table.
           </p>
-          <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '9px', color: 'rgba(239,235,226,0.25)', margin: '10px 0 0 0', lineHeight: 1.6 }}>
+          <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '9px', color: 'rgba(239,235,226,0.25)', margin: '10px 0 0 0', lineHeight: 1.6 }}>
             Your email is sent to Kit (our email provider). Unsubscribe any time.{' '}
-            <a href="/privacy" style={{ color: 'rgba(95,158,160,0.6)', textDecoration: 'none' }}>Privacy Policy</a>.
+            <a href="/privacy" style={{ color: 'rgba(239,235,226,0.4)', textDecoration: 'none' }}>Privacy Policy</a>.
           </p>
         </div>
       </div>
@@ -360,9 +360,9 @@ function P1Hero() {
         {/* Left-edge fade */}
         <div style={{ position: 'absolute', top: 0, left: 0, bottom: 0, width: '40%', background: 'linear-gradient(to right, #2a2827 0%, transparent 100%)', pointerEvents: 'none' }} />
         {/* Bottom fade */}
-        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%', background: 'linear-gradient(to bottom, transparent 60%, #2a2827 100%)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%', background: 'linear-gradient(to bottom, transparent 50%, #2a2827 85%)', pointerEvents: 'none' }} />
         {/* Watermark patch — bottom-right sparkle icon */}
-        <WatermarkPatch corner="bottom-right" width={100} height={100} color="rgba(42,40,39,0.98)" />
+        <WatermarkPatch corner="bottom-right" width={260} height={160} color="rgba(42,40,39,0.92)" />
         {/* Photo protection overlay */}
         <div className="img-protect-overlay" />
       </div>
@@ -412,26 +412,25 @@ function P1bWhyThisExists() {
 
       {/* Text overlay */}
       <div ref={leftRef} className="why-exists-content" style={{ position: 'relative', zIndex: 3, paddingTop: '8vh', maxWidth: '800px', margin: '0 auto', paddingLeft: '32px', paddingRight: '32px', textAlign: 'center' }}>
-        <div style={{ marginBottom: '24px' }}>
-          <span style={{ display: 'inline-block', background: 'var(--teal)', color: 'var(--cream)', fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', padding: '4px 12px', borderRadius: 0 }}>
-            Why This Exists
-          </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '28px', justifyContent: 'center' }}>
+          <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+          <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: 'rgba(239,235,226,0.6)', textTransform: 'uppercase' }}>Why This Exists</span>
         </div>
-        <h2 className="why-exists-headline" style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(40px,5vw,64px)', fontWeight: 300, color: 'var(--cream)', lineHeight: 1.05, margin: '0 0 32px 0' }}>
+        <h2 className="why-exists-headline" style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,4vw,52px)', fontWeight: 700, color: 'var(--cream)', lineHeight: 1.1, letterSpacing: '-0.055em', margin: '0 0 28px 0' }}>
           What 3K+ closings taught&nbsp;me.<br />
-          <span style={{ fontStyle: 'italic', display: 'block', textAlign: 'center' }}>Your inbox gets it weekly.</span>
+          Your inbox gets it weekly.
         </h2>
-        <p className="why-exists-body" style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '15px', fontWeight: 300, lineHeight: 1.8, color: 'rgba(239,235,226,0.85)', maxWidth: '512px', margin: '0 auto 16px' }}>
+        <p className="why-exists-body" style={{ fontFamily: 'var(--font-manrope)', fontSize: '15px', fontWeight: 400, lineHeight: 1.8, color: 'rgba(239,235,226,0.85)', maxWidth: '512px', margin: '0 auto 24px' }}>
           Most real estate content is recycled LinkedIn advice. This is different. Every issue pulls from real transactions — what worked, what failed, what saved the deal, and what the textbooks never covered.<br /><br />Insider access, no paywall, just show up.
         </p>
-        <p className="why-exists-quote" style={{ fontFamily: 'var(--font-cormorant)', fontSize: '20px', fontStyle: 'italic', color: 'rgba(239,235,226,0.75)', lineHeight: 1.5, margin: 0 }}>
+        <p className="why-exists-quote" style={{ fontFamily: 'var(--font-manrope)', fontSize: '17px', fontWeight: 500, color: 'rgba(239,235,226,0.75)', lineHeight: 1.6, margin: 0 }}>
           &ldquo;The closing table has secrets. This is where they live.&rdquo;
         </p>
       </div>
 
       {/* Scroll indicator */}
       <div style={{ position: 'absolute', bottom: '48px', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', zIndex: 3 }}>
-        <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '9px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(239,235,226,0.4)' }}>Scroll</span>
+        <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '9px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(239,235,226,0.4)' }}>Scroll</span>
         <div style={{ width: '0.5px', height: '32px', background: 'rgba(255,255,255,0.2)' }} />
       </div>
     </section>
@@ -466,33 +465,32 @@ function P2WhatYouGet() {
       ref={sectionRef}
       data-panel="2"
       style={{
-        background:  '#2a2827',
-        minHeight:   '100vh',
-        display:     'flex',
-        alignItems:  'center',
-        padding:     0,
-        borderTop:   '0.5px solid rgba(239,235,226,0.08)',
+        background: '#2a2827',
+        display:    'flex',
+        alignItems: 'center',
+        padding:    0,
+        borderTop:  '0.5px solid rgba(239,235,226,0.08)',
       }}
     >
-      <div className="section-pad-inner" style={{ width: '100%', paddingTop: '96px', paddingBottom: '96px', paddingLeft: '80px', paddingRight: '6%' }}>
-        <div className="two-col-flex" style={{ display: 'flex', gap: '64px', alignItems: 'flex-start', maxWidth: '1200px' }}>
+      <div className="section-pad-inner" style={{ width: '100%', paddingTop: '115px', paddingBottom: '115px', paddingLeft: '6.5%', paddingRight: '6.5%' }}>
+        <div className="two-col-flex" style={{ display: 'flex', gap: '64px', alignItems: 'flex-start', maxWidth: '1220px', margin: '0 auto' }}>
 
           {/* Left col — 38% */}
           <div ref={leftRef} style={{ flex: '0 0 38%' }}>
-            <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--teal-mid)', margin: '0 0 24px 0' }}>
-              What You&apos;ll Actually Get
-            </p>
-            <h2 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(36px,4vw,52px)', fontWeight: 400, color: 'var(--cream)', margin: '0 0 32px 0', lineHeight: 1.1, letterSpacing: '-0.01em' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '24px' }}>
+              <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+              <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: 'rgba(188,175,175,0.7)', textTransform: 'uppercase' }}>What You&apos;ll Actually Get</span>
+            </div>
+            <h2 style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,3.8vw,48px)', fontWeight: 700, color: 'var(--cream)', margin: '0 0 32px 0', lineHeight: 1.1, letterSpacing: '-0.055em' }}>
               Six months of systems.<br />
-              Not six months of{' '}
-              <span style={{ fontStyle: 'italic', color: 'var(--teal2)' }}>SEO filler.</span>
+              Not six months of SEO filler.
             </h2>
             {[
               "One letter a week. No fluff, no vendor pitches, no motivational reheats.",
               "Just what actually broke in real files this week, what brokers routinely miss before it becomes a problem, and the systems I've pulled out of 3,000+ transactions to keep volume from turning into chaos.",
               "Built for agents, brokers, and TCs who are done being surprised on Friday at 4pm.",
             ].map((t, i) => (
-              <p key={i} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', color: 'rgba(224,220,214,0.82)', lineHeight: 1.85, margin: i === 0 ? 0 : '16px 0 0 0' }}>{t}</p>
+              <p key={i} style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, color: 'rgba(224,220,214,0.82)', lineHeight: 1.75, margin: i === 0 ? 0 : '16px 0 0 0' }}>{t}</p>
             ))}
           </div>
 
@@ -510,12 +508,12 @@ function P2WhatYouGet() {
                   padding:      '24px 0 32px 0',
                 }}
               >
-                <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.25em', color: 'var(--teal-mid)', flexShrink: 0, minWidth: '40px', paddingTop: '4px' }}>
+                <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.25em', color: 'var(--greige)', flexShrink: 0, minWidth: '40px', paddingTop: '4px' }}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h3 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(22px,2vw,28px)', fontWeight: 400, color: 'var(--cream)', margin: '0 0 8px 0', lineHeight: 1.15 }}>{card.title}</h3>
-                  <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '12px', color: 'rgba(188,175,175,0.75)', lineHeight: 1.75, margin: 0 }}>{card.body}</p>
+                  <h3 style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(18px,1.7vw,22px)', fontWeight: 600, color: 'var(--cream)', margin: '0 0 8px 0', lineHeight: 1.2 }}>{card.title}</h3>
+                  <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '13px', fontWeight: 400, color: 'rgba(188,175,175,0.75)', lineHeight: 1.7, margin: 0 }}>{card.body}</p>
                 </div>
               </div>
             ))}
@@ -547,68 +545,33 @@ function P3Subscribe() {
       data-panel="3"
       className="snark-subscribe-section"
       style={{
-        background:     '#114B4D',
-        minHeight:      '100vh',
-        display:        'flex',
-        flexDirection:  'column',
-        alignItems:     'center',
-        justifyContent: 'center',
-        paddingTop:     '96px',
-        paddingBottom:  '96px',
-        paddingLeft:    '6%',
-        paddingRight:   '6%',
-        position:       'relative',
+        background:    '#114B4D',
+        display:       'flex',
+        flexDirection: 'column',
+        alignItems:    'center',
+        position:      'relative',
       }}
     >
-      <div className="seam-tab" style={{
-        position:   'absolute',
-        top:        0,
-        left:       '64px',
-        transform:  'translateY(-100%)',
-        background: '#114B4D',
-        padding:    '16px 24px',
-        zIndex:     10,
-      }}>
-        <div style={{
-          fontFamily:  'var(--font-cormorant)',
-          fontSize:    '28px',
-          fontWeight:  600,
-          color:       'var(--cream)',
-          lineHeight:  1,
-        }}>
-          Get
+      <div ref={contentRef} className="snark-subscribe-content" style={{ maxWidth: '672px', width: '100%', textAlign: 'center', paddingTop: '125px', paddingBottom: '125px', paddingLeft: '6%', paddingRight: '6%', boxSizing: 'border-box' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '32px', justifyContent: 'center' }}>
+          <div style={{ width: '32px', height: '1px', background: 'rgba(239,235,226,0.4)', flexShrink: 0 }} />
+          <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: 'rgba(239,235,226,0.5)', textTransform: 'uppercase' }}>Get on the List</span>
         </div>
-        <div style={{
-          fontFamily:    'var(--font-dm-mono)',
-          fontSize:      '9px',
-          letterSpacing: '0.16em',
-          textTransform: 'uppercase',
-          color:         'rgba(239,235,226,0.65)',
-          marginTop:     '5px',
-        }}>
-          on the list
-        </div>
-      </div>
-
-      <div ref={contentRef} className="snark-subscribe-content" style={{ maxWidth: '672px', width: '100%', textAlign: 'center' }}>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(239,235,226,0.5)', margin: '0 0 32px 0' }}>
-          Get on the List
-        </p>
-        <h2 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(32px,6vw,72px)', fontWeight: 300, color: 'var(--cream)', lineHeight: 0.95, margin: 0 }}>
+        <h2 style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,5vw,60px)', fontWeight: 700, color: 'var(--cream)', lineHeight: 1.1, letterSpacing: '-0.055em', margin: 0 }}>
           Join before the<br />next issue drops.
         </h2>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', color: 'rgba(239,235,226,0.65)', margin: '24px 0 0 0', lineHeight: 1.8 }}>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, color: 'rgba(239,235,226,0.65)', margin: '24px 0 0 0', lineHeight: 1.8 }}>
           Free forever.<br />Unsubscribe with one click.
         </p>
         <div style={{ marginTop: '48px', width: '100%', maxWidth: '500px', margin: '48px auto 0' }}>
           <SubscribeForm variant="teal" />
         </div>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', color: 'rgba(239,235,226,0.5)', margin: '16px 0 0 0' }}>
-          <span style={{ color: 'var(--teal-mid)', marginRight: '6px' }}>·</span>Read by the people closest to the closing table.
+        <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', color: 'rgba(239,235,226,0.5)', margin: '16px 0 0 0' }}>
+          <span style={{ marginRight: '6px' }}>·</span>Read by the people closest to the closing table.
         </p>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '9px', color: 'rgba(239,235,226,0.3)', margin: '10px 0 0 0', lineHeight: 1.6 }}>
+        <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '9px', color: 'rgba(239,235,226,0.3)', margin: '10px 0 0 0', lineHeight: 1.6 }}>
           Your email is sent to Kit (our email provider). Unsubscribe any time.{' '}
-          <a href="/privacy" style={{ color: 'rgba(95,158,160,0.5)', textDecoration: 'none' }}>Privacy Policy</a>.
+          <a href="/privacy" style={{ color: 'rgba(239,235,226,0.4)', textDecoration: 'none' }}>Privacy Policy</a>.
         </p>
       </div>
     </section>

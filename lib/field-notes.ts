@@ -82,22 +82,54 @@ function addHeadingIds(html: string): string {
 }
 
 // ── Draft / schedule visibility ───────────────────────────────────────────────
-// Drafts and future-scheduled articles are visible in dev + Vercel preview.
-// In production: draft articles are excluded; scheduled articles are gated by
-// their scheduledAt timestamp and become live via ISR revalidation.
+// Drafts are visible in dev + Vercel preview (for content review).
+// The scheduling gate is ALWAYS enforced, even in dev/preview:
+//   - scheduledAt (UTC ISO) is compared directly to now
+//   - publishedAt (YYYY-MM-DD, no scheduledAt) is treated as midnight ET on that date
+// ISR revalidation (revalidate = 300) makes newly eligible articles go live
+// within 5 minutes of their scheduled time without redeployment.
 
 function isDraftVisible(): boolean {
   return process.env.VERCEL_ENV !== 'production'
 }
 
 /**
- * Returns true if the article should appear in the public archive/sitemap.
- * In dev/preview all non-draft articles are shown regardless of scheduledAt.
+ * Returns the UTC instant corresponding to 00:00:00 America/New_York
+ * on the given YYYY-MM-DD date string.  Handles EDT (UTC-4) and EST (UTC-5).
  */
-function isArticlePublished(a: { draft: boolean; scheduledAt?: string }): boolean {
-  if (a.draft) return false
-  if (a.scheduledAt) return new Date(a.scheduledAt) <= new Date()
-  return true
+function midnightET(dateStr: string): Date {
+  const [year, month, day] = dateStr.split('-').map(Number)
+  // Noon UTC is always the same calendar day in ET (ET is at most UTC-5)
+  const noonUTC = new Date(Date.UTC(year, month - 1, day, 12, 0, 0))
+  // ET hour at noon UTC: 8 in EDT (UTC-4), 7 in EST (UTC-5)
+  const etHour = parseInt(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      hour: 'numeric',
+      hour12: false,
+    }).format(noonUTC),
+    10
+  )
+  // midnight ET in UTC = 00:00 ET = (12 − etHour) hours UTC on the same date
+  return new Date(Date.UTC(year, month - 1, day, 12 - etHour, 0, 0))
+}
+
+/**
+ * Returns true when the article's scheduled publish time has arrived.
+ * Pass `now` to test with a fixed clock; defaults to current wall-clock time.
+ *
+ * Gate priority:
+ *   1. scheduledAt  — explicit UTC ISO timestamp (compared directly)
+ *   2. publishedAt  — treated as midnight America/New_York on that date
+ *
+ * Called for every non-draft article regardless of environment.
+ */
+export function isEligibleToPublish(
+  a: { publishedAt: string; scheduledAt?: string },
+  now: Date = new Date()
+): boolean {
+  if (a.scheduledAt) return new Date(a.scheduledAt) <= now
+  return midnightET(a.publishedAt) <= now
 }
 
 // ── Validation ────────────────────────────────────────────────────────────────
@@ -180,9 +212,13 @@ export function getAllArticles(): ArticleMeta[] {
     if (count > 1) throw new Error(`[field-notes] Duplicate slug "${slug}" found in ${count} files`)
   }
 
-  const visible = isDraftVisible()
-    ? articles
-    : articles.filter(isArticlePublished)
+  // Drafts: shown only in dev/preview (content review)
+  // Scheduling gate: always enforced, regardless of environment
+  const draftOk = isDraftVisible()
+  const visible = articles.filter(a => {
+    if (a.draft) return draftOk
+    return isEligibleToPublish(a)
+  })
 
   return visible.sort((a, b) => {
     // Primary: newest publication date first
@@ -235,8 +271,8 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
 
     if (isDraft && !isDraftVisible()) return null
 
-    // Gate scheduled articles in production until their publish time
-    if (!isDraftVisible() && scheduledAt && new Date(scheduledAt) > new Date()) return null
+    // Scheduling gate — always enforced, regardless of environment
+    if (!isDraft && !isEligibleToPublish({ publishedAt: String(raw.data.publishedAt), scheduledAt })) return null
 
     const processed = await remark().use(remarkHtml, { sanitize: false }).process(raw.content)
     const content   = String(raw.content)

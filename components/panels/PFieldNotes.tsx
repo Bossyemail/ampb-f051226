@@ -11,74 +11,87 @@ interface Props {
   articles: ArticleMeta[]
 }
 
-function ArticleCard({ a, index }: { a: ArticleMeta; index: number }) {
+function ArticleCard({ a }: { a: ArticleMeta }) {
   const date = new Date(a.publishedAt).toLocaleDateString('en-US', {
     month: 'short', day: 'numeric', year: 'numeric',
   })
 
   return (
-    <a
-      href={`/field-notes/${a.slug}`}
-      style={{
-        display:        'block',
-        textDecoration: 'none',
-        padding:        '36px 40px',
-        borderTop:      '0.5px solid rgba(239,235,226,0.1)',
-        transition:     'background 0.2s',
-      }}
-      onMouseEnter={e => { e.currentTarget.style.background = 'rgba(239,235,226,0.03)' }}
-      onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
-    >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '24px' }}>
-        <div style={{ flex: 1 }}>
-          {a.section && (
-            <div style={{
-              fontFamily:    'var(--font-ibm-plex-mono, var(--font-dm-mono))',
-              fontSize:      '9px',
-              letterSpacing: '0.2em',
-              textTransform: 'uppercase',
-              color:         'var(--teal-mid)',
-              marginBottom:  '10px',
-            }}>
-              {a.section}
-            </div>
-          )}
-          <h3 style={{
-            fontFamily:    'var(--font-manrope, var(--font-cormorant))',
-            fontSize:      'clamp(18px, 2vw, 26px)',
-            fontWeight:    600,
-            color:         'var(--cream)',
-            letterSpacing: '-0.02em',
-            lineHeight:    1.2,
-            margin:        '0 0 12px 0',
-          }}>
-            {a.title}
-          </h3>
-          {a.archiveDescription && (
-            <p style={{
-              fontFamily: 'var(--font-ibm-plex-mono, var(--font-dm-mono))',
-              fontSize:   '12px',
-              lineHeight: 1.7,
-              color:      'rgba(239,235,226,0.45)',
-              margin:     0,
-              maxWidth:   '480px',
-            }}>
-              {a.archiveDescription}
-            </p>
-          )}
-        </div>
+    <div style={{ borderTop: '1px solid #b9aeb8', paddingTop: '28px' }}>
+      {/* Category label */}
+      {a.section && (
         <div style={{
-          fontFamily:    'var(--font-ibm-plex-mono, var(--font-dm-mono))',
-          fontSize:      '10px',
-          letterSpacing: '0.1em',
-          color:         'rgba(239,235,226,0.3)',
-          flexShrink:    0,
-          paddingTop:    '2px',
+          fontFamily:    'var(--font-ibm-plex-mono, monospace)',
+          fontSize:      '9px',
+          letterSpacing: '0.22em',
+          textTransform: 'uppercase',
+          color:         '#6B6460',
+          marginBottom:  '14px',
         }}>
-          {date}
+          {a.section}
         </div>
+      )}
+
+      {/* Title */}
+      <h3 style={{
+        fontFamily:    'var(--font-manrope, sans-serif)',
+        fontSize:      'clamp(17px, 1.6vw, 21px)',
+        fontWeight:    700,
+        color:         '#241e28',
+        letterSpacing: '-0.03em',
+        lineHeight:    1.2,
+        margin:        '0 0 16px 0',
+      }}>
+        {a.title}
+      </h3>
+
+      {/* Archive description */}
+      {a.archiveDescription && (
+        <p style={{
+          fontFamily: 'var(--font-manrope, sans-serif)',
+          fontSize:   '14px',
+          lineHeight: 1.8,
+          color:      'rgba(36,30,40,0.6)',
+          margin:     '0 0 20px 0',
+          fontStyle:  'normal',
+        }}>
+          {a.archiveDescription}
+        </p>
+      )}
+
+      {/* Date */}
+      <div style={{
+        fontFamily:    'var(--font-ibm-plex-mono, monospace)',
+        fontSize:      '9px',
+        letterSpacing: '0.18em',
+        textTransform: 'uppercase',
+        color:         'rgba(36,30,40,0.38)',
+        marginBottom:  '20px',
+      }}>
+        {date}
       </div>
-    </a>
+
+      {/* READ ARTICLE link */}
+      <a
+        href={`/field-notes/${a.slug}`}
+        className="hp-linkline"
+        style={{
+          fontFamily:        'var(--font-ibm-plex-mono, monospace)',
+          fontSize:          '10px',
+          letterSpacing:     '0.14em',
+          textTransform:     'uppercase',
+          color:             '#241e28',
+          paddingBottom:     '6px',
+          borderBottomColor: '#241e28',
+          textDecoration:    'none',
+          display:           'inline-block',
+        }}
+        onMouseEnter={e => { e.currentTarget.style.borderBottomColor = '#6B6460'; e.currentTarget.style.color = '#6B6460' }}
+        onMouseLeave={e => { e.currentTarget.style.borderBottomColor = '#241e28'; e.currentTarget.style.color = '#241e28' }}
+      >
+        READ ARTICLE ↗
+      </a>
+    </div>
   )
 }
 
@@ -122,81 +135,108 @@ export default function PFieldNotes({ articles }: Props) {
   return (
     <section
       ref={sectionRef}
-      data-panel="6"
-      style={{
-        background:    '#363231',
-        minHeight:     '100vh',
-        padding:       '120px 10vw',
-        borderTop:     '0.5px solid rgba(239,235,226,0.06)',
-        display:       'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-      }}
+      id="field-notes"
+      data-panel="5"
+      style={{ background: '#eee9e3', color: '#241e28' }}
     >
-      {/* Eyebrow */}
-      <div ref={eyebrowRef} style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '40px', opacity: 0 }}>
-        <div style={{ width: '40px', height: '0.5px', background: 'var(--teal-mid)', flexShrink: 0 }} />
-        <span style={{
-          fontFamily:    'var(--font-ibm-plex-mono, var(--font-dm-mono))',
-          fontSize:      '10px',
-          letterSpacing: '0.28em',
-          textTransform: 'uppercase',
-          color:         'var(--teal-mid)',
-        }}>
-          Field Notes
-        </span>
-      </div>
+      <div className="hp-container" style={{ paddingTop: '120px', paddingBottom: '120px' }}>
 
-      {/* Header row */}
-      <div ref={headRef} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '0', opacity: 0 }}>
-        <h2 style={{
-          fontFamily:    'var(--font-manrope, var(--font-cormorant))',
-          fontSize:      'clamp(32px, 4vw, 56px)',
-          fontWeight:    700,
-          color:         'var(--cream)',
-          letterSpacing: '-0.03em',
-          lineHeight:    1.05,
-          margin:        0,
-        }}>
-          From the field.
-        </h2>
-        <a
-          href="/field-notes"
-          style={{
-            fontFamily:     'var(--font-ibm-plex-mono, var(--font-dm-mono))',
-            fontSize:       '10px',
-            letterSpacing:  '0.16em',
-            textTransform:  'uppercase',
-            color:          'rgba(239,235,226,0.5)',
-            textDecoration: 'none',
-            flexShrink:     0,
-            transition:     'color 0.2s',
-          }}
-          onMouseEnter={e => (e.currentTarget.style.color = 'var(--cream)')}
-          onMouseLeave={e => (e.currentTarget.style.color = 'rgba(239,235,226,0.5)')}
-        >
-          All articles →
-        </a>
-      </div>
-
-      {/* Article list */}
-      <div ref={listRef} style={{ marginTop: '32px', opacity: 0 }}>
-        {latest.length > 0 ? (
-          latest.map((a, i) => <ArticleCard key={a.slug} a={a} index={i} />)
-        ) : (
-          <div style={{
-            borderTop:  '0.5px solid rgba(239,235,226,0.1)',
-            padding:    '48px 0',
-            fontFamily: 'var(--font-ibm-plex-mono, var(--font-dm-mono))',
-            fontSize:   '12px',
-            color:      'rgba(239,235,226,0.3)',
+        {/* Eyebrow */}
+        <div ref={eyebrowRef} style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '32px', opacity: 0 }}>
+          <div style={{ width: '32px', height: '1px', background: '#114B4D', flexShrink: 0 }} />
+          <span style={{
+            fontFamily:    'var(--font-ibm-plex-mono, monospace)',
+            fontSize:      '10px',
+            letterSpacing: '0.24em',
+            textTransform: 'uppercase',
+            color:         '#114B4D',
           }}>
-            No articles published yet.
+            05 — Field Notes
+          </span>
+        </div>
+
+        {/* Header row: heading + BROWSE link */}
+        <div ref={headRef} style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '32px', flexWrap: 'wrap', marginBottom: '56px', opacity: 0 }}>
+
+          {/* Left: heading + supporting line */}
+          <div>
+            <h2 style={{
+              fontFamily:    'var(--font-manrope, sans-serif)',
+              fontSize:      'clamp(32px, 4.1vw, 48px)',
+              fontWeight:    700,
+              color:         '#241e28',
+              letterSpacing: '-0.06em',
+              lineHeight:    1.1,
+              margin:        '0 0 12px 0',
+            }}>
+              What the work teaches you.
+            </h2>
+            <p style={{
+              fontFamily:    'var(--font-manrope, sans-serif)',
+              fontSize:      'clamp(16px, 1.4vw, 18px)',
+              fontWeight:    500,
+              color:         '#6B6460',
+              margin:        0,
+              letterSpacing: '-0.01em',
+            }}>
+              Notes from inside the transaction.
+            </p>
           </div>
-        )}
-        <div style={{
-          borderBottom: '0.5px solid rgba(239,235,226,0.1)',
-        }} />
+
+          {/* Right: BROWSE FIELD NOTES link */}
+          <div style={{ flexShrink: 0, paddingBottom: '4px' }}>
+            <a
+              href="/field-notes"
+              className="hp-linkline"
+              style={{
+                fontFamily:        'var(--font-ibm-plex-mono, monospace)',
+                fontSize:          '10px',
+                letterSpacing:     '0.14em',
+                textTransform:     'uppercase',
+                color:             '#241e28',
+                paddingBottom:     '8px',
+                borderBottomColor: '#241e28',
+                textDecoration:    'none',
+                whiteSpace:        'nowrap',
+                display:           'inline-block',
+              }}
+              onMouseEnter={e => { e.currentTarget.style.borderBottomColor = '#6B6460'; e.currentTarget.style.color = '#6B6460' }}
+              onMouseLeave={e => { e.currentTarget.style.borderBottomColor = '#241e28'; e.currentTarget.style.color = '#241e28' }}
+            >
+              BROWSE FIELD NOTES ↗
+            </a>
+          </div>
+        </div>
+
+        {/* Three-column article grid */}
+        <div
+          ref={listRef}
+          style={{
+            display:             'grid',
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gap:                 '48px',
+            opacity:             0,
+          }}
+          className="hp-field-notes-grid"
+        >
+          {latest.length > 0
+            ? latest.map(a => <ArticleCard key={a.slug} a={a} />)
+            : (
+              <div style={{
+                gridColumn:    '1 / -1',
+                borderTop:     '1px solid #b9aeb8',
+                padding:       '48px 0',
+                fontFamily:    'var(--font-ibm-plex-mono, monospace)',
+                fontSize:      '11px',
+                letterSpacing: '0.1em',
+                color:         'rgba(36,30,40,0.4)',
+              }}>
+                No articles published yet.
+              </div>
+            )
+          }
+        </div>
+
       </div>
     </section>
   )

@@ -3,15 +3,13 @@ import { useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import KitSnarkletterEmbed from '@/components/snarkletter/KitSnarkletterEmbed'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 export default function PSnarkletter() {
   const sectionRef = useRef<HTMLElement>(null)
-  const eyebrowRef = useRef<HTMLDivElement>(null)
-  const headRef    = useRef<HTMLDivElement>(null)
-  const formRef    = useRef<HTMLDivElement>(null)
+  const leftRef    = useRef<HTMLDivElement>(null)
+  const rightRef   = useRef<HTMLDivElement>(null)
 
   useGSAP(() => {
     const section = sectionRef.current
@@ -20,24 +18,19 @@ export default function PSnarkletter() {
     const mm = gsap.matchMedia()
 
     mm.add('(max-width: 768px)', () => {
-      gsap.set([eyebrowRef.current, headRef.current, formRef.current], { opacity: 1, y: 0 })
+      gsap.set([leftRef.current, rightRef.current], { opacity: 1, y: 0 })
     })
 
     mm.add('(min-width: 769px)', () => {
-      gsap.fromTo(eyebrowRef.current,
+      gsap.fromTo(leftRef.current,
         { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out',
+        { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out',
           scrollTrigger: { trigger: section, start: 'top 68%' } }
       )
-      gsap.fromTo(headRef.current,
+      gsap.fromTo(rightRef.current,
         { opacity: 0, y: 28 },
         { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', delay: 0.1,
           scrollTrigger: { trigger: section, start: 'top 68%' } }
-      )
-      gsap.fromTo(formRef.current,
-        { opacity: 0, y: 32 },
-        { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.3,
-          scrollTrigger: { trigger: section, start: 'top 65%' } }
       )
     })
   }, { scope: sectionRef })
@@ -46,77 +39,84 @@ export default function PSnarkletter() {
     <section
       ref={sectionRef}
       data-panel="7"
-      style={{
-        background:     '#363231',
-        minHeight:      '100vh',
-        display:        'flex',
-        flexDirection:  'column',
-        justifyContent: 'center',
-        padding:        '120px 10vw',
-        borderTop:      '0.5px solid rgba(239,235,226,0.06)',
-      }}
+      style={{ background: '#EEE9E3', color: '#241E28' }}
     >
-      <div style={{ maxWidth: '680px' }}>
+      <div className="hp-container snarkletter-grid" style={{ paddingTop: '92px', paddingBottom: '72px' }}>
 
-        {/* Eyebrow */}
-        <div ref={eyebrowRef} style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '40px', opacity: 0 }}>
-          <div style={{ width: '40px', height: '0.5px', background: 'rgba(239,235,226,0.3)', flexShrink: 0 }} />
-          <span style={{
-            fontFamily:    'var(--font-ibm-plex-mono, var(--font-dm-mono))',
-            fontSize:      '10px',
-            letterSpacing: '0.28em',
-            textTransform: 'uppercase',
-            color:         'rgba(239,235,226,0.4)',
-          }}>
-            The Snarkletter
-          </span>
-        </div>
+        {/* LEFT — eyebrow + heading + supporting */}
+        <div ref={leftRef} style={{ opacity: 0 }}>
 
-        {/* Heading + sub */}
-        <div ref={headRef} style={{ marginBottom: '56px', opacity: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '28px' }}>
+            <div style={{ width: '32px', height: '1px', background: '#8B5E3C', flexShrink: 0 }} />
+            <span style={{
+              fontFamily:    'var(--font-ibm-plex-mono, monospace)',
+              fontSize:      '10px',
+              letterSpacing: '0.24em',
+              textTransform: 'uppercase',
+              color:         '#8B5E3C',
+            }}>
+              07 — The Newsletter
+            </span>
+          </div>
+
           <h2 style={{
-            fontFamily:    'var(--font-manrope, var(--font-cormorant))',
-            fontSize:      'clamp(32px, 4vw, 58px)',
+            fontFamily:    'var(--font-manrope, sans-serif)',
+            fontSize:      'clamp(32px, 4.1vw, 48px)',
             fontWeight:    700,
-            color:         'var(--cream)',
-            letterSpacing: '-0.03em',
-            lineHeight:    1.05,
-            margin:        '0 0 24px 0',
+            color:         '#241e28',
+            letterSpacing: '-0.06em',
+            lineHeight:    1.1,
+            margin:        '0 0 12px 0',
           }}>
-            No pitch, no funnel.
+            The Snarkletter.
           </h2>
+
           <p style={{
-            fontFamily: 'var(--font-ibm-plex-mono, var(--font-dm-mono))',
-            fontSize:   '14px',
-            lineHeight: 1.85,
-            color:      'rgba(239,235,226,0.55)',
-            margin:     0,
-            maxWidth:   '520px',
+            fontFamily:    'var(--font-manrope, sans-serif)',
+            fontSize:      'clamp(16px, 1.4vw, 18px)',
+            fontWeight:    500,
+            color:         '#6B6460',
+            margin:        0,
+            letterSpacing: '-0.01em',
           }}>
-            What&apos;s actually breaking in real files this week — the version agents tell their friends, not their broker.
+            Less corporate fluff. More real estate reality.
           </p>
         </div>
 
-        {/* Kit embed */}
-        <div ref={formRef} style={{ opacity: 0 }}>
-          <KitSnarkletterEmbed />
+        {/* RIGHT — body + CTA */}
+        <div ref={rightRef} className="snarkletter-right-offset" style={{ opacity: 0 }}>
+
           <p style={{
-            fontFamily: 'var(--font-ibm-plex-mono, var(--font-dm-mono))',
-            fontSize:   '10px',
-            letterSpacing: '0.06em',
-            color:      'rgba(239,235,226,0.25)',
-            marginTop:  '16px',
-            lineHeight: 1.6,
+            fontFamily: 'var(--font-manrope, sans-serif)',
+            fontSize:   '15px',
+            lineHeight: 1.85,
+            color:      'rgba(36,30,40,0.6)',
+            margin:     '0 0 36px 0',
           }}>
-            No spam. Unsubscribe anytime. Or read the{' '}
-            <a
-              href="/snarkletter"
-              style={{ color: 'rgba(239,235,226,0.4)', textDecoration: 'underline' }}
-            >
-              full archive
-            </a>.
+            Real estate operations, lessons from the trenches and an occasional well-deserved eye roll. Delivered to your inbox.
           </p>
+
+          <a
+            href="/snarkletter"
+            style={{
+              display:        'inline-block',
+              fontFamily:     'var(--font-ibm-plex-mono, monospace)',
+              fontSize:       '11px',
+              letterSpacing:  '0.16em',
+              textTransform:  'uppercase',
+              background:     '#114B4D',
+              color:          '#EEE9E3',
+              padding:        '16px 36px',
+              textDecoration: 'none',
+              transition:     'background 0.2s',
+            }}
+            onMouseEnter={e => { e.currentTarget.style.background = '#0d3a3c' }}
+            onMouseLeave={e => { e.currentTarget.style.background = '#114B4D' }}
+          >
+            EXPLORE THE SNARKLETTER ↗
+          </a>
         </div>
+
       </div>
     </section>
   )
