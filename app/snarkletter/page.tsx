@@ -623,6 +623,8 @@ export default function SnarkletterPage() {
 
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
+      const active = document.activeElement
+      if (active && active !== document.body && active !== document.documentElement) return
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         const next = Math.min(activePanelRef.current + 1, 3)
         panelEls.current[next]?.scrollIntoView({ behavior: 'smooth' })
