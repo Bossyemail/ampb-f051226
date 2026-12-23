@@ -125,7 +125,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const suppressTracking = process.env.NEXT_PUBLIC_PREVIEW === 'true'
+  const suppressTracking =
+    process.env.NEXT_PUBLIC_PREVIEW === 'true' &&
+    process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
   return (
       <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} ${dmMono.variable} ${lora.variable} ${newsreader.variable} ${manrope.variable} ${ibmPlexMono.variable}`}>
         <head>

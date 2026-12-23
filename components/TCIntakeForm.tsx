@@ -4,7 +4,9 @@ import { useRef, useState } from 'react'
 import styles from './TCIntakeForm.module.css'
 import { trackEvent } from '@/lib/analytics'
 
-const IS_MOCK = process.env.NEXT_PUBLIC_TC_MOCK === 'true'
+const IS_MOCK =
+  process.env.NEXT_PUBLIC_TC_MOCK === 'true' &&
+  process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production'
 
 type FormData = {
   firstName:        string

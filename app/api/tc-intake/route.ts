@@ -117,8 +117,11 @@ export async function POST(req: NextRequest) {
   const rateLimitResponse = withRateLimit(rateLimiters.contact, getClientIdentifier)(req)
   if (rateLimitResponse) return rateLimitResponse
 
-  // Preview QA mock — bypasses Resend entirely; set TC_INTAKE_MOCK=true in Vercel preview env
-  if (process.env.TC_INTAKE_MOCK === 'true') return NextResponse.json({ ok: true })
+  // Preview QA mock — bypasses Resend entirely; set TC_INTAKE_MOCK=true in Vercel preview env.
+  // Secondary guard on VERCEL_ENV prevents bypass even if the flag is accidentally set in production.
+  if (process.env.TC_INTAKE_MOCK === 'true' && process.env.VERCEL_ENV !== 'production') {
+    return NextResponse.json({ ok: true })
+  }
 
   let data: Record<string, unknown>
   try {

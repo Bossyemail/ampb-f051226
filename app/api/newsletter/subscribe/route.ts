@@ -13,6 +13,12 @@ export async function POST(request: NextRequest) {
   const rateLimitResponse = withRateLimit(rateLimiters.emailCapture, getClientIdentifier)(request);
   if (rateLimitResponse) return rateLimitResponse;
 
+  // Preview deployments — return mock success without touching the live Kit subscriber database.
+  // VERCEL_ENV is a Vercel system variable that cannot be overridden by user env vars.
+  if (process.env.VERCEL_ENV === 'preview') {
+    return NextResponse.json({ success: true, status: 'preview' });
+  }
+
   let email: string;
   let source: string;
 
