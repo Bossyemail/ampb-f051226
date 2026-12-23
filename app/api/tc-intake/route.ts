@@ -117,6 +117,9 @@ export async function POST(req: NextRequest) {
   const rateLimitResponse = withRateLimit(rateLimiters.contact, getClientIdentifier)(req)
   if (rateLimitResponse) return rateLimitResponse
 
+  // Preview QA mock — bypasses Resend entirely; set TC_INTAKE_MOCK=true in Vercel preview env
+  if (process.env.TC_INTAKE_MOCK === 'true') return NextResponse.json({ ok: true })
+
   let data: Record<string, unknown>
   try {
     data = await req.json()

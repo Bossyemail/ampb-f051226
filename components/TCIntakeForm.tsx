@@ -4,6 +4,8 @@ import { useRef, useState } from 'react'
 import styles from './TCIntakeForm.module.css'
 import { trackEvent } from '@/lib/analytics'
 
+const IS_MOCK = process.env.NEXT_PUBLIC_TC_MOCK === 'true'
+
 type FormData = {
   firstName:        string
   lastName:         string
@@ -89,6 +91,7 @@ export default function TCIntakeForm() {
   const [data, setData] = useState<FormData>(initial)
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
+  const [mockOutcome, setMockOutcome] = useState<'success' | 'error'>('success')
   const submittingRef = useRef(false)
 
   function setRadio(field: keyof FormData, value: string) {
@@ -115,6 +118,8 @@ export default function TCIntakeForm() {
       return
     }
     setFieldErrors({})
+
+    if (IS_MOCK) { setStatus(mockOutcome); return }
 
     submittingRef.current = true
     setStatus('submitting')
@@ -459,6 +464,19 @@ export default function TCIntakeForm() {
           I understand that new files are accepted only from onboarded clients and must be submitted on the day the contract is fully executed and delivered.
         </label>
       </div>
+
+      {IS_MOCK && (
+        <div style={{ display:'flex', gap:'8px', alignItems:'center', flexWrap:'wrap', padding:'10px 14px', margin:'0 0 16px 0', background:'#111827', border:'1px dashed rgba(255,255,255,0.18)', borderRadius:'4px' }}>
+          <span style={{ fontFamily:'monospace', fontSize:'10px', letterSpacing:'0.12em', color:'rgba(255,255,255,0.35)', textTransform:'uppercase' }}>QA Mock</span>
+          <button type="button" onClick={() => setMockOutcome('success')} style={{ padding:'3px 10px', fontSize:'11px', fontFamily:'monospace', cursor:'pointer', background: mockOutcome === 'success' ? '#10b981' : 'transparent', color: mockOutcome === 'success' ? '#fff' : 'rgba(255,255,255,0.45)', border:'1px solid rgba(255,255,255,0.2)', borderRadius:'3px' }}>
+            ✓ Success
+          </button>
+          <button type="button" onClick={() => setMockOutcome('error')} style={{ padding:'3px 10px', fontSize:'11px', fontFamily:'monospace', cursor:'pointer', background: mockOutcome === 'error' ? '#ef4444' : 'transparent', color: mockOutcome === 'error' ? '#fff' : 'rgba(255,255,255,0.45)', border:'1px solid rgba(255,255,255,0.2)', borderRadius:'3px' }}>
+            ✕ Error
+          </button>
+          <span style={{ fontFamily:'monospace', fontSize:'10px', color:'rgba(255,255,255,0.25)' }}>no emails sent</span>
+        </div>
+      )}
 
       <button
         type="submit"
