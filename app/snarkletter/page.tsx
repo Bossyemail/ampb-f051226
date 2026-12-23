@@ -643,12 +643,12 @@ export default function SnarkletterPage() {
       <SocialBar />
       <PanelIndex activePanel={activePanel} panelEls={panelEls.current} total={4} />
 
-      <main>
+      <div>
         <P1Hero />
         <P1bWhyThisExists />
         <P2WhatYouGet />
         <P3Subscribe />
-      </main>
+      </div>
       <Footer easterEgg />
     </>
   )

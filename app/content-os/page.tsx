@@ -896,7 +896,7 @@ export default function ContentOSPage() {
       <SocialBar />
       <PanelIndex activePanel={activePanel} panelEls={panelEls.current} total={8} />
 
-      <main style={{ margin: 0, padding: 0, display: 'block', gap: 0 }}>
+      <div style={{ margin: 0, padding: 0, display: 'block', gap: 0 }}>
         <P1Hero />
         <P1bStats />
         <div className="border-t border-white/[0.06] mx-16" />
@@ -909,7 +909,7 @@ export default function ContentOSPage() {
         <div className="border-t border-white/[0.06] mx-16" />
         <P6Objections />
         <P7PricingCTA />
-      </main>
+      </div>
       <Footer />
     </>
   )

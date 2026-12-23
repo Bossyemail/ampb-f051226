@@ -479,227 +479,6 @@ const CARD_CONTENT = [
   },
 ]
 
-function __MobileCarousel_DELETED({ onCardChange }: { onCardChange: (i: number) => void }) {
-  const [current,   setCurrent]  = useState(0)
-  const containerRef = useRef<HTMLDivElement>(null)
-  const currentRef   = useRef(0)           // always-fresh ref for event handlers
-  const onChangeRef  = useRef(onCardChange) // avoid stale closure on prop
-
-  useEffect(() => { onChangeRef.current = onCardChange }, [onCardChange])
-
-  // Dot-tap navigation (also used internally)
-  const goTo = (idx: number) => {
-    const next = Math.max(0, Math.min(N - 1, idx))
-    currentRef.current = next
-    setCurrent(next)
-    onChangeRef.current(next)
-    gsap.to('html', { backgroundColor: CARD_BG[next], duration: 0.4, ease: 'power2.out' })
-  }
-
-  // Non-passive touch listener so we can call preventDefault() on vertical gestures
-  useEffect(() => {
-    const el = containerRef.current
-    if (!el) return
-
-    let startY = 0
-    let startX = 0
-    let axis: 'v' | 'h' | null = null  // locked once gesture direction is clear
-
-    const onStart = (e: TouchEvent) => {
-      startY = e.touches[0].clientY
-      startX = e.touches[0].clientX
-      axis   = null
-    }
-
-    const onMove = (e: TouchEvent) => {
-      const dy = e.touches[0].clientY - startY
-      const dx = e.touches[0].clientX - startX
-
-      // Lock axis after 8px of movement to distinguish scroll from swipe
-      if (axis === null && (Math.abs(dy) > 8 || Math.abs(dx) > 8)) {
-        axis = Math.abs(dy) >= Math.abs(dx) ? 'v' : 'h'
-      }
-
-      if (axis === 'v') {
-        // At first card + swipe down, or last card + swipe up → let page scroll through
-        const atEdge = (currentRef.current === 0 && dy > 0) ||
-                       (currentRef.current === N - 1 && dy < 0)
-        if (!atEdge) e.preventDefault()
-      }
-    }
-
-    const onEnd = (e: TouchEvent) => {
-      if (axis !== 'v') return
-      const dy = e.changedTouches[0].clientY - startY
-      if      (dy < -60) { const n = Math.min(N - 1, currentRef.current + 1); currentRef.current = n; setCurrent(n); onChangeRef.current(n); gsap.to('html', { backgroundColor: CARD_BG[n], duration: 0.4, ease: 'power2.out' }) }
-      else if (dy >  60) { const n = Math.max(0,     currentRef.current - 1); currentRef.current = n; setCurrent(n); onChangeRef.current(n); gsap.to('html', { backgroundColor: CARD_BG[n], duration: 0.4, ease: 'power2.out' }) }
-    }
-
-    el.addEventListener('touchstart', onStart, { passive: true  })
-    el.addEventListener('touchmove',  onMove,  { passive: false })
-    el.addEventListener('touchend',   onEnd,   { passive: true  })
-    return () => {
-      el.removeEventListener('touchstart', onStart)
-      el.removeEventListener('touchmove',  onMove)
-      el.removeEventListener('touchend',   onEnd)
-    }
-  }, [])  // runs once; reads state via currentRef / onChangeRef
-
-  return (
-    <div ref={containerRef} data-panel="1" style={{ overflow: 'hidden', position: 'relative', width: '100%' }}>
-      {/* Track — no live drag offset; gesture fires a clean snap transition */}
-      <div
-        style={{
-          display:     'flex',
-          transform:   `translateX(${-current * 100}vw)`,
-          transition:  'transform 0.38s cubic-bezier(0.25,1,0.5,1)',
-          willChange:  'transform',
-          touchAction: 'none',  // we manage all gestures manually
-        }}
-      >
-        {CARD_CONTENT.map((card, i) => (
-          <div key={i} style={{
-            width:      '100vw',
-            minWidth:   '100vw',
-            flexShrink: 0,
-            position:   'relative',
-            background: CARD_BG[i],
-          }}>
-            {/* Background image + overlay.
-                CARD_OVERLAYS uses directional `to right` gradients for the desktop
-                side-by-side layout (text left, photo right). On mobile the text is
-                centered, so the light right-end of each gradient lets photos bleed
-                through inconsistently (especially card 02's teal overlay over a
-                warm sunset photo). Replace with a single uniform dark overlay here;
-                CARD_OVERLAYS remains untouched for the desktop CardCarousel. */}
-            {CARD_IMAGES[i] && (
-              <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={CARD_IMAGES[i]!} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', zIndex: 0 }} />
-                <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'rgba(22,19,18,0.72)' }} />
-              </>
-            )}
-            <div style={{ position: 'absolute', inset: 0, background: 'rgba(22,19,18,0.40)', zIndex: 2, pointerEvents: 'none' }} />
-
-            {/* Section label — top-left */}
-            <div style={{ position: 'absolute', left: '20px', top: '18px', zIndex: 10, display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span style={{ display: 'inline-block', width: '18px', height: '0.5px', background: 'rgba(239,235,226,0.4)', flexShrink: 0 }} />
-              <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.35em', textTransform: 'uppercase', color: 'rgba(239,235,226,0.55)' }}>
-                {card.label}
-              </span>
-            </div>
-
-            {/* Live counter — top-right (updates per current slide) */}
-            <div style={{ position: 'absolute', top: '18px', right: '20px', fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.12em', color: 'rgba(239,235,226,0.45)', zIndex: 10 }}>
-              {card.num} / {String(N).padStart(2, '0')}
-            </div>
-
-            {/* Ghost number */}
-            <div style={{ position: 'absolute', bottom: '20px', left: '16px', fontFamily: 'var(--font-cormorant)', fontSize: '5rem', fontWeight: 300, color: 'rgba(255,255,255,0.05)', lineHeight: 1, userSelect: 'none', pointerEvents: 'none', zIndex: 3 }}>
-              {card.num}
-            </div>
-
-            {/* Card content */}
-            <div className="mobile-carousel-inner" style={{ position: 'relative', zIndex: 4, padding: '72px 22px 72px', textAlign: 'center' }}>
-              <h2 style={{ margin: '0 0 12px 0' }}>
-                <span style={{ display: 'block', fontFamily: 'var(--font-cormorant)', fontStyle: 'italic', fontWeight: 400, color: 'var(--cream)', lineHeight: 1.25 }}>
-                  {card.headline1}
-                </span>
-                <span style={{ display: 'block', fontFamily: 'var(--font-cormorant)', fontStyle: 'italic', fontWeight: 400, color: 'var(--cream)', lineHeight: 1.25 }}>
-                  {card.headline2}
-                </span>
-              </h2>
-              {card.mobileBody}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Nav bar: prev arrow · dots · next arrow.
-          Fixed dark background — CARD_BG[current] was used here before, which
-          turned the entire bar solid teal on card 02 (CARD_BG[1] = #114B4D),
-          making it look like a thick teal block. Neutral dark tone works for
-          all 5 card color schemes without creating a distinct visible bar. */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '6px 4px 14px', background: '#181514' }}>
-
-        {/* ← prev */}
-        <button
-          onClick={() => goTo(current - 1)}
-          disabled={current === 0}
-          aria-label="Previous card"
-          style={{
-            display:        'flex',
-            alignItems:     'center',
-            justifyContent: 'center',
-            minWidth:       '44px',
-            height:         '44px',
-            background:     'none',
-            border:         'none',
-            padding:        0,
-            cursor:         current === 0 ? 'default' : 'pointer',
-            opacity:        current === 0 ? 0.12 : 0.45,
-            transition:     'opacity 0.2s',
-            fontFamily:     'var(--font-dm-mono)',
-            fontSize:       '15px',
-            color:          'var(--cream)',
-            letterSpacing:  '0.05em',
-          }}
-        >
-          ←
-        </button>
-
-        {/* dots */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          {CARD_CONTENT.map((_, i) => (
-            <button
-              key={i}
-              aria-label={`Slide ${i + 1} of ${N}`}
-              onClick={() => goTo(i)}
-              style={{
-                width:        i === current ? '20px' : '5px',
-                height:       '5px',
-                background:   i === current ? 'rgba(239,235,226,0.75)' : 'rgba(239,235,226,0.2)',
-                border:       'none',
-                borderRadius: '3px',
-                cursor:       'pointer',
-                transition:   'width 0.3s ease, background 0.3s ease',
-                padding:      0,
-                flexShrink:   0,
-              }}
-            />
-          ))}
-        </div>
-
-        {/* → next */}
-        <button
-          onClick={() => goTo(current + 1)}
-          disabled={current === N - 1}
-          aria-label="Next card"
-          style={{
-            display:        'flex',
-            alignItems:     'center',
-            justifyContent: 'center',
-            minWidth:       '44px',
-            height:         '44px',
-            background:     'none',
-            border:         'none',
-            padding:        0,
-            cursor:         current === N - 1 ? 'default' : 'pointer',
-            opacity:        current === N - 1 ? 0.12 : 0.45,
-            transition:     'opacity 0.2s',
-            fontFamily:     'var(--font-dm-mono)',
-            fontSize:       '15px',
-            color:          'var(--cream)',
-            letterSpacing:  '0.05em',
-          }}
-        >
-          →
-        </button>
-
-      </div>
-    </div>
-  )
-}
 
 // ─── Card carousel (desktop + mobile) ─────────────────────────────────────────
 function CardCarousel({ onCardChange }: { onCardChange: (i: number) => void }) {
@@ -1057,6 +836,8 @@ export default function AboutPage() {
 
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
+      const active = document.activeElement
+      if (active && active !== document.body && active !== document.documentElement) return
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         const next = Math.min(activePanelRef.current + 1, 2)
         panelEls.current[next]?.scrollIntoView({ behavior: 'smooth' })
@@ -1076,7 +857,7 @@ export default function AboutPage() {
       <CinemaNav />
       <SocialBar />
 
-      <main>
+      <div>
         <HeroPanel />
         <StatsStrip />
         <ExperienceTimeline />
@@ -1085,7 +866,7 @@ export default function AboutPage() {
           <CardCarousel onCardChange={setActiveSection} />
         </div>
         <CTAClose />
-      </main>
+      </div>
       <Footer />
     </>
   )

@@ -417,7 +417,7 @@ export default function ArchiveClient({ articles }: { articles: ArticleMeta[] })
       </header>
 
       {/* ── Content ───────────────────────────────────────────────── */}
-      <main id="main-content" tabIndex={-1}>
+      <div>
         {isFiltering ? (
           <FilteredResults
             articles={filtered}
@@ -439,7 +439,7 @@ export default function ArchiveClient({ articles }: { articles: ArticleMeta[] })
             />
           </>
         )}
-      </main>
+      </div>
     </>
   )
 }

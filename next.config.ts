@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === 'development'
+
 const nextConfig: NextConfig = {
   async redirects() {
     return [
@@ -19,12 +21,6 @@ const nextConfig: NextConfig = {
         permanent:   true,
       },
     ]
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
   },
   async headers() {
     return [
@@ -60,7 +56,7 @@ const nextConfig: NextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' *.googletagmanager.com *.google-analytics.com *.clerk.dev *.clerk.accounts.dev tracker.metricool.com va.vercel-scripts.com https://*.kit.com",
+              `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} *.googletagmanager.com *.google-analytics.com *.clerk.dev *.clerk.accounts.dev tracker.metricool.com va.vercel-scripts.com https://*.kit.com`,
               "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
               "img-src 'self' data: blob: *.google-analytics.com *.googletagmanager.com tracker.metricool.com https://*.kit.com",
               "font-src 'self' fonts.gstatic.com https://*.kit.com",

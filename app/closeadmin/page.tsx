@@ -468,6 +468,8 @@ export default function CloseAdminPage() {
 
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
+      const active = document.activeElement
+      if (active && active !== document.body && active !== document.documentElement) return
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         const next = Math.min(activePanelRef.current + 1, 3)
         panelEls.current[next]?.scrollIntoView({ behavior: 'smooth' })
@@ -488,12 +490,12 @@ export default function CloseAdminPage() {
       <SocialBar />
       <PanelIndex activePanel={activePanel} panelEls={panelEls.current} total={4} />
 
-      <main>
+      <div>
         <P1Hero />
         <P2Suite />
         <P3Proof />
         <P4CTA />
-      </main>
+      </div>
       <Footer hideSocial />
     </>
   )

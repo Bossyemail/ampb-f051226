@@ -7,8 +7,7 @@ import Link from 'next/link';
 import StickyNavigation from '@/components/StickyNavigation';
 import Footer from '@/components/Footer';
 import PreFooterCanvasBlend from '@/components/PreFooterCanvasBlend';
-import { trackPageView, trackButtonClick, trackVideoEvent, trackScrollDepth, trackTimeOnPage } from '@/utils/analytics';
-import { structuredData, organizationData, breadcrumbData } from './structured-data';
+import { trackButtonClick, trackVideoEvent, trackScrollDepth, trackTimeOnPage } from '@/utils/analytics';
 
 export default function DeployPage() {
   const startTime = useRef(Date.now());
@@ -16,9 +15,6 @@ export default function DeployPage() {
   const [activeTab, setActiveTab] = useState(1);
 
   useEffect(() => {
-    // Track page view
-    trackPageView('ClauseVault Deploy Page');
-
     // Track time on page
     const handleBeforeUnload = () => {
       const timeSpent = Math.round((Date.now() - startTime.current) / 1000);
@@ -55,26 +51,6 @@ export default function DeployPage() {
 
   return (
     <>
-      {/* Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationData),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbData),
-        }}
-      />
-      
       <div className="min-h-screen bg-gradient-to-b from-[#121216] via-[#0c0d11] to-[#0a0a0d] text-white">
         {/* Enhanced Sticky Navigation */}
         <StickyNavigation />
@@ -108,14 +84,14 @@ export default function DeployPage() {
                     >
                       Hi,
                     </motion.p>
-                    <motion.h2 
+                    <motion.h1
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: 0.4 }}
                       className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-2 leading-tight"
                     >
                       Meet ClauseVault
-                    </motion.h2>
+                    </motion.h1>
                     <motion.p 
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -208,9 +184,9 @@ export default function DeployPage() {
         <section className="pt-16 pb-4 px-4 lg:px-8 relative z-10 bg-[#121216]">
           <div className="relative z-10 flex justify-center">
             <div className="max-w-4xl text-center">
-              <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-6">
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-6">
                 Your Contract Cheat Code
-              </h1>
+              </h2>
               <p className="text-base text-gray-300 leading-relaxed mb-4">
                 Your deal isn't dying because you can't sell.
               </p>

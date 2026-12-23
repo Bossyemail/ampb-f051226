@@ -203,7 +203,7 @@ export default function ToolsPage() {
         <div className="h-px w-full bg-white/10"></div>
       </section>
 
-      <main className="relative mx-auto max-w-6xl px-6 sm:px-10" style={{ backgroundColor: '#0B0C0F' }}>
+      <div className="relative mx-auto max-w-6xl px-6 sm:px-10" style={{ backgroundColor: '#0B0C0F' }}>
 
         {/* SECTION: CloseAdmin */}
         <section id="closeadmin" className="py-14">
@@ -323,7 +323,7 @@ export default function ToolsPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
 
       <div className="py-24 sm:py-32"></div>
       <Footer />

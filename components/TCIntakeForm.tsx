@@ -83,9 +83,12 @@ function CheckOption({ name, value, label, checked, onChange }: {
   )
 }
 
+type FieldErrors = Partial<Record<'transactionSides' | 'startDate' | 'q1', string>>
+
 export default function TCIntakeForm() {
   const [data, setData] = useState<FormData>(initial)
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const submittingRef = useRef(false)
 
   function setRadio(field: keyof FormData, value: string) {
@@ -102,6 +105,17 @@ export default function TCIntakeForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (submittingRef.current) return
+
+    const errors: FieldErrors = {}
+    if (!data.transactionSides) errors.transactionSides = 'Please select which transactions you handle.'
+    if (!data.startDate)        errors.startDate        = 'Please select an anticipated start date.'
+    if (!data.q1)               errors.q1               = 'Please let us know how the pricing aligns for you.'
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors)
+      return
+    }
+    setFieldErrors({})
+
     submittingRef.current = true
     setStatus('submitting')
     try {
@@ -244,30 +258,39 @@ export default function TCIntakeForm() {
         />
       </div>
 
-      <div className={styles.fieldGroup}>
+      <div className={styles.fieldGroup} role="group" aria-describedby={fieldErrors.transactionSides ? 'err-transactionSides' : undefined}>
         <div className={styles.subLabel} style={{ marginBottom: '10px' }}>Transactions you handle</div>
-        <RadioOption name="transactionSides" value="buyer"  label="Buyer-side primarily"        checked={data.transactionSides === 'buyer'}  onChange={() => setRadio('transactionSides', 'buyer')}  />
-        <RadioOption name="transactionSides" value="seller" label="Seller-side primarily"       checked={data.transactionSides === 'seller'} onChange={() => setRadio('transactionSides', 'seller')} />
-        <RadioOption name="transactionSides" value="both"   label="Both buyer and seller sides" checked={data.transactionSides === 'both'}   onChange={() => setRadio('transactionSides', 'both')}   />
+        <RadioOption name="transactionSides" value="buyer"  label="Buyer-side primarily"        checked={data.transactionSides === 'buyer'}  onChange={() => { setRadio('transactionSides', 'buyer');  setFieldErrors(e => ({ ...e, transactionSides: undefined })) }}  />
+        <RadioOption name="transactionSides" value="seller" label="Seller-side primarily"       checked={data.transactionSides === 'seller'} onChange={() => { setRadio('transactionSides', 'seller'); setFieldErrors(e => ({ ...e, transactionSides: undefined })) }} />
+        <RadioOption name="transactionSides" value="both"   label="Both buyer and seller sides" checked={data.transactionSides === 'both'}   onChange={() => { setRadio('transactionSides', 'both');   setFieldErrors(e => ({ ...e, transactionSides: undefined })) }}   />
+        {fieldErrors.transactionSides && (
+          <p id="err-transactionSides" className={styles.fieldError} role="alert">{fieldErrors.transactionSides}</p>
+        )}
       </div>
 
-      <div className={styles.fieldGroup}>
+      <div className={styles.fieldGroup} role="group" aria-describedby={fieldErrors.startDate ? 'err-startDate' : undefined}>
         <div className={styles.subLabel} style={{ marginBottom: '10px' }}>Anticipated start date</div>
-        <RadioOption name="startDate" value="within-30"  label="Within 30 days"                           checked={data.startDate === 'within-30'}  onChange={() => setRadio('startDate', 'within-30')}  />
-        <RadioOption name="startDate" value="1-3-months" label="Within 1–3 months"                        checked={data.startDate === '1-3-months'} onChange={() => setRadio('startDate', '1-3-months')} />
-        <RadioOption name="startDate" value="exploring"  label="Exploring options — no specific timeline" checked={data.startDate === 'exploring'}  onChange={() => setRadio('startDate', 'exploring')}  />
+        <RadioOption name="startDate" value="within-30"  label="Within 30 days"                           checked={data.startDate === 'within-30'}  onChange={() => { setRadio('startDate', 'within-30');  setFieldErrors(e => ({ ...e, startDate: undefined })) }}  />
+        <RadioOption name="startDate" value="1-3-months" label="Within 1–3 months"                        checked={data.startDate === '1-3-months'} onChange={() => { setRadio('startDate', '1-3-months'); setFieldErrors(e => ({ ...e, startDate: undefined })) }} />
+        <RadioOption name="startDate" value="exploring"  label="Exploring options — no specific timeline" checked={data.startDate === 'exploring'}  onChange={() => { setRadio('startDate', 'exploring');  setFieldErrors(e => ({ ...e, startDate: undefined })) }}  />
+        {fieldErrors.startDate && (
+          <p id="err-startDate" className={styles.fieldError} role="alert">{fieldErrors.startDate}</p>
+        )}
       </div>
 
       {/* ── Q1: Fit & Investment ──────────────────────────────────────── */}
       <div className={styles.formSection}>
         <div className={styles.formSectionLabel}>Fit &amp; Investment</div>
-        <div className={styles.qBlock}>
+        <div className={styles.qBlock} role="group" aria-describedby={fieldErrors.q1 ? 'err-q1' : undefined}>
           <span className={styles.qNum}>01</span>
           <div className={styles.qContent}>
             <div className={styles.qTitle}>How does the pricing above align with what you expect to invest in transaction coordination?</div>
-            <RadioOption name="q1" value="aligned"   label="It's in line with what I expect to pay"                            checked={data.q1 === 'aligned'}   onChange={() => setRadio('q1', 'aligned')}   />
-            <RadioOption name="q1" value="more-info" label="I'd like to understand the service in more detail before deciding" checked={data.q1 === 'more-info'} onChange={() => setRadio('q1', 'more-info')} />
-            <RadioOption name="q1" value="lower"     label="I'm looking for a lower-cost option"                               checked={data.q1 === 'lower'}     onChange={() => setRadio('q1', 'lower')}     />
+            <RadioOption name="q1" value="aligned"   label="It's in line with what I expect to pay"                            checked={data.q1 === 'aligned'}   onChange={() => { setRadio('q1', 'aligned');   setFieldErrors(e => ({ ...e, q1: undefined })) }}   />
+            <RadioOption name="q1" value="more-info" label="I'd like to understand the service in more detail before deciding" checked={data.q1 === 'more-info'} onChange={() => { setRadio('q1', 'more-info'); setFieldErrors(e => ({ ...e, q1: undefined })) }} />
+            <RadioOption name="q1" value="lower"     label="I'm looking for a lower-cost option"                               checked={data.q1 === 'lower'}     onChange={() => { setRadio('q1', 'lower');     setFieldErrors(e => ({ ...e, q1: undefined })) }}     />
+            {fieldErrors.q1 && (
+              <p id="err-q1" className={styles.fieldError} role="alert">{fieldErrors.q1}</p>
+            )}
           </div>
         </div>
       </div>

@@ -134,7 +134,7 @@ export default async function ArticlePage({
 
       <CinemaNav />
 
-      <main id="main-content" tabIndex={-1}>
+      <article>
         {/* ── Back link — above hero ───────────────────────────── */}
         <div className="fn-article-back-row">
           <Link href="/field-notes" className="fn-article-back">
@@ -235,7 +235,7 @@ export default async function ArticlePage({
             <ArticleBody article={article} />
           </div>
         )}
-      </main>
+      </article>
 
       <Footer />
     </div>

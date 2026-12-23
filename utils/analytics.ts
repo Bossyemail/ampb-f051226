@@ -1,30 +1,9 @@
-// Analytics utility for tracking user behavior
+// Analytics utility — delegates to the consent-gated implementation in lib/analytics.ts
+import { trackEvent as _trackEvent } from '@/lib/analytics'
 
-declare global {
-  interface Window {
-    gtag: (...args: unknown[]) => void;
-  }
-}
-
-// Track page views
-export const trackPageView = (page: string) => {
-  if (typeof window !== 'undefined' && window.gtag) {
-    window.gtag('config', 'G-XXXXXXXXXX', {
-      page_title: page,
-      page_location: window.location.href,
-    });
-  }
-};
-
-// Track custom events
+// Track custom events (consent-gated via lib/analytics)
 export const trackEvent = (action: string, category: string, label?: string, value?: number) => {
-  if (typeof window !== 'undefined' && window.gtag) {
-    window.gtag('event', action, {
-      event_category: category,
-      event_label: label,
-      value: value,
-    });
-  }
+  _trackEvent(action, category, label, value)
 };
 
 // Track video interactions

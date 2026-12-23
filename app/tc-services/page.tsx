@@ -1,6 +1,5 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -11,8 +10,6 @@ import CinemaNav   from '@/components/CinemaNav'
 import SocialBar   from '@/components/SocialBar'
 import PanelIndex  from '@/components/PanelIndex'
 import Footer      from '@/components/Footer'
-import TCIntakeForm from '@/components/TCIntakeForm'
-import modalStyles  from '@/components/TCIntakeModal.module.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -976,64 +973,10 @@ export default function TCServicesPage() {
   const [activePanel, setActivePanel] = useState(0)
   const activePanelRef                = useRef(0)
   const panelEls                      = useRef<(HTMLElement | null)[]>([])
-  const [modalOpen, setModalOpen]     = useState(false)
-  const [mounted, setMounted]         = useState(false)
-  const lastFocusRef                  = useRef<HTMLElement | null>(null)
-  const modalCloseRef                 = useRef<HTMLButtonElement>(null)
 
   function openModal() {
-    lastFocusRef.current = document.activeElement as HTMLElement
-    setModalOpen(true)
+    window.dispatchEvent(new CustomEvent('open-tc-intake'))
   }
-
-  useEffect(() => setMounted(true), [])
-  useEffect(() => {
-    document.body.style.overflow = modalOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
-  }, [modalOpen])
-  useEffect(() => {
-    if (!modalOpen) return
-    const handle = (e: KeyboardEvent) => { if (e.key === 'Escape') setModalOpen(false) }
-    window.addEventListener('keydown', handle)
-    return () => window.removeEventListener('keydown', handle)
-  }, [modalOpen])
-
-  // Focus close button on open; restore focus to trigger element on close.
-  useEffect(() => {
-    if (modalOpen) {
-      modalCloseRef.current?.focus()
-    } else {
-      lastFocusRef.current?.focus()
-      lastFocusRef.current = null
-    }
-  }, [modalOpen])
-
-  // Tab / Shift+Tab focus trap while modal is open.
-  useEffect(() => {
-    if (!modalOpen) return
-    const trapFocus = (e: KeyboardEvent) => {
-      if (e.key !== 'Tab') return
-      const panel = document.querySelector<HTMLElement>('[role="dialog"]')
-      if (!panel) return
-      const focusable = Array.from(
-        panel.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), ' +
-          'select:not([disabled]), textarea:not([disabled]), ' +
-          '[tabindex]:not([tabindex="-1"])'
-        )
-      ).filter(el => el.offsetParent !== null)
-      if (focusable.length === 0) return
-      const first = focusable[0]
-      const last  = focusable[focusable.length - 1]
-      if (e.shiftKey) {
-        if (document.activeElement === first) { e.preventDefault(); last.focus() }
-      } else {
-        if (document.activeElement === last)  { e.preventDefault(); first.focus() }
-      }
-    }
-    window.addEventListener('keydown', trapFocus)
-    return () => window.removeEventListener('keydown', trapFocus)
-  }, [modalOpen])
 
   useEffect(() => {
     document.documentElement.classList.add('cinema')
@@ -1074,6 +1017,8 @@ export default function TCServicesPage() {
 
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
+      const active = document.activeElement
+      if (active && active !== document.body && active !== document.documentElement) return
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         const next = Math.min(activePanelRef.current + 1, 8)
         panelEls.current[next]?.scrollIntoView({ behavior: 'smooth' })
@@ -1094,7 +1039,7 @@ export default function TCServicesPage() {
       <SocialBar />
       <PanelIndex activePanel={activePanel} panelEls={panelEls.current} total={9} />
 
-      <main style={{ margin: 0, padding: 0, display: 'block', gap: 0 }}>
+      <div style={{ margin: 0, padding: 0, display: 'block', gap: 0 }}>
         <P1Hero onOpen={openModal} />
         <P1bCredibility />
         <div className="border-t border-white/[0.06] mx-16" />
@@ -1108,31 +1053,8 @@ export default function TCServicesPage() {
         <P6FAQ />
         <PFieldNotesReading />
         <P6CTA onOpen={openModal} />
-      </main>
+      </div>
       <Footer />
-
-      {mounted && modalOpen && createPortal(
-        <div
-          className={modalStyles.overlay}
-          onClick={e => { if (e.target === e.currentTarget) setModalOpen(false) }}
-        >
-          <div className={modalStyles.panel} role="dialog" aria-modal="true" aria-label="TC Intake Form">
-            <button
-              ref={modalCloseRef}
-              type="button"
-              onClick={() => setModalOpen(false)}
-              className={modalStyles.closeBtn}
-              aria-label="Close"
-            >
-              ×
-            </button>
-            <div className={modalStyles.panelInner}>
-              <TCIntakeForm />
-            </div>
-          </div>
-        </div>,
-        document.body
-      )}
     </>
   )
 }

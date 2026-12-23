@@ -113,9 +113,9 @@ export default function LegalPage({ eyebrow, headline, subhead, lastUpdated, chi
       }} />
 
       {/* ── Body ─────────────────────────────────────────────────────────── */}
-      <main className="legal-pad" style={{ paddingTop: '0', paddingBottom: '96px' }}>
+      <div className="legal-pad" style={{ paddingTop: '0', paddingBottom: '96px' }}>
         {children}
-      </main>
+      </div>
 
       <Footer />
     </div>

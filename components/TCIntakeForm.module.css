@@ -339,6 +339,14 @@
   letter-spacing: 0.04em;
 }
 
+.fieldError {
+  font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
+  font-size: 11px;
+  color: #c0392b;
+  margin-top: 8px;
+  letter-spacing: 0.04em;
+}
+
 .footnote {
   font-family: var(--font-ibm-plex-mono, "IBM Plex Mono", monospace);
   font-size: 10px;

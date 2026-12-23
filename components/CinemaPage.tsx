@@ -113,7 +113,7 @@ export default function CinemaPage({ articles }: Props) {
       <SocialBar />
       <PanelIndex activePanel={activePanel} panelEls={panelEls.current} total={TOTAL_PANELS} />
 
-      <main>
+      <div>
         <P1Intro />
         <PService />
         <PExperience />
@@ -124,7 +124,7 @@ export default function CinemaPage({ articles }: Props) {
         <PSnarkletter />
         <PSearchSection />
         <P8CTA />
-      </main>
+      </div>
       <Footer easterEgg />
     </>
   )
