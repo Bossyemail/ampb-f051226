@@ -208,9 +208,8 @@ function P1Hero() {
         <div ref={ctaRef} style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '12px' }}>
           <button
             onClick={() => window.open('https://agentcontentengine.netlify.app', '_blank', 'noopener,noreferrer')}
-            style={{ background: 'var(--teal)', color: 'var(--cream)', fontFamily: 'var(--font-dm-mono)', fontSize: '11px', letterSpacing: '0.16em', textTransform: 'uppercase', padding: '18px 0', width: '280px', border: 'none', cursor: 'pointer', transition: 'background 0.2s', flexShrink: 0 }}
-            onMouseEnter={e => { e.currentTarget.style.background = 'var(--teal2)' }}
-            onMouseLeave={e => { e.currentTarget.style.background = 'var(--teal)' }}
+            className="btn-teal"
+            style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '11px', letterSpacing: '0.16em', textTransform: 'uppercase', padding: '18px 0', width: '280px', border: 'none', flexShrink: 0 }}
           >
             Build Your Content Reflex →
           </button>
@@ -877,6 +876,8 @@ export default function ContentOSPage() {
 
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
+      const active = document.activeElement
+      if (active && active !== document.body && active !== document.documentElement) return
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         const next = Math.min(activePanelRef.current + 1, 7)
         panelEls.current[next]?.scrollIntoView({ behavior: 'smooth' })
@@ -897,7 +898,7 @@ export default function ContentOSPage() {
       <SocialBar />
       <PanelIndex activePanel={activePanel} panelEls={panelEls.current} total={8} />
 
-      <main style={{ margin: 0, padding: 0, display: 'block', gap: 0 }}>
+      <div style={{ margin: 0, padding: 0, display: 'block', gap: 0 }}>
         <P1Hero />
         <P1bStats />
         <div className="border-t border-white/[0.06] mx-16" />
@@ -910,7 +911,7 @@ export default function ContentOSPage() {
         <div className="border-t border-white/[0.06] mx-16" />
         <P6Objections />
         <P7PricingCTA />
-      </main>
+      </div>
       <Footer />
     </>
   )

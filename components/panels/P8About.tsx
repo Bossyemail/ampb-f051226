@@ -18,56 +18,68 @@ export default function P8About() {
     const section = sectionRef.current
     if (!section) return
 
-    // Image scale scrub
-    gsap.fromTo(imgRef.current,
-      { scale: 1.08 },
-      {
-        scale: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start:   'top bottom',
-          end:     'bottom top',
-          scrub:   2,
-        },
-      }
-    )
+    const mm = gsap.matchMedia()
 
-    // Eyebrow fade + slide
-    gsap.fromTo(eyebrowRef.current,
-      { opacity: 0, y: 16 },
-      {
-        opacity: 1, y: 0, duration: 0.6, ease: 'power2.out',
-        scrollTrigger: { trigger: section, start: 'top 70%' },
-      }
-    )
+    mm.add('(max-width: 768px)', () => {
+      // Mobile: reveal everything immediately, no scroll trigger
+      gsap.set(eyebrowRef.current, { opacity: 1, y: 0 })
+      gsap.set([line1Ref.current, line2Ref.current], { y: 0 })
+      const paras = paraRefs.current.filter(Boolean) as HTMLParagraphElement[]
+      gsap.set(paras, { opacity: 1, y: 0 })
+    })
 
-    // Heading lines masked reveal
-    gsap.fromTo([line1Ref.current, line2Ref.current],
-      { y: '105%' },
-      {
-        y: 0, duration: 0.9, ease: 'cubic-bezier(0.16,1,0.3,1)',
-        stagger: 0.1,
-        scrollTrigger: { trigger: section, start: 'top 70%' },
-      }
-    )
+    mm.add('(min-width: 769px)', () => {
+      // Image scale scrub
+      gsap.fromTo(imgRef.current,
+        { scale: 1.08 },
+        {
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start:   'top bottom',
+            end:     'bottom top',
+            scrub:   2,
+          },
+        }
+      )
 
-    // Body paragraphs sequential fade
-    const paras = paraRefs.current.filter(Boolean) as HTMLParagraphElement[]
-    gsap.fromTo(paras,
-      { opacity: 0, y: 20 },
-      {
-        opacity: 1, y: 0, duration: 0.7, ease: 'power2.out',
-        stagger: 0.15,
-        scrollTrigger: { trigger: section, start: 'top 65%' },
-      }
-    )
+      // Eyebrow fade + slide
+      gsap.fromTo(eyebrowRef.current,
+        { opacity: 0, y: 16 },
+        {
+          opacity: 1, y: 0, duration: 0.6, ease: 'power2.out',
+          scrollTrigger: { trigger: section, start: 'top 70%' },
+        }
+      )
+
+      // Heading lines masked reveal
+      gsap.fromTo([line1Ref.current, line2Ref.current],
+        { y: '105%' },
+        {
+          y: 0, duration: 0.9, ease: 'cubic-bezier(0.16,1,0.3,1)',
+          stagger: 0.1,
+          scrollTrigger: { trigger: section, start: 'top 70%' },
+        }
+      )
+
+      // Body paragraphs sequential fade
+      const paras = paraRefs.current.filter(Boolean) as HTMLParagraphElement[]
+      gsap.fromTo(paras,
+        { opacity: 0, y: 20 },
+        {
+          opacity: 1, y: 0, duration: 0.7, ease: 'power2.out',
+          stagger: 0.15,
+          scrollTrigger: { trigger: section, start: 'top 65%' },
+        }
+      )
+    })
   }, { scope: sectionRef })
 
   return (
     <section
       ref={sectionRef}
-      data-panel="6"
+      data-panel="4"
       className="about-split-section"
       style={{
         height:              '100vh',
@@ -76,8 +88,21 @@ export default function P8About() {
         background:          '#363231',
         overflow:            'hidden',
         marginTop:           '-2px',
+        position:            'relative',
       }}
     >
+      {/* Full-width top fade — covers entire section width to blend from Reviews (#302d2c) */}
+      <div style={{
+        position:      'absolute',
+        top:           0,
+        left:          0,
+        right:         0,
+        height:        '220px',
+        background:    'linear-gradient(to bottom, #302d2c 0%, rgba(54,50,49,0.55) 45%, transparent 100%)',
+        zIndex:        10,
+        pointerEvents: 'none',
+      }} />
+
       {/* LEFT — image */}
       <div className="about-img-col" style={{ position: 'relative', overflow: 'hidden' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -96,17 +121,7 @@ export default function P8About() {
         {/* Photo protection overlay */}
         <div className="img-protect-overlay" style={{ zIndex: 2 }} />
 
-        {/* Top fade — image emerges from shared background */}
-        <div style={{
-          position:   'absolute',
-          top:        0,
-          left:       0,
-          right:      0,
-          height:     '250px',
-          background: 'linear-gradient(to bottom, #363231 0%, transparent 100%)',
-          zIndex:     3,
-          pointerEvents: 'none',
-        }} />
+        {/* Top fade handled by section-level overlay above */}
 
         {/* Left edge blend */}
         <div style={{
@@ -115,7 +130,7 @@ export default function P8About() {
           left:       0,
           bottom:     0,
           width:      '120px',
-          background: 'linear-gradient(to right, #363231 0%, transparent 100%)',
+          background: 'linear-gradient(to right, #302d2c 0%, transparent 100%)',
           zIndex:     3,
           pointerEvents: 'none',
         }} />
@@ -130,35 +145,6 @@ export default function P8About() {
           background: 'linear-gradient(to right, transparent 0%, #363231 100%)',
         }} />
 
-        {/* Credential badge bottom-left */}
-        <div style={{
-          position:   'absolute',
-          bottom:     0,
-          left:       0,
-          zIndex:     3,
-          background: 'var(--teal)',
-          padding:    '16px 24px',
-        }}>
-          <div style={{
-            fontFamily:  'var(--font-cormorant)',
-            fontSize:    '28px',
-            fontWeight:  600,
-            color:       'var(--cream)',
-            lineHeight:  1,
-          }}>
-            Top 1%
-          </div>
-          <div style={{
-            fontFamily:    'var(--font-dm-mono)',
-            fontSize:      '9px',
-            letterSpacing: '0.16em',
-            textTransform: 'uppercase',
-            color:         'rgba(239,235,226,0.65)',
-            marginTop:     '5px',
-          }}>
-            South Florida
-          </div>
-        </div>
 
         {/* Corner accent top-right */}
         <div style={{
@@ -189,15 +175,15 @@ export default function P8About() {
           marginBottom: '28px',
           opacity:      0,
         }}>
-          <div style={{ width: '24px', height: '0.5px', background: 'var(--cognac)', flexShrink: 0 }} />
+          <div style={{ width: '32px', height: '1px', background: '#BCAFAF', flexShrink: 0 }} />
           <span style={{
-            fontFamily:    'var(--font-dm-mono)',
+            fontFamily:    'var(--font-ibm-plex-mono, var(--font-dm-mono), monospace)',
             fontSize:      '10px',
             letterSpacing: '0.22em',
             textTransform: 'uppercase',
-            color:         'var(--cognac)',
+            color:         '#BCAFAF',
           }}>
-            The person behind it
+            04 — About Aylen
           </span>
         </div>
 
@@ -206,47 +192,48 @@ export default function P8About() {
           <span style={{ overflow: 'hidden', display: 'block' }}>
             <span ref={line1Ref} style={{
               display:       'block',
-              fontFamily:    'var(--font-cormorant)',
-              fontSize:      'clamp(36px, 4vw, 52px)',
-              fontWeight:    400,
-              color:         'var(--cream)',
+              fontFamily:    'var(--font-manrope, sans-serif)',
+              fontSize:      'clamp(34px, 4vw, 48px)',
+              fontWeight:    700,
+              letterSpacing: '-0.06em',
+              color:         '#eee9e3',
               transform:     'translateY(105%)',
             }}>
-              I&apos;m not a consultant.
-            </span>
-          </span>
-          <span style={{ overflow: 'hidden', display: 'block' }}>
-            <span ref={line2Ref} style={{
-              display:       'block',
-              fontFamily:    'var(--font-cormorant)',
-              fontSize:      'clamp(36px, 4vw, 52px)',
-              fontWeight:    400,
-              color:         'var(--cream)',
-              transform:     'translateY(105%)',
-            }}>
-              I&apos;m a builder{' '}
-              <em style={{ color: '#7bbcbe' }}>in the trenches.</em>
+              There&apos;s a person behind the process.
             </span>
           </span>
         </h2>
+        <p style={{ overflow: 'hidden', margin: '24px 0 0 0' }}>
+          <span ref={line2Ref} style={{
+            display:    'block',
+            fontFamily: 'var(--font-manrope, sans-serif)',
+            fontSize:   'clamp(17px, 1.5vw, 19px)',
+            fontWeight: 500,
+            color:      '#BEB8B3',
+            transform:  'translateY(105%)',
+          }}>
+            And an entire career behind the protocols.
+          </span>
+        </p>
 
         {/* Body copy */}
-        <div style={{ marginTop: '28px' }}>
+        <div style={{ marginTop: '32px' }}>
           {[
-            "20+ years managing real transactions — not hypotheticals. When the same problems showed up over and over, I stopped firefighting and started building systems that prevent the fires.",
-            "Now I do both: running TC services for South Florida's top agents and building the SaaS tools I always wished existed.",
-            "Based in Miami. Built different.",
+            "When we work together, you won't get a call center, a ticket number or an app that sends reminders without context. You get me, on every file, every single time.",
+            "Call, text or email, whichever works best for you.",
+            "I read the contract, I know your file, and I know the people working on it, from the lender to title to the agent on the other side.",
+            "Every protocol I use was earned on a real closing.",
           ].map((text, i) => (
             <p
               key={i}
               ref={el => { paraRefs.current[i] = el }}
               style={{
-                fontFamily: 'var(--font-dm-mono)',
+                fontFamily: 'var(--font-manrope, sans-serif)',
                 fontSize:   '15px',
-                fontWeight: 300,
-                lineHeight: 1.85,
-                color:      '#d4d0c8',
-                margin:     i < 2 ? '0 0 1.4em 0' : '0',
+                fontWeight: 400,
+                lineHeight: 2,
+                color:      'rgba(238,233,227,0.65)',
+                margin:     i < 3 ? '0 0 20px 0' : '0',
                 opacity:    0,
               }}
             >
@@ -255,47 +242,24 @@ export default function P8About() {
           ))}
         </div>
 
-        {/* CTAs */}
-        <div style={{ display: 'flex', gap: '16px', marginTop: '44px' }}>
-          <a href="/about"
+        {/* CTA — READ MY STORY with underline treatment */}
+        <div style={{ marginTop: '40px', display: 'inline-block' }}>
+          <a
+            href="/about"
+            className="hp-linkline"
             style={{
-              fontFamily:     'var(--font-dm-mono)',
-              fontSize:       '10px',
-              letterSpacing:  '0.16em',
-              textTransform:  'uppercase',
-              background:     '#2d6a6a',
-              color:          'var(--cream)',
-              padding:        '16px 36px',
-              textDecoration: 'none',
-              display:        'inline-block',
-              flexShrink:     0,
-              transition:     'background 0.2s',
+              fontFamily:      'var(--font-ibm-plex-mono, var(--font-dm-mono), monospace)',
+              fontSize:        '11px',
+              letterSpacing:   '0.1em',
+              textTransform:   'uppercase',
+              color:           '#eee9e3',
+              paddingBottom:   '8px',
+              borderBottomColor: '#eee9e3',
             }}
-            onMouseEnter={e => { e.currentTarget.style.background = '#3a8080' }}
-            onMouseLeave={e => { e.currentTarget.style.background = '#2d6a6a' }}
+            onMouseEnter={e => { e.currentTarget.style.borderBottomColor = '#BEB8B3' }}
+            onMouseLeave={e => { e.currentTarget.style.borderBottomColor = '#eee9e3' }}
           >
-            Read my story
-          </a>
-          <a href="https://instagram.com/aylenbuilds"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              fontFamily:     'var(--font-dm-mono)',
-              fontSize:       '10px',
-              letterSpacing:  '0.16em',
-              textTransform:  'uppercase',
-              border:         '1px solid rgba(239,235,226,0.3)',
-              color:          'var(--cream)',
-              padding:        '16px 36px',
-              textDecoration: 'none',
-              display:        'inline-block',
-              flexShrink:     0,
-              transition:     'border-color 0.2s',
-            }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(239,235,226,0.65)' }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(239,235,226,0.3)' }}
-          >
-            Follow @aylenbuilds
+            READ MY STORY ↗
           </a>
         </div>
       </div>

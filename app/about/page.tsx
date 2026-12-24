@@ -4,16 +4,17 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 
-import Cursor      from '@/components/Cursor'
-import ProgressBar from '@/components/ProgressBar'
-import CinemaNav   from '@/components/CinemaNav'
-import SocialBar   from '@/components/SocialBar'
-import PanelIndex  from '@/components/PanelIndex'
-import Footer      from '@/components/Footer'
+import Cursor                    from '@/components/Cursor'
+import ProgressBar               from '@/components/ProgressBar'
+import CinemaNav                 from '@/components/CinemaNav'
+import SocialBar                 from '@/components/SocialBar'
+import WatermarkPatch            from '@/components/WatermarkPatch'
+import Footer                   from '@/components/Footer'
+import RequestAvailabilityButton from '@/components/TCIntakeModal'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-// 3 panels: Hero · HorizontalSection · CTA
+// 3 panels: Hero · CardCarousel · CTA
 const BG = ['#363231', '#2a2827', '#114B4D']
 
 const CARD_BG = ['#2a2827', '#114B4D', '#363231', '#2a2827', '#363231']
@@ -47,9 +48,9 @@ function StickyNav({ active }: { active: number }) {
         <div key={i} style={{ display: 'flex', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <span style={{
-              fontFamily: 'var(--font-cormorant)',
-              fontSize:   '28px',
-              fontWeight: 300,
+              fontFamily: 'var(--font-ibm-plex-mono)',
+              fontSize:   '11px',
+              fontWeight: 400,
               color:      active === i ? 'rgba(239,235,226,0.4)' : 'rgba(239,235,226,0.15)',
               lineHeight: 1,
               transition: 'color 0.3s',
@@ -57,7 +58,7 @@ function StickyNav({ active }: { active: number }) {
               {String(i + 1).padStart(2, '0')}
             </span>
             <span style={{
-              fontFamily:    'var(--font-dm-mono)',
+              fontFamily:    'var(--font-ibm-plex-mono)',
               fontSize:      '10px',
               letterSpacing: '0.14em',
               textTransform: 'uppercase',
@@ -69,7 +70,7 @@ function StickyNav({ active }: { active: number }) {
           </div>
           {i < TABS.length - 1 && (
             <span style={{
-              fontFamily: 'var(--font-dm-mono)',
+              fontFamily: 'var(--font-ibm-plex-mono)',
               color:      'rgba(239,235,226,0.15)',
               margin:     '0 24px',
             }}>
@@ -84,58 +85,66 @@ function StickyNav({ active }: { active: number }) {
 
 // ─── Hero panel ──────────────────────────────────────────────────────────────
 function HeroPanel() {
-  const eyebrowRef = useRef<HTMLParagraphElement>(null)
+  const eyebrowRef = useRef<HTMLDivElement>(null)
   const name1Ref   = useRef<HTMLSpanElement>(null)
-  const name2Ref   = useRef<HTMLSpanElement>(null)
-  const ruleRef    = useRef<HTMLDivElement>(null)
   const bodyRef    = useRef<HTMLParagraphElement>(null)
 
   useEffect(() => {
-    const names = [name1Ref.current, name2Ref.current]
-    const fades = [eyebrowRef.current, ruleRef.current, bodyRef.current]
-    if (names.some(e => !e) || fades.some(e => !e)) return
-    gsap.set(names, { y: '110%' })
+    const fades = [eyebrowRef.current, bodyRef.current]
+    if (!name1Ref.current || fades.some(e => !e)) return
+    gsap.set(name1Ref.current, { y: '110%' })
     gsap.set(fades, { opacity: 0 })
-    gsap.to(names,              { y: '0%', duration: 0.9, ease: 'cubic-bezier(0.16,1,0.3,1)', stagger: 0.06, delay: 0.2 })
+    gsap.to(name1Ref.current,   { y: '0%', duration: 0.9, ease: 'cubic-bezier(0.16,1,0.3,1)', delay: 0.2 })
     gsap.to(eyebrowRef.current, { opacity: 1, duration: 0.7, delay: 0.5 })
-    gsap.to(ruleRef.current,    { opacity: 1, duration: 0.7, delay: 0.8 })
-    gsap.to(bodyRef.current,    { opacity: 1, duration: 0.7, delay: 0.9 })
+    gsap.to(bodyRef.current,    { opacity: 1, duration: 0.7, delay: 0.75 })
   }, [])
 
   return (
-    <section data-panel="0" style={{ background: '#363231', height: '100vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden', isolation: 'isolate' }}>
+    <section data-panel="0" className="about-hero-section" style={{ background: '#363231', height: '100vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden', isolation: 'isolate' }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/22.png" alt="" style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '55%', height: '100%', objectFit: 'cover', objectPosition: 'top center', zIndex: 1 }} />
-      <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '55%', zIndex: 2, background: 'linear-gradient(to right, #363231 0%, transparent 35%)' }} />
+      <img src="/images/22.png" alt="" className="hero-portrait-right" style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '55%', height: '100%', objectFit: 'cover', objectPosition: 'top center', zIndex: 1 }} />
+      <div className="hero-portrait-fade" style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '55%', zIndex: 2, background: 'linear-gradient(to right, #363231 0%, transparent 35%)' }} />
       <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '50%', zIndex: 2, background: 'linear-gradient(to top, #363231 0%, transparent 100%)' }} />
+      {/* Watermark patch — bottom-right sparkle icon */}
+      <WatermarkPatch corner="bottom-right" width={110} height={110} color="rgba(54,50,49,0.98)" style={{ zIndex: 3 }} />
 
       {/* Photo protection overlay */}
       <div className="img-protect-overlay" />
 
+      {/* Mobile-only portrait — full-width image at top of hero, hidden on desktop */}
+      <div className="about-hero-mobile-portrait">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/22.png" alt="" />
+        <div className="about-hero-mobile-fade" />
+      </div>
+
       <div className="hero-text-col-mobile" style={{ position: 'relative', zIndex: 10, width: '45%', padding: '0 0 0 6%', display: 'flex', flexDirection: 'column' }}>
-        <p ref={eyebrowRef} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.22em', color: 'var(--cognac)', textTransform: 'uppercase', margin: '0 0 2rem 0', opacity: 0 }}>
-          Deal Flow Architect · Systems Builder · Real Estate Operator
-        </p>
-        <h1 style={{ margin: 0, lineHeight: 0.92 }}>
+        <div ref={eyebrowRef} style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '28px', opacity: 0 }}>
+          <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+          <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: 'rgba(188,175,175,0.7)', textTransform: 'uppercase' }}>
+            Transaction Coordinator · Systems Builder · Real Estate Operator
+          </span>
+        </div>
+        <h1 style={{ margin: 0, lineHeight: 1 }}>
           <div style={{ overflow: 'hidden' }}>
-            <span ref={name1Ref} style={{ display: 'block', fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(52px, 7vw, 96px)', fontWeight: 300, color: 'var(--cream)', letterSpacing: '-0.02em', lineHeight: 1, paddingBottom: '0.04em' }}>
+            <span ref={name1Ref} style={{ display: 'block', fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px, 4.5vw, 56px)', fontWeight: 700, color: 'var(--cream)', letterSpacing: '-0.055em', lineHeight: 1.1, paddingBottom: '0.04em' }}>
               Hi, I&apos;m Aylen
             </span>
           </div>
-          <div style={{ overflow: 'hidden' }}>
-            <span ref={name2Ref} style={{ display: 'block', fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(52px, 7vw, 96px)', fontWeight: 300, fontStyle: 'italic', color: 'var(--cream)', letterSpacing: '-0.02em', lineHeight: 1, paddingBottom: '0.04em' }}>
-              Montenegro.
-            </span>
-          </div>
         </h1>
-        <div ref={ruleRef} style={{ width: '48px', height: '0.5px', background: 'rgba(239,235,226,0.15)', margin: '32px 0', opacity: 0 }} />
-        <p ref={bodyRef} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '14px', fontWeight: 300, lineHeight: 1.8, color: 'rgba(239,235,226,0.65)', margin: 0, maxWidth: '420px', opacity: 0 }}>
+        <p ref={bodyRef} style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.75)', margin: '30px 0 0 0', maxWidth: '420px', opacity: 0 }}>
           I don&apos;t chase chaos. I contain it — calmly, cleanly, and on time.
+        </p>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.75)', margin: '20px 0 0 0', maxWidth: '420px' }}>
+          I&apos;m a licensed real estate professional, South Florida transaction coordinator, and real estate systems builder.
+        </p>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.75)', margin: '12px 0 0 0', maxWidth: '420px' }}>
+          Since 2004, I&apos;ve worked across lending, title, sales, brokerage operations, compliance, and transaction coordination — supporting more than 3,000 real estate closings.
         </p>
       </div>
 
       <div style={{ position: 'absolute', bottom: '48px', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', zIndex: 3 }}>
-        <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '9px', letterSpacing: '0.3em', color: 'var(--greige)', textTransform: 'uppercase', opacity: 0.45 }}>Scroll</span>
+        <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '9px', letterSpacing: '0.3em', color: 'var(--greige)', textTransform: 'uppercase', opacity: 0.45 }}>Scroll</span>
         <div className="scroll-line" />
       </div>
     </section>
@@ -144,21 +153,21 @@ function HeroPanel() {
 
 // ─── Stats strip ─────────────────────────────────────────────────────────────
 const ABOUT_STATS = [
-  { num: '20+', label: 'Experience'    },
-  { num: '3K+', label: 'Closed Deals'  },
-  { num: '4+',  label: 'SaaS Products' },
+  { num: '20+',    label: 'Years in South Florida' },
+  { num: '3,000+', label: 'Closings Supported'    },
+  { num: '4',      label: 'Systems Built'          },
 ]
 
 function StatsStrip() {
   return (
     <div style={{
-      background:  '#2a2827',
-      padding:     '28px 0',
-      borderTop:   '0.5px solid rgba(239,235,226,0.1)',
-      display:     'grid',
+      background:          '#114B4D',
+      borderTop:           '0.5px solid rgba(255,255,255,0.08)',
+      borderBottom:        '0.5px solid rgba(255,255,255,0.06)',
+      display:             'grid',
       gridTemplateColumns: 'repeat(3, 1fr)',
-      width:       '100%',
-      isolation:   'isolate',
+      width:               '100%',
+      isolation:           'isolate',
     }}>
       {ABOUT_STATS.map((stat, i) => (
         <div key={i} style={{
@@ -167,25 +176,25 @@ function StatsStrip() {
           justifyContent: 'center',
           alignItems:     'center',
           textAlign:      'center',
-          padding:        '40px 0',
-          borderRight:    i < ABOUT_STATS.length - 1 ? '0.5px solid rgba(239,235,226,0.1)' : 'none',
+          padding:        '20px 0',
+          borderRight:    i < ABOUT_STATS.length - 1 ? '0.5px solid rgba(255,255,255,0.10)' : 'none',
         }}>
           <div style={{
-            fontFamily:    'var(--font-cormorant)',
-            fontSize:      'clamp(32px, 3.5vw, 44px)',
-            fontWeight:    300,
-            color:         'var(--cream)',
+            fontFamily:    'var(--font-manrope)',
+            fontSize:      'clamp(22px, 2.4vw, 32px)',
+            fontWeight:    700,
+            color:         '#F7F5F2',
             lineHeight:    1,
             letterSpacing: '-0.02em',
           }}>
             {stat.num}
           </div>
           <div style={{
-            fontFamily:    'var(--font-dm-mono)',
+            fontFamily:    'var(--font-ibm-plex-mono)',
             fontSize:      '9px',
             letterSpacing: '0.2em',
-            color:         'rgba(239,235,226,0.35)',
-            marginTop:     '10px',
+            color:         '#BEB8B3',
+            marginTop:     '8px',
             textTransform: 'uppercase',
           }}>
             {stat.label}
@@ -196,11 +205,133 @@ function StatsStrip() {
   )
 }
 
+// ─── Experience Timeline ──────────────────────────────────────────────────────
+const TIMELINE = [
+  {
+    num:   '01',
+    title: 'Mortgage Lending',
+    body:  'I learned how financing conditions, underwriting timelines, and documentation requirements affect a deal long before the closing table.',
+  },
+  {
+    num:   '02',
+    title: 'Title & Closing Operations',
+    body:  'I worked with title requirements, liens, closing documents, and compliance issues — and saw what surfaces late when a file has not been managed from the start.',
+  },
+  {
+    num:   '03',
+    title: 'Real Estate Sales & Brokerage Operations',
+    body:  'Working alongside agents and brokerages showed me client expectations, compliance files, communication gaps, and the pressure of managing multiple active deals at once.',
+  },
+  {
+    num:   '04',
+    title: 'Transaction Coordination & Systems',
+    body:  'Today I provide contract-to-close coordination for South Florida agents, teams, and brokerages, and build the software I wished existed when I was the one running the file.',
+  },
+]
+
+function ExperienceTimeline() {
+  const sectionRef  = useRef<HTMLElement>(null)
+  const introRef    = useRef<HTMLDivElement>(null)
+  const gridRef     = useRef<HTMLDivElement>(null)
+  const closingRef  = useRef<HTMLDivElement>(null)
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+
+    mm.add('(max-width: 768px)', () => {
+      gsap.set([introRef.current, gridRef.current, closingRef.current], { opacity: 1, y: 0 })
+    })
+
+    mm.add('(min-width: 769px)', () => {
+      gsap.fromTo(introRef.current,
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 70%' } }
+      )
+      gsap.fromTo(gridRef.current,
+        { opacity: 0, y: 32 },
+        { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', delay: 0.15,
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 70%' } }
+      )
+      gsap.fromTo(closingRef.current,
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', delay: 0.3,
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 60%' } }
+      )
+    })
+  }, { scope: sectionRef })
+
+  return (
+    <section ref={sectionRef} style={{ background: '#EFE8E2', borderTop: '0.5px solid #c8bfbb' }}>
+      <div className="about-experience-inner" style={{ paddingTop: '115px', paddingBottom: '115px', paddingLeft: '6.5%', paddingRight: '6.5%', maxWidth: '1220px', margin: '0 auto' }}>
+
+        {/* Intro — full width */}
+        <div ref={introRef} style={{ maxWidth: '800px' }}>
+
+          {/* Eyebrow */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '24px' }}>
+            <div style={{ width: '32px', height: '1px', background: '#8B5E3C', flexShrink: 0 }} />
+            <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', textTransform: 'uppercase', color: '#8B5E3C' }}>
+              Experience
+            </span>
+          </div>
+
+          <h2 style={{ fontFamily: 'var(--font-manrope)', fontWeight: 700, fontSize: 'clamp(28px, 3vw, 42px)', color: '#363231', lineHeight: 1.1, letterSpacing: '-0.055em', margin: '0 0 32px 0' }}>
+            Twenty years across the closing table.
+          </h2>
+
+          <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: '#363231', margin: '0 0 16px 0' }}>
+            I did not learn real estate from one side of the transaction.
+          </p>
+          <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: '#665f5b', margin: 0 }}>
+            Since 2004, I have worked across mortgage lending, title, real estate sales, brokerage operations, compliance, and transaction coordination. Each role showed me where deals slow down, communication breaks, and small details become expensive problems.
+          </p>
+        </div>
+
+        {/* Four career-stage cards */}
+        <div ref={gridRef} style={{ marginTop: '56px' }}>
+          <div className="about-timeline-grid">
+            {TIMELINE.map((item) => (
+              <div key={item.num} className="about-timeline-cell">
+                <div style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '11px', letterSpacing: '0.14em', color: '#8B5E3C', marginBottom: '10px', lineHeight: 1 }}>
+                  {item.num}
+                </div>
+                <h3 style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#363231', margin: '0 0 14px 0', fontWeight: 400 }}>
+                  {item.title}
+                </h3>
+                <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '13px', fontWeight: 400, lineHeight: 1.75, color: '#665f5b', margin: 0 }}>
+                  {item.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Concluding perspective */}
+        <div ref={closingRef} style={{ maxWidth: '800px', marginTop: '52px' }}>
+          <div style={{ borderTop: '0.5px solid #c8bfbb', paddingTop: '28px' }}>
+            <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 500, lineHeight: 1.75, color: '#363231', margin: '0 0 16px 0' }}>
+              This is why I do not see a transaction as a checklist of disconnected tasks.
+            </p>
+            <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: '#665f5b', margin: '0 0 20px 0' }}>
+              I see how the contract, financing, title work, association requirements, compliance, communication, and closing conditions affect one another.
+            </p>
+            <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: '#665f5b', margin: 0 }}>
+              The value is not that I have seen thousands of files. It is that I recognize what is happening earlier, know what questions to ask, and understand how one unresolved item can affect the rest of the transaction.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  )
+}
+
 // ─── Horizontal content section ──────────────────────────────────────────────
 const N = 5
 
 const CARD_IMAGES: (string | null)[] = [
-  null,
+  '/images/about-01.jpg',
   '/images/clausevault-bg-11.jpg',
   '/images/clausevault-bg-39.jpg',
   '/images/clausevault-bg-53.jpg',
@@ -208,35 +339,44 @@ const CARD_IMAGES: (string | null)[] = [
 ]
 
 const CARD_OVERLAYS: (string | null)[] = [
-  null,
+  'linear-gradient(to right, rgba(42,40,39,0.97) 0%, rgba(42,40,39,0.85) 45%, rgba(42,40,39,0.4) 100%)',
   'linear-gradient(to right, rgba(17,75,77,0.97) 0%, rgba(17,75,77,0.85) 45%, rgba(17,75,77,0.4) 100%)',
   'linear-gradient(to right, rgba(54,50,49,0.97) 0%, rgba(54,50,49,0.85) 45%, rgba(211,204,214,0.35) 100%)',
   'linear-gradient(to right, rgba(42,40,39,0.97) 0%, rgba(42,40,39,0.85) 45%, rgba(139,94,60,0.4) 100%)',
   'linear-gradient(to right, rgba(54,50,49,0.97) 0%, rgba(54,50,49,0.85) 45%, rgba(188,175,175,0.3) 100%)',
 ]
 
+// Mobile body paragraphs — concise 2-para versions for the swipe card format.
+// Desktop `body` field is unchanged; MobileCarousel renders `mobileBody` instead.
+const MB_P = (texts: string[]) => (
+  <div>
+    {texts.map((t, i) => (
+      <p key={i} style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.90)', margin: i === 0 ? '20px 0 0 0' : '14px 0 0 0' }}>{t}</p>
+    ))}
+  </div>
+)
+
 const CARD_CONTENT = [
   // Story
   {
     num: '01', label: 'Story',
-    headline1: "This isn't a résumé.",
-    headline2: "It's pattern recognition.",
-    body: (
+    headline1: "The titles matter less",
+    headline2: "than what they taught me.",
+    mobileBody: MB_P([
+      "I started answering phones and cleaning up messes when contracts were still faxed. Two recessions and thousands of transactions later, one thing hasn't changed: deals close on precision and discipline — not technology.",
+      "20+ years across lending, operations, title, and sales. I don't panic when things get loud. I've seen this movie before.",
+    ]),
+    visibleBody: (
       <div>
-        {[
-          "I started where most people don't talk about starting: answering phones, managing files, cleaning up messes, and becoming the person agents relied on when things were already on fire.",
-          "Back then, contracts were faxed. Files lived in folders. 'Transaction management' meant a highlighter and a stack of sticky notes.",
-          "Fast-forward through multiple market cycles, two recessions, and thousands of transactions later, and one thing hasn't changed: Deals don't close on technology. They close on precision, discipline, and judgment. Tools evolve. Principles don't.",
-        ].map((t, i) => <p key={i} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', fontWeight: 300, lineHeight: 1.85, color: 'rgba(255,255,255,0.90)', margin: i === 0 ? '24px 0 0 0' : '16px 0 0 0' }}>{t}</p>)}
-        <h3 style={{ fontFamily: 'var(--font-cormorant)', fontSize: '20px', fontWeight: 600, color: '#EFEBE2', margin: '32px 0 0 0' }}>The 20+ year bird&apos;s-eye view</h3>
-        <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0 0' }}>
-          {["· Lending — how financing pressure really shows up","· Operations — where deals actually break","· Title — what compliance catches before attorneys do","· Sales — what agents overlook until it's too late"].map((t, i) => (
-            <li key={i} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '12px', lineHeight: 2, color: 'rgba(255,255,255,0.90)' }}>{t}</li>
-          ))}
-        </ul>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', fontWeight: 300, lineHeight: 1.85, color: 'rgba(255,255,255,0.90)', margin: '20px 0 0 0' }}>
-          That vantage point gives me something most people don&apos;t have: a 360° understanding of how deals move — or stall — in South Florida. It&apos;s also why I don&apos;t panic when things get loud.<br /><br />I&apos;ve seen this movie before.
-        </p>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.88)', margin: '0' }}>{"I started where most people don't talk about starting: answering phones, managing files, cleaning up messes, and becoming the person agents relied on when things were already on fire."}</p>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.88)', margin: '14px 0 0 0' }}>{"Fast-forward through multiple market cycles, two recessions, and thousands of transactions later, and one thing hasn't changed: Deals don't close on technology. They close on precision, discipline, and judgment."}</p>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.88)', margin: '14px 0 0 0' }}>I have seen this movie before. That is why I do not panic when things get loud.</p>
+      </div>
+    ),
+    expandBody: (
+      <div>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.75)', margin: '0' }}>{"Back then, contracts were faxed. Files lived in folders. 'Transaction management' meant a highlighter and a stack of sticky notes."}</p>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.75)', margin: '14px 0 0 0' }}>{"Tools evolve. Principles don't."}</p>
       </div>
     ),
   },
@@ -245,36 +385,52 @@ const CARD_CONTENT = [
     num: '02', label: 'Closings',
     headline1: "Today, I focus on building systems",
     headline2: "that make closings boring — the good kind.",
-    body: (
+    mobileBody: MB_P([
+      "Contract-to-close transaction coordination for select South Florida agents. Operational frameworks that prevent fire drills. Software built from real files.",
+      "Everything I build comes from real client work. If it has not survived a live transaction, it does not ship.",
+    ]),
+    visibleBody: (
       <div>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', fontWeight: 300, lineHeight: 1.85, color: 'rgba(255,255,255,0.90)', margin: '24px 0 0 0' }}>That includes:</p>
-        <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0 0' }}>
-          {["· backend transaction coordination for a select group of producing agents","· operational frameworks that prevent fire drills","· software and tools that turn hard-earned experience into leverage"].map((t, i) => (
-            <li key={i} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', lineHeight: 2, color: 'rgba(255,255,255,0.90)' }}>{t}</li>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.88)', margin: '0' }}>That includes:</p>
+        <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0 0 0' }}>
+          {["· contract-to-close transaction coordination for select South Florida agents","· operational frameworks that prevent fire drills","· software built from real files, not hypotheticals"].map((t, i) => (
+            <li key={i} style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 2, color: 'rgba(239,235,226,0.88)' }}>{t}</li>
           ))}
         </ul>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', fontWeight: 300, lineHeight: 1.85, color: 'rgba(255,255,255,0.90)', margin: '20px 0 0 0' }}>
-          Everything I build comes from real client work. If it hasn&apos;t survived a live transaction,<br />it doesn&apos;t ship.
-        </p>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.88)', margin: '16px 0 0 0' }}>Everything I build comes from real client work. If it has not survived a live transaction, it does not ship.</p>
       </div>
     ),
+    expandBody: null,
   },
   // Who
   {
     num: '03', label: 'Who',
-    headline1: "I work with professionals who treat",
-    headline2: "real estate like a business, not a side hustle.",
-    body: (
+    headline1: "I work with professionals",
+    headline2: "whose reputation depends on how their business operates.",
+    mobileBody: MB_P([
+      "Agents, teams, and brokerages managing real volume cannot afford scattered follow-up, preventable surprises, or a TC who only completes assigned tasks. They need someone who sees the whole file and understands what needs attention before it becomes urgent.",
+      "This is not the right fit if you are looking for the lowest cost, expect work outside business hours as a standard, or want flexibility without accountability.",
+    ]),
+    visibleBody: (
       <div>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--cognac)', margin: '28px 0 0 0' }}>People who:</p>
-        <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0 0' }}>
-          {["· value precision and systems","· understand that compliance is non-negotiable","· care about reputation more than shortcuts","· want fewer fires, not more apps"].map((t, i) => (
-            <li key={i} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', lineHeight: 2, color: 'rgba(255,255,255,0.90)' }}>{t}</li>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.88)', margin: '0' }}>Agents, teams, and brokerages managing real volume cannot afford scattered follow-up, preventable surprises, or a transaction coordinator who only completes assigned tasks.</p>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.88)', margin: '14px 0 0 0' }}>They need someone who sees the whole file, communicates directly, and understands what needs attention before it becomes urgent.</p>
+      </div>
+    ),
+    expandBody: (
+      <div>
+        <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--greige)', margin: '0 0 10px 0' }}>This may not be the right fit if</p>
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+          {[
+            "· You are looking for the lowest-cost transaction coordinator available.",
+            "· You want to submit incomplete files after deadlines have already begun running.",
+            "· You expect work outside established business hours as a normal service standard.",
+            "· You want flexibility without accountability, undocumented verbal instructions, or shortcuts around brokerage and compliance requirements.",
+            "· You need someone to make licensed decisions, negotiate terms, or replace the role of the agent, broker, attorney, lender, or title company.",
+          ].map((t, i) => (
+            <li key={i} style={{ fontFamily: 'var(--font-manrope)', fontSize: '13px', fontWeight: 400, lineHeight: 1.9, color: 'rgba(239,235,226,0.65)' }}>{t}</li>
           ))}
         </ul>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', fontWeight: 300, lineHeight: 1.85, color: 'rgba(255,255,255,0.90)', margin: '20px 0 0 0' }}>
-          If you&apos;re looking for the cheapest option, I&apos;m not it. If you&apos;re looking for a partner who sees the whole board and protects your downside, you&apos;re in the right place.
-        </p>
       </div>
     ),
   },
@@ -283,13 +439,20 @@ const CARD_CONTENT = [
     num: '04', label: 'Process',
     headline1: "Every deal runs on process,",
     headline2: "not adrenaline.",
-    body: (
+    mobileBody: MB_P([
+      "I track every deadline, flag every risk before it gets expensive, and tell you first if there's a problem — even when a shortcut would be faster.",
+      "Speed matters. Safeguards matter more.",
+    ]),
+    visibleBody: (
       <div>
-        {[
-          "I follow a protocol for every step and every contingency — reviewing documents, tracking deadlines, coordinating communication, and flagging risk before it becomes expensive.",
-          "If there's a problem, you'll hear it from me first. If there's a shortcut that compromises your position, I'll steer you away from it.",
-          "Speed matters. But safeguards matter more.",
-        ].map((t, i) => <p key={i} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', fontWeight: 300, lineHeight: 1.85, color: 'rgba(255,255,255,0.90)', margin: i === 0 ? '24px 0 0 0' : '16px 0 0 0' }}>{t}</p>)}
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.88)', margin: '0' }}>Every file begins with a fully executed contract and applicable addenda delivered to all parties, with me copied from the start.</p>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.88)', margin: '14px 0 0 0' }}>I follow a protocol for every step and every contingency — reviewing documents, tracking deadlines, coordinating communication, and flagging risk before it becomes expensive.</p>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.88)', margin: '14px 0 0 0' }}>Speed matters. But safeguards matter more.</p>
+      </div>
+    ),
+    expandBody: (
+      <div>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.75)', margin: '0' }}>{"If there's a problem, you'll hear it from me first. If there's a shortcut that compromises your position, I'll steer you away from it."}</p>
       </div>
     ),
   },
@@ -298,97 +461,114 @@ const CARD_CONTENT = [
     num: '05', label: 'Rules',
     headline1: "This work only functions",
     headline2: "when expectations are clear. So here are mine.",
-    body: (
+    mobileBody: MB_P([
+      "We don't guess — we verify. We track every open item and escalate what remains unresolved. We don't manage chaos, we prevent it. Communication is direct. Deadlines are non-negotiable.",
+      "If you are looking for flexibility without accountability, this is not a fit. If you want clean systems and someone who keeps deals moving quietly — it is.",
+    ]),
+    visibleBody: (
       <div>
-        <ul style={{ listStyle: 'none', padding: 0, margin: '20px 0 0 0' }}>
-          {["We don't guess. We verify.","We don't chase files. We run them.","We don't cut corners to move faster.","We don't manage chaos — We prevent it.","Communication is direct.","Deadlines are non-negotiable.","Compliance comes before convenience.","If something puts your position at risk, I'll flag it — even if it's uncomfortable.","If a shortcut compromises the deal, we won't recommend it — even if it's faster."].map((t, i) => (
-            <li key={i} style={{ fontFamily: 'var(--font-cormorant)', fontSize: '20px', fontWeight: 300, color: 'rgba(255,255,255,0.90)', lineHeight: 1.6 }}>{t}</li>
+        <ul style={{ listStyle: 'none', padding: 0, margin: '0' }}>
+          {["We don't guess. We verify.","We track every open item and escalate what remains unresolved.","We don't cut corners to move faster.","We don't manage chaos — we prevent it.","Communication is direct.","Deadlines are non-negotiable."].map((t, i) => (
+            <li key={i} style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, color: 'rgba(239,235,226,0.80)', lineHeight: 1.8 }}>{t}</li>
           ))}
         </ul>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', fontWeight: 300, lineHeight: 1.8, color: 'rgba(255,255,255,0.75)', textAlign: 'center', maxWidth: '800px', margin: '32px auto 0' }}>
-          We work best with professionals who value precision, respect process, and understand that clean systems beat heroics. If you&apos;re looking for flexibility without accountability,<br />this won&apos;t be a fit.<br /><br />If you&apos;re looking for someone who protects the downside,<br />and keeps deals moving quietly — it will be.
-        </p>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.75)', margin: '16px 0 0 0' }}>We work best with professionals who value precision, respect process, and understand that clean systems beat heroics. If you are looking for flexibility without accountability, this will not be a fit.</p>
       </div>
     ),
+    expandBody: null,
   },
 ]
 
-function HorizontalSection({ onCardChange }: { onCardChange: (i: number) => void }) {
-  const wrapperRef = useRef<HTMLDivElement>(null)
-  const trackRef   = useRef<HTMLDivElement>(null)
-  const [activeCard, setActiveCard] = useState(0)
-  const activeRef  = useRef(0)
 
-  useGSAP(() => {
-    if (!wrapperRef.current || !trackRef.current) return
+// ─── Card carousel (desktop + mobile) ─────────────────────────────────────────
+function CardCarousel({ onCardChange }: { onCardChange: (i: number) => void }) {
+  const [current,    setCurrent]   = useState(0)
+  const [isMobile,   setIsMobile]  = useState(false)
+  const [isExpanded, setIsExpanded] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const currentRef   = useRef(0)
+  const onChangeRef  = useRef(onCardChange)
 
-    const tl = gsap.timeline().to(trackRef.current, {
-      x:                  () => -(N - 1) * window.innerWidth,
-      ease:               'none',
-      invalidateOnRefresh: true,
-    })
+  useEffect(() => { onChangeRef.current = onCardChange }, [onCardChange])
 
-    ScrollTrigger.create({
-      animation:          tl,
-      trigger:            wrapperRef.current,
-      pin:                true,
-      pinType:            'transform',
-      start:              'top 116px',
-      end:                () => `+=${(N - 1) * window.innerWidth}`,
-      scrub:              1,
-      invalidateOnRefresh: true,
-      snap: {
-        snapTo:   1 / (N - 1),
-        duration: { min: 0.7, max: 0.9 },
-        ease:     'power3.inOut',
-        inertia:  false,
-      },
-      onUpdate: (self) => {
-        const card = Math.round(self.progress * (N - 1))
-        if (card !== activeRef.current) {
-          activeRef.current = card
-          setActiveCard(card)
-          onCardChange(card)
-          gsap.to('html', { backgroundColor: CARD_BG[card], duration: 0.4, ease: 'power2.out' })
-        }
-      },
-    })
-  }, { scope: wrapperRef })
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth <= 767)
+    check()
+    window.addEventListener('resize', check)
+    return () => window.removeEventListener('resize', check)
+  }, [])
+
+  const goTo = (idx: number) => {
+    const next = Math.max(0, Math.min(N - 1, idx))
+    currentRef.current = next
+    setCurrent(next)
+    setIsExpanded(false)
+    onChangeRef.current(next)
+    gsap.to('html', { backgroundColor: CARD_BG[next], duration: 0.4, ease: 'power2.out' })
+  }
+
+  // Horizontal swipe for mobile
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+    let startX = 0, startY = 0, axis: 'h' | 'v' | null = null
+
+    const onStart = (e: TouchEvent) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; axis = null }
+    const onMove  = (e: TouchEvent) => {
+      const dx = e.touches[0].clientX - startX
+      const dy = e.touches[0].clientY - startY
+      if (axis === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) axis = Math.abs(dx) >= Math.abs(dy) ? 'h' : 'v'
+      if (axis === 'h') e.preventDefault()
+    }
+    const onEnd   = (e: TouchEvent) => {
+      if (axis !== 'h') return
+      const dx = e.changedTouches[0].clientX - startX
+      if      (dx < -60) goTo(currentRef.current + 1)
+      else if (dx >  60) goTo(currentRef.current - 1)
+    }
+
+    el.addEventListener('touchstart', onStart, { passive: true  })
+    el.addEventListener('touchmove',  onMove,  { passive: false })
+    el.addEventListener('touchend',   onEnd,   { passive: true  })
+    return () => {
+      el.removeEventListener('touchstart', onStart)
+      el.removeEventListener('touchmove',  onMove)
+      el.removeEventListener('touchend',   onEnd)
+    }
+  }, [])
 
   return (
-    <div ref={wrapperRef} data-panel="1" style={{ height: '85vh', overflow: 'hidden', position: 'relative', isolation: 'isolate' }}>
+    <div data-panel="1" style={{ position: 'relative', overflow: 'hidden', background: '#2a2827' }}>
       {/* Track */}
-      <div ref={trackRef} style={{ display: 'flex', width: `${N * 100}vw`, height: '100%' }}>
+      <div ref={containerRef} style={{ display: 'flex', transform: `translateX(${-current * 100}vw)`, transition: 'transform 0.4s cubic-bezier(0.25,1,0.5,1)', willChange: 'transform', touchAction: 'pan-y' }}>
         {CARD_CONTENT.map((card, i) => (
           <div key={i} style={{
-            width:          '100vw',
-            height:         '85vh',
-            flexShrink:     0,
-            position:       'relative',
-            overflow:       'hidden',
-            background:     CARD_BG[i],
-            display:        'flex',
-            flexDirection:  'column',
-            justifyContent: 'center',
+            width:         '100vw',
+            minWidth:      '100vw',
+            height:        isMobile ? 'auto' : '72vh',
+            minHeight:     isMobile ? '480px' : '72vh',
+            flexShrink:    0,
+            position:      'relative',
+            overflow:      'hidden',
+            background:    CARD_BG[i],
+            display:       'flex',
+            flexDirection: 'column',
           }}>
-            {/* Background image + overlay */}
+            {/* Background image + gradient overlay */}
             {CARD_IMAGES[i] && (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={CARD_IMAGES[i]!} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', zIndex: 0 }} />
-                <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: CARD_OVERLAYS[i]! }} />
+                <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: isMobile ? 'rgba(22,19,18,0.78)' : CARD_OVERLAYS[i]! }} />
               </>
             )}
 
-            {/* Dark legibility overlay */}
-            <div style={{ position: 'absolute', inset: 0, background: 'rgba(20,18,17,0.50)', zIndex: 2, pointerEvents: 'none' }} />
-
             {/* Counter top-right */}
-            <div style={{
+            <div className="about-card-counter" style={{
               position:   'absolute',
-              top:        '32px',
-              right:      '52px',
-              fontFamily: 'var(--font-dm-mono)',
+              top:        isMobile ? '20px' : '32px',
+              right:      isMobile ? '20px' : '6%',
+              fontFamily: 'var(--font-ibm-plex-mono)',
               fontSize:   '10px',
               color:      'rgba(239,235,226,0.25)',
               zIndex:     10,
@@ -396,95 +576,178 @@ function HorizontalSection({ onCardChange }: { onCardChange: (i: number) => void
               {card.num} / {String(N).padStart(2, '0')}
             </div>
 
-            {/* Ghost number */}
+            {/* Two-column layout */}
             <div style={{
-              position:      'absolute',
-              bottom:        '24px',
-              left:          '24px',
-              fontFamily:    'var(--font-cormorant)',
-              fontSize:      '6rem',
-              fontWeight:    300,
-              color:         'rgba(255,255,255,0.06)',
-              lineHeight:    1,
-              userSelect:    'none',
-              pointerEvents: 'none',
-              zIndex:        3,
-            }}>
-              {card.num}
-            </div>
-
-            {/* Section label — absolute top-left */}
-            <div style={{
-              position:   'absolute',
-              left:       '6%',
-              top:        '48px',
-              zIndex:     10,
+              position:   'relative',
+              zIndex:     4,
+              flex:       1,
               display:    'flex',
-              alignItems: 'center',
+              alignItems: 'stretch',
             }}>
-              <span style={{
-                display:     'inline-block',
-                width:       '24px',
-                height:      '0.5px',
-                background:  'rgba(239,235,226,0.4)',
-                marginRight: '12px',
-                flexShrink:  0,
-              }} />
-              <span style={{
-                fontFamily:    'var(--font-dm-mono)',
-                fontSize:      '11px',
-                letterSpacing: '0.35em',
-                textTransform: 'uppercase',
-                color:         'rgba(239,235,226,0.55)',
+              {/* Left text column */}
+              <div style={{
+                flex:           isMobile ? '1' : '0 0 50%',
+                maxWidth:       isMobile ? undefined : '620px',
+                padding:        isMobile ? '60px 24px 72px' : '0 40px 0 8%',
+                display:        'flex',
+                flexDirection:  'column',
+                justifyContent: isMobile ? 'flex-start' : 'center',
               }}>
-                {card.label}
-              </span>
-            </div>
 
-            {/* Centered content */}
-            <div style={{
-              position:       'relative',
-              zIndex:         4,
-              display:        'flex',
-              flexDirection:  'column',
-              alignItems:     'center',
-              justifyContent: 'center',
-              width:          '100%',
-              height:         '100%',
-              padding:        '0 20%',
-              textAlign:      'center',
-              overflowY:      i === 4 ? 'auto' : 'visible',
-            }}>
-              <div style={{ maxWidth: '800px', width: '100%' }}>
-                <h2 style={{ margin: '0 0 16px 0' }}>
-                  <span style={{ display: 'block', fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(26px, 2.8vw, 38px)', fontStyle: 'italic', fontWeight: 400, color: '#EFEBE2', lineHeight: 1.2, textShadow: '0 2px 24px rgba(0,0,0,0.5)' }}>
+                {/* Chapter eyebrow */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+                  <span style={{ display: 'inline-block', width: '24px', height: '0.5px', background: 'rgba(239,235,226,0.4)', flexShrink: 0 }} />
+                  <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.35em', textTransform: 'uppercase', color: 'rgba(239,235,226,0.55)' }}>
+                    {card.label}
+                  </span>
+                </div>
+
+                {/* Heading */}
+                <h2 style={{ margin: '0 0 24px 0' }}>
+                  <span style={{ display: 'block', fontFamily: 'var(--font-manrope)', fontSize: isMobile ? 'clamp(22px,5.5vw,28px)' : 'clamp(22px, 2.2vw, 32px)', fontWeight: 700, color: 'var(--cream)', lineHeight: 1.15, letterSpacing: '-0.04em' }}>
                     {card.headline1}
                   </span>
-                  <span style={{ display: 'block', fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(26px, 2.8vw, 38px)', fontStyle: 'italic', fontWeight: 400, color: '#EFEBE2', lineHeight: 1.2, textShadow: '0 2px 24px rgba(0,0,0,0.5)' }}>
+                  <span style={{ display: 'block', fontFamily: 'var(--font-manrope)', fontSize: isMobile ? 'clamp(22px,5.5vw,28px)' : 'clamp(22px, 2.2vw, 32px)', fontWeight: 700, color: 'var(--cream)', lineHeight: 1.2, letterSpacing: '-0.04em' }}>
                     {card.headline2}
                   </span>
                 </h2>
-                {card.body}
+
+                {/* Body — visible paragraphs */}
+                {isMobile ? card.mobileBody : card.visibleBody}
+
+                {/* Expandable content — desktop only */}
+                {!isMobile && card.expandBody && (
+                  <>
+                    {isExpanded && (
+                      <div style={{ marginTop: '16px' }}>
+                        {card.expandBody}
+                      </div>
+                    )}
+                    <button
+                      onClick={() => setIsExpanded(e => !e)}
+                      style={{
+                        marginTop:     '20px',
+                        fontFamily:    'var(--font-ibm-plex-mono)',
+                        fontSize:      '10px',
+                        letterSpacing: '0.14em',
+                        textTransform: 'uppercase',
+                        color:         'rgba(239,235,226,0.38)',
+                        background:    'none',
+                        border:        'none',
+                        cursor:        'pointer',
+                        padding:       0,
+                        display:       'flex',
+                        alignItems:    'center',
+                        gap:           '8px',
+                      }}
+                    >
+                      {isExpanded ? '↑ Show less' : '+ Read the full story'}
+                    </button>
+                  </>
+                )}
               </div>
+
+              {/* Right spacer — photo visible through gradient */}
+              {!isMobile && <div style={{ flex: 1 }} />}
             </div>
           </div>
         ))}
       </div>
 
-      {/* Dot nav */}
-      <div style={{ position: 'absolute', bottom: '48px', left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: '10px', zIndex: 10 }}>
-        {Array.from({ length: N }, (_, i) => (
-          <div key={i} style={{
-            width:        '6px',
-            height:       '6px',
-            borderRadius: '50%',
-            background:   'var(--cream)',
-            opacity:      activeCard === i ? 1 : 0.3,
-            transform:    activeCard === i ? 'scale(1.8)' : 'scale(1)',
-            transition:   'all 0.3s ease',
-          }} />
+      {/* ← Left arrow */}
+      <button
+        onClick={() => goTo(current - 1)}
+        disabled={current === 0}
+        aria-label="Previous card"
+        style={{
+          position:        'absolute',
+          left:            '20px',
+          top:             '50%',
+          transform:       'translateY(-50%)',
+          zIndex:          20,
+          display:         'flex',
+          alignItems:      'center',
+          justifyContent:  'center',
+          width:           '44px',
+          height:          '44px',
+          borderRadius:    '50%',
+          background:      'rgba(22,19,18,0.55)',
+          border:          '0.5px solid rgba(239,235,226,0.15)',
+          backdropFilter:  'blur(6px)',
+          cursor:          current === 0 ? 'default' : 'pointer',
+          opacity:         current === 0 ? 0.2 : 0.75,
+          transition:      'opacity 0.2s, background 0.2s',
+          fontFamily:      'var(--font-ibm-plex-mono)',
+          fontSize:        '16px',
+          color:           'var(--cream)',
+          padding:         0,
+        }}
+      >
+        ←
+      </button>
+
+      {/* → Right arrow */}
+      <button
+        onClick={() => goTo(current + 1)}
+        disabled={current === N - 1}
+        aria-label="Next card"
+        style={{
+          position:        'absolute',
+          right:           '20px',
+          top:             '50%',
+          transform:       'translateY(-50%)',
+          zIndex:          20,
+          display:         'flex',
+          alignItems:      'center',
+          justifyContent:  'center',
+          width:           '44px',
+          height:          '44px',
+          borderRadius:    '50%',
+          background:      'rgba(22,19,18,0.55)',
+          border:          '0.5px solid rgba(239,235,226,0.15)',
+          backdropFilter:  'blur(6px)',
+          cursor:          current === N - 1 ? 'default' : 'pointer',
+          opacity:         current === N - 1 ? 0.2 : 0.75,
+          transition:      'opacity 0.2s, background 0.2s',
+          fontFamily:      'var(--font-ibm-plex-mono)',
+          fontSize:        '16px',
+          color:           'var(--cream)',
+          padding:         0,
+        }}
+      >
+        →
+      </button>
+
+      {/* Dots */}
+      <div style={{
+        position:  'absolute',
+        bottom:    '20px',
+        left:      '50%',
+        transform: 'translateX(-50%)',
+        display:   'flex',
+        gap:       '8px',
+        zIndex:    20,
+      }}>
+        {CARD_CONTENT.map((_, i) => (
+          <button
+            key={i}
+            aria-label={`Card ${i + 1} of ${N}`}
+            onClick={() => goTo(i)}
+            style={{
+              width:        i === current ? '20px' : '5px',
+              height:       '5px',
+              background:   i === current ? 'rgba(239,235,226,0.75)' : 'rgba(239,235,226,0.2)',
+              border:       'none',
+              borderRadius: '3px',
+              cursor:       'pointer',
+              transition:   'width 0.3s ease, background 0.3s ease',
+              padding:      0,
+              flexShrink:   0,
+            }}
+          />
         ))}
       </div>
+
     </div>
   )
 }
@@ -505,21 +768,22 @@ function CTAClose() {
     <section
       ref={sectionRef}
       data-panel="2"
-      style={{ height: '85vh', background: '#114B4D', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', padding: '0 6%', position: 'relative', overflow: 'hidden', isolation: 'isolate' }}
+      className="about-cta-section"
+      style={{ background: '#114B4D', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', position: 'relative', overflow: 'hidden' }}
     >
-      <div ref={contentRef}>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--cognac)', margin: '0 0 24px 0' }}>
-          If this resonates
+      <div ref={contentRef} className="about-cta-content" style={{ paddingTop: '125px', paddingBottom: '125px', paddingLeft: '6%', paddingRight: '6%', width: '100%', boxSizing: 'border-box' }}>
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(26px, 2.8vw, 40px)', fontWeight: 700, color: 'var(--cream)', lineHeight: 1.15, letterSpacing: '-0.055em', margin: 0 }}>
+          You do not need more help.
         </p>
-        <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: '24px', fontStyle: 'italic', color: 'rgba(239,235,226,0.6)', margin: 0 }}>
-          We don&apos;t need to convince each other.
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(26px, 2.8vw, 40px)', fontWeight: 700, color: 'rgba(239,235,226,0.55)', lineHeight: 1.15, letterSpacing: '-0.055em', margin: '4px 0 0 0' }}>
+          You need the right operating partner.
         </p>
-        <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(22px, 2.5vw, 32px)', fontWeight: 300, color: 'var(--cream)', maxWidth: '700px', textAlign: 'center', lineHeight: 1.5, margin: '32px auto 0' }}>
-          If you read this and thought, &ldquo;Finally — someone who actually gets it,&rdquo; then it&apos;s worth a conversation. If not, that&apos;s fine too. Fit matters. Let&apos;s see if it is.
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.8, color: 'rgba(239,235,226,0.78)', maxWidth: '560px', textAlign: 'center', margin: '36px auto 0' }}>
+          If you are managing consistent volume and want a transaction process built around accountability, visibility, and clean execution, request availability.
         </p>
-        <a href="mailto:hello@aylenmontenegro.com" style={{ display: 'inline-block', marginTop: '48px', fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.16em', textTransform: 'uppercase', background: 'var(--cream)', color: 'var(--teal)', padding: '16px 44px', textDecoration: 'none' }}>
-          Contact Aylen →
-        </a>
+        <div style={{ marginTop: '44px' }}>
+          <RequestAvailabilityButton label="Request availability →" className="btn-inverted about-cta-btn" />
+        </div>
       </div>
     </section>
   )
@@ -572,6 +836,8 @@ export default function AboutPage() {
 
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
+      const active = document.activeElement
+      if (active && active !== document.body && active !== document.documentElement) return
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         const next = Math.min(activePanelRef.current + 1, 2)
         panelEls.current[next]?.scrollIntoView({ behavior: 'smooth' })
@@ -590,15 +856,17 @@ export default function AboutPage() {
       <ProgressBar />
       <CinemaNav />
       <SocialBar />
-      <PanelIndex activePanel={activePanel} panelEls={panelEls.current} total={3} />
 
-      <main>
+      <div>
         <HeroPanel />
         <StatsStrip />
-        <StickyNav active={activeSection} />
-        <HorizontalSection onCardChange={setActiveSection} />
+        <ExperienceTimeline />
+        <div>{/* Sticky scope wrapper — limits StickyNav to the carousel section only */}
+          <StickyNav active={activeSection} />
+          <CardCarousel onCardChange={setActiveSection} />
+        </div>
         <CTAClose />
-      </main>
+      </div>
       <Footer />
     </>
   )

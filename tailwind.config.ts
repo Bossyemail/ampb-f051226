@@ -91,17 +91,6 @@ const config: Config = {
     },
   },
   plugins: [require("tailwindcss-animate")],
-  safelist: [
-    // Layout utilities that might be dynamically generated
-    "max-w-6xl",
-    "px-6",
-    "sm:px-10",
-    "lg:grid-cols-12",
-    "lg:col-span-5",
-    "lg:col-span-7",
-    "gap-10",
-    "mx-auto",
-  ],
 } satisfies Config;
 
 export default config;

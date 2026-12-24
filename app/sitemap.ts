@@ -1,93 +1,37 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+import { getAllArticles } from '@/lib/field-notes'
+
+// Revalidate hourly so newly published articles appear in the sitemap
+// without redeployment.
+export const revalidate = 3600
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://aylenmontenegro.com'
-  const currentDate = new Date()
+
+  // getAllArticles() already excludes drafts and future-scheduled articles
+  // in production. TC Resources articles are now native Field Notes articles.
+  const articleEntries: MetadataRoute.Sitemap = getAllArticles().map(article => ({
+    url:             `${baseUrl}/field-notes/${article.slug}`,
+    lastModified:    new Date(article.updatedAt ?? article.publishedAt),
+    changeFrequency: 'monthly' as const,
+    priority:        0.6,
+  }))
 
   return [
-    {
-      url: baseUrl,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/read`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/elevate`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/deploy`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/closeadmin`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/spill`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/dealdesk`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/clausevault/app`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/shop`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/support`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/affiliate-disclosure`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
+    // ── Core ──────────────────────────────────────────────────────────────────
+    { url: baseUrl,                              changeFrequency: 'weekly',  priority: 1.0 },
+    { url: `${baseUrl}/tc-services`,             changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${baseUrl}/closeadmin`,              changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/snarkletter`,             changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/about`,                   changeFrequency: 'monthly', priority: 0.7 },
+    // ── Field Notes ───────────────────────────────────────────────────────────
+    { url: `${baseUrl}/field-notes`,             changeFrequency: 'weekly',  priority: 0.7 },
+    ...articleEntries,
+    // ── Legal ─────────────────────────────────────────────────────────────────
+    { url: `${baseUrl}/privacy`,                 changeFrequency: 'yearly',  priority: 0.2 },
+    { url: `${baseUrl}/terms`,                   changeFrequency: 'yearly',  priority: 0.2 },
+    { url: `${baseUrl}/affiliate-disclosure`,    changeFrequency: 'yearly',  priority: 0.2 },
+    { url: `${baseUrl}/accessibility`,           changeFrequency: 'yearly',  priority: 0.2 },
+    { url: `${baseUrl}/data-security`,           changeFrequency: 'yearly',  priority: 0.2 },
   ]
 }

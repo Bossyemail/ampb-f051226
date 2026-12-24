@@ -50,42 +50,9 @@
   }
 }
 
-/* Testimonials: vertical infinite columns (duplicate block = 50% height → translateY -50%) */
-@keyframes testimonial-scroll-y {
-  0% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(-50%);
-  }
-}
-
-.ticker-testimonials-col-slow {
-  animation: testimonial-scroll-y 100s linear infinite;
-  will-change: transform;
-}
-.ticker-testimonials-col-mid {
-  animation: testimonial-scroll-y 78s linear infinite;
-  will-change: transform;
-}
-.ticker-testimonials-col-fast {
-  animation: testimonial-scroll-y 62s linear infinite;
-  will-change: transform;
-}
-
-/* Paused when user clicks the testimonial strip (see Testimonials.tsx) */
-.testimonials-scroll-paused {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticker-testimonials-col-slow,
-  .ticker-testimonials-col-mid,
-  .ticker-testimonials-col-fast {
-    animation: none;
-    transform: translateY(0);
-  }
-}
+/* Testimonials: vertical infinite columns animated by GSAP (see P7Testimonials.tsx).
+   CSS animation removed — translateY(-50%) + will-change:transform caused the compositor
+   to cache a stale loop distance before font-display:swap reflows settled. */
 
 :root { 
   font-size: 16px; 
@@ -238,6 +205,58 @@ a { color: inherit; text-decoration: none; }
   box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.35);
   filter: brightness(0.88);
 }
+
+/* ── Site-wide button system ─────────────────────────────────────────────
+   Use these classes instead of per-instance inline hover handlers.
+   All transition durations match the site standard: 0.2s ease for color,
+   0.1s ease for scale. No transforms on hover — editorial, not bouncy.
+   ─────────────────────────────────────────────────────────────────────── */
+
+/* Filled teal → charcoal on hover */
+.btn-teal {
+  background:      var(--teal);
+  color:           var(--cream);
+  text-decoration: none;
+  cursor:          pointer;
+  transition:      background 0.2s ease, transform 0.1s ease;
+}
+.btn-teal:hover  { background: var(--black); }
+.btn-teal:active { transform: scale(0.98); }
+
+/* Filled cognac → teal on hover */
+.btn-cognac {
+  background:      var(--cognac);
+  color:           var(--cream);
+  text-decoration: none;
+  cursor:          pointer;
+  transition:      background 0.2s ease, transform 0.1s ease;
+}
+.btn-cognac:hover  { background: var(--teal); }
+.btn-cognac:active { transform: scale(0.98); }
+
+/* Ghost / outline — border + text shift to teal on hover */
+.btn-outline {
+  background:      transparent;
+  color:           var(--cream);
+  border:          0.5px solid rgba(239,235,226,0.4);
+  text-decoration: none;
+  cursor:          pointer;
+  transition:      background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+.btn-outline:hover  { background: var(--teal); border-color: var(--teal); color: var(--cream); }
+.btn-outline:focus-visible { background: var(--teal); border-color: var(--teal); color: var(--cream); outline: none; }
+.btn-outline:active { transform: scale(0.98); }
+
+/* Inverted (cream bg / teal text) → charcoal bg / cream text on hover */
+.btn-inverted {
+  background:      var(--cream);
+  color:           var(--teal);
+  text-decoration: none;
+  cursor:          pointer;
+  transition:      background 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+.btn-inverted:hover  { background: var(--black); color: var(--cream); }
+.btn-inverted:active { transform: scale(0.98); }
 
 /* Cross-browser normalization */
 * {
@@ -463,6 +482,20 @@ details[open] .details-chevron {
   transform: rotate(180deg);
 }
 
+/* FAQ icon: + on closed, − on open */
+.faq-icon::after {
+  content: '+';
+  font-size: 22px;
+  line-height: 1;
+  color: #bcafaf;
+  display: inline-block;
+}
+details[open] .faq-icon::after {
+  content: '−';
+}
+/* Ivory FAQ variant — cognac icon */
+.faq-icon--ivory::after { color: #8B5E3C; }
+
 details .details-content {
   display: none;
 }
@@ -650,14 +683,309 @@ body .formkit-form input[type="email"]:focus {
    CINEMA SCROLL EXPERIENCE — BRAND TOKENS + STYLES
    ============================================================ */
 :root {
-  --black:   #363231;
-  --black2:  #2a2827;
-  --teal:    #114B4D;
-  --teal2:   #1a6668;
-  --cognac:  #8B5E3C;
-  --cream:   #EFEBE2;
-  --greige:  #BCAFAF;
-  --lavender:#D3CCD6;
+  --black:    #363231;
+  --black2:   #2a2827;
+  --teal:     #114B4D;
+  --teal2:    #1a6668;
+  --teal-mid: #5f9ea0;
+  --cognac:   #8B5E3C;
+  --cream:    #EFEBE2;
+  --greige:   #BCAFAF;
+  --lavender: #D3CCD6;
+}
+
+/* Homepage-scoped font aliases — only active inside .homepage-root */
+.homepage-root {
+  --font-display:   var(--font-manrope);
+  --font-body:      var(--font-ibm-plex-mono);
+}
+
+/* ── Homepage redesign — scoped utility classes (hp-) ──────────────────
+   All selectors prefixed with .homepage-root so zero bleed to other pages.
+   ──────────────────────────────────────────────────────────────────────── */
+
+/* Layout */
+.homepage-root .hp-container {
+  width: min(calc(100% - 176px), 1336px);
+  margin-inline: auto;
+}
+.homepage-root .hp-section-pad {
+  padding-block: 100px;
+}
+
+/* Typography */
+.homepage-root .hp-heading {
+  font-family: var(--font-manrope, sans-serif);
+  font-size: clamp(34px, 4.1vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.06em;
+  font-weight: 700;
+  margin: 0;
+}
+.homepage-root .hp-cta-heading {
+  font-family: var(--font-manrope, sans-serif);
+  font-size: clamp(44px, 6.8vw, 82px);
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+  font-weight: 600;
+  margin: 0;
+}
+.homepage-root .hp-eyebrow {
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.homepage-root .hp-body {
+  font-size: 15px;
+  line-height: 2.05;
+  margin: 0;
+}
+.homepage-root .hp-subhead {
+  font-family: var(--font-manrope, sans-serif);
+  font-size: clamp(17px, 1.5vw, 19px);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+/* Buttons — rectangular (no border-radius) */
+.homepage-root .hp-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  background: #eee9e3;
+  color: #114b4d;
+  padding: 18px 32px;
+  border: 1px solid #eee9e3;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  border-radius: 0;
+  white-space: nowrap;
+}
+.homepage-root .hp-btn-primary:hover {
+  background: #dcd6d0;
+  border-color: #dcd6d0;
+}
+.homepage-root .hp-btn-primary--sm {
+  padding: 12px 20px;
+}
+.homepage-root .hp-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  background: transparent;
+  color: inherit;
+  padding: 18px 32px;
+  border: 1px solid rgba(238, 233, 227, 0.6);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  border-radius: 0;
+  white-space: nowrap;
+}
+.homepage-root .hp-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Text link with underline rule */
+.homepage-root .hp-linkline {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 9px;
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.homepage-root .hp-linkline:hover {
+  opacity: 0.7;
+}
+
+/* Nav dropdown link */
+.homepage-root .hp-nav-link {
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+/* Responsive overrides */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .homepage-root .hp-container {
+    width: calc(100% - 144px);
+  }
+}
+@media (max-width: 767px) {
+  .homepage-root .hp-container {
+    width: min(calc(100% - 40px), 1336px);
+  }
+  .homepage-root .hp-section-pad {
+    padding-block: 72px;
+  }
+  .homepage-root .hp-heading {
+    font-size: 34px;
+  }
+  .homepage-root .hp-body {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+}
+
+/* Nav responsive visibility */
+.hp-nav-desktop-links { display: flex; }
+.hp-nav-hamburger     { display: grid; }
+@media (max-width: 1023px) {
+  .hp-nav-desktop-links { display: none !important; }
+}
+@media (min-width: 1024px) {
+  .hp-nav-hamburger { display: none !important; }
+}
+@media (max-width: 767px) {
+  .hp-nav-work-with-me { display: none !important; }
+}
+
+/* Nav classes — global so CinemaNav renders correctly on all pages (no .homepage-root wrapper).
+   The .homepage-root .hp-* rules above have higher specificity and still govern the homepage. */
+.hp-eyebrow {
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.hp-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  background: #eee9e3;
+  color: #114b4d;
+  padding: 18px 32px;
+  border: 1px solid #eee9e3;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  border-radius: 0;
+  white-space: nowrap;
+}
+.hp-btn-primary:hover {
+  background: #dcd6d0;
+  border-color: #dcd6d0;
+}
+.hp-btn-primary--sm {
+  padding: 12px 20px;
+}
+.hp-nav-link {
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+/* Hero left gutter — clears fixed SocialBar (left:28px) on desktop, compact on mobile */
+.homepage-root .hp-hero-pad {
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+@media (min-width: 769px) {
+  .homepage-root .hp-hero-pad {
+    padding-left: clamp(88px, 7vw, 120px);
+    padding-right: 0;
+  }
+}
+
+/* Responsive grid utilities for homepage panels */
+.homepage-root .hp-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+@media (min-width: 1024px) {
+  .homepage-root .hp-grid-2 {
+    grid-template-columns: 1fr 1fr;
+    gap: 96px;
+  }
+}
+.homepage-root .hp-grid-experience {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .homepage-root .hp-grid-experience {
+    grid-template-columns: 0.7fr 1.3fr;
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+/* Section 02 — overrides html.cinema section[data-panel] { padding:0 !important } */
+.homepage-root #experience { padding-top: 120px !important; padding-bottom: 120px !important; }
+@media (max-width: 767px) {
+  .homepage-root #experience { padding-top: 80px !important; padding-bottom: 80px !important; }
+}
+
+/* Section 05 Field Notes — responsive grid */
+@media (max-width: 1023px) {
+  .hp-field-notes-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 639px) {
+  .hp-field-notes-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+}
+/* Field notes 3-col grid */
+.homepage-root .hp-grid-fieldnotes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .homepage-root .hp-grid-fieldnotes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Section 07 Snarkletter — two-column grid */
+.snarkletter-grid {
+  display:             grid;
+  grid-template-columns: 1fr;
+  gap:                 48px;
+  align-items:         start;
+}
+@media (min-width: 768px) {
+  .snarkletter-grid {
+    grid-template-columns: 1fr 1fr;
+    gap:                   72px;
+  }
+}
+/* Right column desktop-only offset — aligns body with heading rather than eyebrow */
+@media (min-width: 769px) {
+  .snarkletter-right-offset {
+    padding-top: 35px;
+  }
 }
 
 html.cinema,
@@ -715,23 +1043,70 @@ html.cinema [class*="bottom-6"][class*="right-6"] {
    MOBILE RESPONSIVE — 768px breakpoint
    ============================================================ */
 
+/* ── Mobile design tokens ────────────────────────────────────────────
+   Single source of truth for all mobile type sizes and spacing.
+   Apply via CSS rules below — never set these inline in JSX.
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --mobile-h1:       38px;  /* hero headlines                  */
+    --mobile-h2:       30px;  /* section headlines               */
+    --mobile-h3:       22px;  /* subheads within sections        */
+    --mobile-body:     14px;  /* DM Mono paragraph copy          */
+    --mobile-body-sm:  12px;  /* secondary / caption copy        */
+    --mobile-eyebrow:  10px;  /* eyebrow/tag labels              */
+    --mobile-btn:      11px;  /* button text                     */
+    --mobile-space-sm: 16px;  /* tight in-content gaps           */
+    --mobile-space-md: 24px;  /* headline→body, body→CTA         */
+    --mobile-space-lg: 64px;  /* section top/bottom padding      */
+  }
+}
+
 /* Hide on mobile */
 @media (max-width: 768px) {
   .mobile-hide { display: none !important; }
 }
 
-/* Seam tabs — hide on mobile */
+/* ── Mobile typography scale — token-driven ─────────────────────────
+   h1/h2/h3 rules target BOTH the element itself AND any inline-sized
+   span or div children, so components that wrap text in a span
+   (P5Products, P8About, About story cards) are covered too.
+   ─────────────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .seam-tab { display: none !important; }
+  /* H1 — covers direct text and GSAP-masked span/div wrappers */
+  h1, h1 span, h1 div {
+    font-size:   var(--mobile-h1) !important;
+    line-height: 1.1 !important;
+  }
+
+  /* H2 — `h2 span` is the critical fix: P5Products, P8About, and
+     About story cards all put their text in inline-sized <span>
+     children; those would bypass a plain `h2` rule entirely. */
+  h2, h2 span {
+    font-size:   var(--mobile-h2) !important;
+    line-height: 1.15 !important;
+  }
+
+  /* H3 */
+  h3 {
+    font-size:   var(--mobile-h3) !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Buttons */
+  button {
+    font-size: var(--mobile-btn) !important;
+  }
 }
 
-/* Responsive section inner padding */
+
+/* Responsive section inner padding — uses --mobile-space-lg token */
 @media (max-width: 768px) {
   .section-pad-inner {
-    padding-top: clamp(48px, 8vw, 96px) !important;
-    padding-bottom: clamp(48px, 8vw, 96px) !important;
-    padding-left: clamp(20px, 5vw, 48px) !important;
-    padding-right: clamp(20px, 5vw, 5%) !important;
+    padding-top:    var(--mobile-space-lg) !important;
+    padding-bottom: var(--mobile-space-lg) !important;
+    padding-left:   clamp(24px, 6vw, 48px) !important;
+    padding-right:  clamp(24px, 6vw, 48px) !important;
   }
 }
 
@@ -752,6 +1127,25 @@ html.cinema [class*="bottom-6"][class*="right-6"] {
   .stats-4-col {
     grid-template-columns: repeat(2, 1fr) !important;
   }
+  /* Thin lines forming a cross between the 4 squares */
+  .stats-4-col > div {
+    border-right:  none !important;
+    border-bottom: 0.5px solid rgba(239,235,226,0.1) !important;
+  }
+  /* Right column — no right border, no bottom on last row */
+  .stats-4-col > div:nth-child(odd)  { border-right: 0.5px solid rgba(239,235,226,0.1) !important; }
+  .stats-4-col > div:nth-child(3),
+  .stats-4-col > div:nth-child(4)    { border-bottom: none !important; }
+}
+
+/* 3-column stats — stays single row on mobile */
+@media (max-width: 768px) {
+  .stats-3-col {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  .stats-3-col > div {
+    border-bottom: none !important;
+  }
 }
 
 /* 2×2 card grid → single column */
@@ -769,12 +1163,228 @@ html.cinema [class*="bottom-6"][class*="right-6"] {
   }
 }
 
+/* TC Services — reference two-col grid: 0.85fr 1.15fr */
+.tc-two-col {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 9%;
+}
+@media (max-width: 700px) {
+  .tc-two-col {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
+/* TC Services — What This Is section inner padding */
+.tc-section-pad {
+  padding-top:    115px;
+  padding-bottom: 115px;
+}
+@media (max-width: 700px) {
+  .tc-section-pad {
+    padding-top:    80px;
+    padding-bottom: 80px;
+  }
+}
+
+/* TC Services — Scope 4-col card grid → 2-col → 1-col */
+.tc-cards4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.14);
+}
+@media (max-width: 700px) {
+  .tc-cards4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+@media (max-width: 440px) {
+  .tc-cards4 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* TC Services — Operating Map: protocol intro 2-col grid → 1-col */
+.tc-protocol-intro {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 8%;
+  margin: 0 0 45px;
+}
+@media (max-width: 530px) {
+  .tc-protocol-intro {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 27px;
+  }
+}
+
+/* TC Services — Operating Map: 3-col border milestone grid → 2-col → 1-col */
+.tc-mile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #c8bfbb;
+  border-left: 1px solid #c8bfbb;
+}
+@media (max-width: 800px) {
+  .tc-mile-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 530px) {
+  .tc-mile-grid { grid-template-columns: 1fr; }
+}
+
+/* TC Services — Operating Map: individual milestone cell */
+.tc-mile {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 23px 18px 20px;
+  border-bottom: 1px solid #c8bfbb;
+  border-right: 1px solid #c8bfbb;
+  min-height: 135px;
+}
+@media (max-width: 530px) {
+  .tc-mile { min-height: 0; }
+}
+
+/* TC Services — Operating Map: explanatory text below grid */
+.tc-protocol-explanation {
+  max-width: 790px;
+  margin: 38px 0 0;
+}
+
+/* TC Services — Rules 2-col grid → 1-col */
+.tc-rules-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  margin-top: 34px;
+  align-items: start;
+}
+@media (max-width: 700px) {
+  .tc-rules-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.tc-capacity-text { max-width: 650px; }
+@media (max-width: 700px) { .tc-capacity-text { max-width: 100%; } }
+
+/* CloseAdmin — The Suite section */
+.ca-suite-wrap { padding-top: 115px; padding-bottom: 115px; }
+.ca-suite-two-col { display: grid; grid-template-columns: 1fr 1.2fr; gap: 70px; align-items: start; }
+@media (max-width: 768px) {
+  .ca-suite-wrap { padding-top: 80px; padding-bottom: 80px; }
+  .ca-suite-two-col { grid-template-columns: 1fr; gap: 48px; }
+}
+
+/* CloseAdmin — Suite ivory redesign (Operating Map visual language) */
+.ca-suite-intro-cols {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 8%;
+  align-items: start;
+}
+.ca-module-grid-ivory {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #c8bfbb;
+  border-left: 1px solid #c8bfbb;
+}
+.ca-module-cell-ivory {
+  padding: 26px 22px;
+  border-bottom: 1px solid #c8bfbb;
+  border-right: 1px solid #c8bfbb;
+  min-height: 160px;
+}
+@media (max-width: 800px) {
+  .ca-suite-intro-cols    { grid-template-columns: 1fr; gap: 20px; }
+  .ca-module-grid-ivory   { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 500px) {
+  .ca-module-grid-ivory   { grid-template-columns: 1fr; }
+  .ca-module-cell-ivory   { min-height: 0; }
+}
+
+/* TC Services — Field Notes 3-col article grid → 2-col → 1-col */
+.tc-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 32px;
+}
+@media (max-width: 700px) {
+  .tc-articles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tc-articles-grid a {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
+@media (max-width: 440px) {
+  .tc-articles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* TC Services hero — credibility note row */
+.tc-hero-note {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+@media (max-width: 500px) {
+  .tc-hero-note { gap: 9px; }
+  .tc-hero-note span + span { padding-left: 10px !important; }
+}
+
+.tc-h2-nowrap { white-space: nowrap; }
+@media (max-width: 700px) { .tc-h2-nowrap { white-space: normal; } }
+
+/* TC Services hero — hide old pillars + rule on mobile */
+@media (max-width: 768px) {
+  .tc-hero-pillars { display: none !important; }
+  .tc-hero-rule    { display: none !important; }
+  /* Full-coverage overlay on mobile so text stays legible across full width */
+  .tc-hero-overlay {
+    background: rgba(20,18,17,0.72) !important;
+  }
+}
+
 /* Hero text column — full width on mobile */
 @media (max-width: 768px) {
   .hero-text-col-mobile {
-    width: 100% !important;
-    padding-left: clamp(20px, 5vw, 48px) !important;
-    padding-right: clamp(20px, 5vw, 48px) !important;
+    width:           100% !important;
+    padding-top:     68px !important;
+    padding-bottom:  160px !important;
+    padding-left:    clamp(24px, 6vw, 48px) !important;
+    padding-right:   clamp(24px, 6vw, 48px) !important;
+    justify-content: flex-end !important;
+  }
+  /* Internal spacing */
+  .hero-text-col-mobile > div:first-child { margin-bottom: 14px !important; }
+  .hero-text-col-mobile > p               { margin-top: 20px !important; }
+  .hero-text-col-mobile > div:last-child  { margin-top: 24px !important; }
+}
+
+/* Hero text column body copy — enforce --mobile-body token.
+   Scoped to .hero-text-col-mobile so Cormorant editorial paragraphs
+   elsewhere are not affected. */
+@media (max-width: 768px) {
+  .hero-text-col-mobile p {
+    font-size: var(--mobile-body) !important;
+  }
+}
+
+/* Heading → body spacing inside content sections and About cards.
+   Standardises the 16/20/24/32px spread to --mobile-space-md. */
+@media (max-width: 768px) {
+  .section-pad-inner h2,
+  .about-card-content h2 {
+    margin-bottom: var(--mobile-space-md) !important;
   }
 }
 
@@ -787,9 +1397,73 @@ html.cinema [class*="bottom-6"][class*="right-6"] {
     display: none !important;
   }
   .snarkletter-text-col {
-    padding-left: clamp(20px, 5vw, 48px) !important;
-    padding-right: clamp(20px, 5vw, 48px) !important;
+    padding-top:    88px !important;  /* clear 68px fixed nav + 20px breathing room */
+    padding-left:   clamp(20px, 5vw, 48px) !important;
+    padding-right:  clamp(20px, 5vw, 48px) !important;
     padding-bottom: 48px !important;
+    justify-content: flex-start !important;
+  }
+}
+
+/* Snarkletter "Why This Exists" — mobile legibility + readability fixes */
+@media (max-width: 768px) {
+  /* Strengthen overlay: lighter sky/water areas need more scrim */
+  .snarkletter-why-overlay {
+    background: rgba(54,50,49,0.68) !important;
+  }
+
+  /* More horizontal padding so text doesn't hug the viewport edges */
+  .why-exists-content {
+    padding-left:  28px !important;
+    padding-right: 28px !important;
+  }
+
+  /* More breathing room between headline and body paragraph;
+     explicit center-align guards against any inherited left-align leak */
+  .why-exists-headline {
+    margin-bottom: 48px !important;
+    text-align:    center !important;
+  }
+
+  /* Left-align body paragraph (centered is hard to scan at this length);
+     headline and pull-quote stay centered via the parent's textAlign */
+  .why-exists-body {
+    text-align:   left !important;
+    max-width:    100% !important;
+    margin-left:  0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 56px !important;
+  }
+}
+
+/* Snarkletter subscribe section — natural height, responsive padding */
+@media (max-width: 768px) {
+  .snark-subscribe-section {
+    justify-content: flex-start !important;
+    min-height:      0 !important;
+    height:          auto !important;
+  }
+  /* Content block — padding here is immune to cinema CSS */
+  .snark-subscribe-content {
+    width:          100% !important;
+    box-sizing:     border-box !important;
+    padding-top:    90px !important;
+    padding-bottom: 90px !important;
+    padding-left:   clamp(24px, 6vw, 48px) !important;
+    padding-right:  clamp(24px, 6vw, 48px) !important;
+  }
+}
+
+/* Kit.com floating/sticky widgets — hide on mobile entirely.
+   Previous fix used z-index: 80 which still overlapped card content (z-index: 4).
+   The inline embed on /snarkletter serves mobile users; the popups are unusable
+   at narrow widths and the script can persist across SPA navigations.          */
+@media (max-width: 768px) {
+  [data-formkit-type],
+  .formkit-slide-in,
+  .formkit-sticky-bar,
+  .formkit-notification {
+    display: none !important;
   }
 }
 
@@ -802,6 +1476,42 @@ html.cinema [class*="bottom-6"][class*="right-6"] {
   }
   .about-img-col {
     height: 45vh !important;
+  }
+}
+
+/* PCloseAdmin homepage section */
+.ca-hp-container-pad {
+  padding-top:    120px;
+  padding-bottom: 120px;
+}
+@media (max-width: 767px) {
+  .ca-hp-container-pad {
+    padding-top:    72px;
+    padding-bottom: 72px;
+  }
+  .ca-hp-portrait {
+    right:  -2% !important;
+    height: clamp(220px, 52vw, 320px) !important;
+  }
+}
+
+/* P8About CTA buttons — stack on mobile */
+@media (max-width: 768px) {
+  .about-cta-row {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .about-cta-row a {
+    text-align: center !important;
+  }
+}
+
+/* P7Testimonials header — reduce left padding on mobile */
+@media (max-width: 768px) {
+  .testimonials-header {
+    padding-left: clamp(20px, 5vw, 48px) !important;
+    padding-right: clamp(20px, 5vw, 48px) !important;
+    padding-top: 80px !important;
   }
 }
 
@@ -835,6 +1545,11 @@ img {
   }
 }
 
+/* P4Newsletter email input — lighten placeholder for legibility on dark teal */
+.newsletter-email-input::placeholder {
+  color: rgba(239,235,226,0.65);
+}
+
 /* P4Newsletter — centered desktop, left-aligned + stacked form on mobile */
 .newsletter-inner {
   text-align: center;
@@ -848,14 +1563,22 @@ img {
   }
   .newsletter-form-row {
     flex-direction: column !important;
+    gap:            10px !important;
   }
   .newsletter-form-row input {
-    border-right: 1px solid rgba(239,235,226,0.2) !important;
-    border-bottom: none !important;
+    border-right:  1px solid rgba(239,235,226,0.5) !important;
+    border-bottom: 1px solid rgba(239,235,226,0.5) !important;
+    height:        56px !important;
+    font-size:     15px !important;
+    padding:       0 20px !important;
+    width:         100% !important;
+    box-sizing:    border-box !important;
   }
   .newsletter-form-row button {
-    width: 100% !important;
-    height: 48px !important;
+    width:          100% !important;
+    height:         56px !important;
+    font-size:      13px !important;
+    letter-spacing: 0.08em !important;
   }
 }
 
@@ -863,17 +1586,363 @@ img {
 @media (max-width: 768px) {
   .footer-cols {
     grid-template-columns: 1fr !important;
-    gap: 40px !important;
-    padding: 48px clamp(20px, 5vw, 48px) !important;
+    gap: 32px !important;
+    padding: 44px clamp(20px, 5vw, 40px) 36px !important;
   }
   .footer-bottom-row {
     flex-direction: column !important;
-    gap: 8px !important;
-    padding-left: clamp(20px, 5vw, 48px) !important;
-    padding-right: clamp(20px, 5vw, 48px) !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    padding-left:   clamp(20px, 5vw, 40px) !important;
+    padding-right:  clamp(20px, 5vw, 40px) !important;
+    padding-top:    12px !important;
+    padding-bottom: 12px !important;
   }
   .footer-disclaimer {
-    padding-left: clamp(20px, 5vw, 48px) !important;
-    padding-right: clamp(20px, 5vw, 48px) !important;
+    padding-left:   clamp(20px, 5vw, 40px) !important;
+    padding-right:  clamp(20px, 5vw, 40px) !important;
+    padding-bottom: 36px !important;
+  }
+}
+
+/* Mobile portrait block — hidden on desktop, shown on mobile About hero */
+.about-hero-mobile-portrait { display: none; }
+
+/* Hero portrait — hide on mobile, About hero uses .about-hero-mobile-portrait instead */
+@media (max-width: 768px) {
+  .hero-portrait-right { display: none !important; }
+  .hero-portrait-fade  { display: none !important; }
+}
+
+/* ── About hero — mobile column layout with portrait image ── */
+@media (max-width: 768px) {
+  /* Section becomes a column: image on top, text below */
+  .about-hero-section {
+    flex-direction: column !important;
+    align-items:    stretch !important;
+    justify-content: flex-start !important;
+  }
+
+  /* Portrait block — full-width, occupies top ~44vh */
+  .about-hero-mobile-portrait {
+    display:     block;
+    position:    relative;
+    width:       100%;
+    height:      44vh;
+    flex-shrink: 0;
+    z-index:     1;
+  }
+
+  .about-hero-mobile-portrait img {
+    position:        absolute;
+    inset:           0;
+    width:           100%;
+    height:          100%;
+    object-fit:      cover;
+    object-position: 50% 20%; /* face + upper body; avoids empty floor */
+    display:         block;
+    user-select:     none;
+    pointer-events:  none;
+    -webkit-user-drag: none;
+  }
+
+  /* Gradient fades image into charcoal — no hard edge */
+  .about-hero-mobile-fade {
+    position:   absolute;
+    bottom:     0;
+    left:       0;
+    right:      0;
+    height:     70%;
+    background: linear-gradient(
+      to bottom,
+      transparent         0%,
+      rgba(54,50,49,0.45) 45%,
+      rgba(54,50,49,0.85) 75%,
+      #363231             100%
+    );
+    pointer-events: none;
+  }
+
+  /* Text column — fills remaining height, content from top, no nav-offset needed */
+  .about-hero-section .hero-text-col-mobile {
+    flex:            1 !important;
+    padding-top:     16px !important;
+    padding-bottom:  96px !important;
+    justify-content: flex-start !important;
+    z-index:         5;
+  }
+
+  /* Remove the thin rule line below the H1 on mobile — no space to spare */
+  .about-hero-section .about-hero-rule {
+    display: none !important;
+  }
+}
+
+/* Custom cursor — desktop only */
+@media (max-width: 768px) {
+  .cinema-cursor { display: none !important; }
+}
+
+/* ── Final CTA — padding (ID beats html.cinema section[data-panel] !important) */
+.homepage-root #final-cta {
+  padding-top:    180px !important;
+  padding-bottom: 180px !important;
+}
+@media (max-width: 768px) {
+  .homepage-root #final-cta {
+    padding-top:    100px !important;
+    padding-bottom: 100px !important;
+    padding-left:   clamp(24px, 6vw, 48px) !important;
+    padding-right:  clamp(24px, 6vw, 48px) !important;
+  }
+}
+
+/* ── P8 About — right column: top padding + left-align on mobile ───── */
+@media (max-width: 768px) {
+  .about-split-section > div:last-child {
+    padding-top:    48px !important;
+    padding-bottom: 64px !important;
+    justify-content: flex-start !important;
+  }
+}
+
+/* About horizontal scroll cards — mobile counter position */
+@media (max-width: 768px) {
+  .about-card-counter {
+    right: 20px !important;
+    top:   20px !important;
+  }
+}
+
+/* About horizontal section — native vertical scroll on mobile */
+@media (max-width: 768px) {
+  .about-horiz-wrapper {
+    height:   auto !important;
+    overflow: visible !important;
+  }
+  .about-horiz-track {
+    flex-direction: column !important;
+    width:          100% !important;
+    height:         auto !important;
+  }
+  .about-horiz-track > div {
+    width:           100% !important;
+    height:          auto !important;
+    min-height:      0 !important;       /* auto height — content defines card height */
+    justify-content: flex-start !important; /* don't center-vertically when height:auto */
+  }
+}
+
+/* About CTA — natural height, responsive padding (immune to cinema CSS) */
+@media (max-width: 768px) {
+  /* Content block — padding here is immune to cinema section[data-panel] zeroing */
+  .about-cta-content {
+    width:          100% !important;
+    box-sizing:     border-box !important;
+    padding-top:    90px !important;
+    padding-bottom: 90px !important;
+    padding-left:   clamp(24px, 6vw, 48px) !important;
+    padding-right:  clamp(24px, 6vw, 48px) !important;
+  }
+
+  /* Paragraph containing the quoted text — constrain to container,
+     allow soft wrap at any point so the long quote line doesn't break out. */
+  .about-cta-content p {
+    max-width:     100% !important;
+    width:         100% !important;
+    box-sizing:    border-box !important;
+    overflow-wrap: break-word !important;
+  }
+}
+
+/* About mobile carousel — card-specific type overrides.
+   Overrides the global h2 span (30px) and h3 (22px) tokens to
+   smaller sizes suited for a contained card context.             */
+@media (max-width: 767px) {
+  .mobile-carousel-inner h2,
+  .mobile-carousel-inner h2 span {
+    font-size:   24px !important;
+    line-height: 1.25 !important;
+  }
+  /* Tighten list items that have 12px inline — bring up to 13px */
+  .mobile-carousel-inner li {
+    font-size:   13px !important;
+    line-height: 1.85 !important;
+  }
+}
+
+/* CloseAdmin hero — hide pillars + rule on mobile */
+@media (max-width: 768px) {
+  .ca-hero-pillars { display: none !important; }
+  .ca-hero-rule    { display: none !important; }
+}
+
+/* All email form rows — consistent stacked design on mobile */
+@media (max-width: 768px) {
+  .ca-form-row {
+    flex-direction: column !important;
+    max-width:      100% !important;
+    gap:            14px !important;
+  }
+  .ca-form-row input {
+    background:    rgba(239,235,226,0.06) !important;
+    border:        1.5px solid rgba(239,235,226,0.55) !important;
+    width:         100% !important;
+    height:        56px !important;
+    box-sizing:    border-box !important;
+    font-size:     14px !important;
+    padding:       0 18px !important;
+    color:         var(--cream) !important;
+  }
+  .ca-form-row input::placeholder {
+    color:   var(--greige) !important;
+    opacity: 1 !important;
+  }
+  .ca-form-row button {
+    background:     var(--teal) !important;
+    color:          var(--cream) !important;
+    border:         none !important;
+    width:          100% !important;
+    height:         56px !important;
+    letter-spacing: 0.08em !important;
+    font-size:      12px !important;
+  }
+}
+
+/* Form on teal background — input needs darker bg, button needs cream */
+@media (max-width: 768px) {
+  .ca-form-on-teal {
+    margin-top: 28px !important;
+  }
+  .ca-form-on-teal input {
+    background: rgba(0,0,0,0.25) !important;
+    border:     1px solid rgba(239,235,226,0.45) !important;
+  }
+  .ca-form-on-teal button {
+    background: var(--cream) !important;
+    color:      #114B4D !important;
+    font-weight: 500 !important;
+  }
+}
+
+/* CloseAdmin CTA section — natural height, responsive padding */
+@media (max-width: 768px) {
+  .ca-cta-section {
+    padding-top:    90px !important;
+    padding-bottom: 90px !important;
+  }
+  /* High-specificity rule: overrides cinema padding:0 (same specificity, later in file wins) */
+  html.cinema section.ca-cta-section {
+    overflow: hidden !important;
+  }
+  /* Constrain content block — padding here is immune to cinema CSS */
+  .ca-cta-content {
+    width:          100% !important;
+    box-sizing:     border-box !important;
+    padding-top:    90px !important;
+    padding-bottom: 90px !important;
+    padding-left:   clamp(24px, 6vw, 48px) !important;
+    padding-right:  clamp(24px, 6vw, 48px) !important;
+  }
+}
+
+/* ─── Legal pages ─────────────────────────────────────────────────────────── */
+.legal-pad {
+  padding-left: 80px;
+  padding-right: 6%;
+}
+/* Prose body — paragraphs, lists, bold */
+.legal-body p            { margin: 0 0 14px 0; }
+.legal-body p:last-child { margin-bottom: 0; }
+.legal-body ul           { margin: 8px 0 14px 0; padding-left: 0; list-style: none; }
+.legal-body li           { position: relative; padding-left: 18px; margin-bottom: 8px; }
+.legal-body li::before   { content: '—'; position: absolute; left: 0; color: rgba(239,235,226,0.28); }
+.legal-body strong       { color: rgba(239,235,226,0.88); font-weight: normal; }
+
+@media (max-width: 768px) {
+  .legal-pad {
+    padding-left: clamp(20px, 5vw, 40px) !important;
+    padding-right: clamp(20px, 5vw, 40px) !important;
+  }
+  .legal-nobody { display: none !important; }
+}
+
+/* ── About CTA button — typography (immune to cinema section[data-panel] zeroing) */
+.about-cta-btn {
+  font-family:    var(--font-ibm-plex-mono);
+  font-size:      10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding:        16px 44px;
+  display:        inline-block;
+}
+
+/* ── About ExperienceTimeline — 4-column bordered grid ──────────────────── */
+.about-timeline-grid {
+  display:               grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top:            1px solid #c8bfbb;
+  border-left:           1px solid #c8bfbb;
+}
+
+.about-timeline-cell {
+  border-bottom: 1px solid #c8bfbb;
+  border-right:  1px solid #c8bfbb;
+  padding:       28px 24px;
+}
+
+/* ── About ExperienceTimeline — responsive grid + section padding ────────── */
+@media (max-width: 1024px) {
+  .about-timeline-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-experience-inner {
+    padding-top:    80px !important;
+    padding-bottom: 80px !important;
+  }
+  .about-timeline-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── PLanePanels — mobile fixes ──────────────────────────────────────────
+   Desktop uses marginTop: -160px on content to pull text above visual centre
+   of the photo. On mobile (70vh ≈ 467px) that offset pushes content above
+   the top edge of the panel (clipped by overflow:hidden). Reset to 0 and
+   reduce eyebrow spacing so all four elements fit comfortably.              */
+@media (max-width: 768px) {
+  [data-panel="lane-1"] .plane-content,
+  [data-panel="lane-2"] .plane-content,
+  [data-panel="lane-3"] .plane-content,
+  [data-panel="lane-4"] .plane-content {
+    margin-top:  0 !important;
+    padding:     0 6% !important;
+  }
+  [data-panel="lane-1"] .plane-eyebrow,
+  [data-panel="lane-2"] .plane-eyebrow,
+  [data-panel="lane-3"] .plane-eyebrow,
+  [data-panel="lane-4"] .plane-eyebrow {
+    margin-bottom:  20px !important;
+    /* Reduce letter-spacing so the longer lane-3 eyebrow fits on one line
+       at 360–390px viewports (0.25em would orphan "WORK" alone on line 2). */
+    letter-spacing: 0.12em !important;
+  }
+}
+
+/* ── PSearchSection — padding (ID beats html.cinema section[data-panel] !important) */
+.homepage-root #plainly {
+  padding-top:    210px !important;
+  padding-bottom: 210px !important;
+  min-height:     0     !important;
+}
+@media (max-width: 768px) {
+  .homepage-root #plainly {
+    padding-top:    88px !important;
+    padding-bottom: 88px !important;
+    padding-left:   6%   !important;
+    padding-right:  6%   !important;
   }
 }

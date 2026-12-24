@@ -4,21 +4,21 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 
-import Cursor      from '@/components/Cursor'
-import ProgressBar from '@/components/ProgressBar'
-import CinemaNav   from '@/components/CinemaNav'
-import SocialBar   from '@/components/SocialBar'
+import Cursor         from '@/components/Cursor'
+import ProgressBar    from '@/components/ProgressBar'
+import CinemaNav      from '@/components/CinemaNav'
+import SocialBar      from '@/components/SocialBar'
+import WatermarkPatch from '@/components/WatermarkPatch'
 import PanelIndex  from '@/components/PanelIndex'
 import Footer      from '@/components/Footer'
+import { trackEvent } from '@/lib/analytics'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 const BG = ['#363231', '#2a2827', '#2a2827', '#114B4D']
 
-const KIT_ACTION = 'https://app.kit.com/forms/b3faf3ce2a/subscriptions'
-
 const CARDS = [
-  { title: 'Compliance breakdowns', body: "Real disclosure failures from real files. Named, dated, and dissected — so you never get caught." },
+  { title: 'Compliance breakdowns', body: "Anonymized breakdowns of real transaction failures — what happened, what was missed, and how to prevent it." },
   { title: 'Operator playbooks',    body: "How top TCs and brokerages run 40+ files without losing their minds. Templates, systems, and why they work." },
   { title: 'Industry commentary',   body: "What's actually happening in South Florida, not what NAR's press release says. Opinions with teeth." },
 ]
@@ -33,31 +33,50 @@ const PILLARS = [
 function SubscribeForm({ variant = 'dark' }: { variant?: 'dark' | 'teal' }) {
   const isDark = variant === 'dark'
   const [email, setEmail] = useState('')
-  const [submitted, setSubmitted] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'active' | 'pending' | 'error'>('idle')
+  const submittingRef = useRef(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email) return
-    fetch(KIT_ACTION, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ email_address: email }).toString(),
-      mode: 'no-cors',
-    })
-    setSubmitted(true)
+    if (!email || submittingRef.current) return
+    submittingRef.current = true
+    setStatus('submitting')
+    try {
+      const res = await fetch('/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, source: 'snarkletter' }),
+      })
+      if (!res.ok) throw new Error()
+      const data = await res.json()
+      const newStatus = data.status === 'active' ? 'active' : 'pending'
+      setStatus(newStatus)
+      if (newStatus === 'active') trackEvent('newsletter_subscribed', { source: 'snarkletter' })
+    } catch {
+      setStatus('error')
+      submittingRef.current = false
+    }
   }
 
-  if (submitted) {
+  if (status === 'active') {
     return (
-      <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '12px', color: '#5f9ea0', margin: 0 }}>
+      <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '12px', color: 'var(--cream)', margin: 0 }}>
         You&apos;re on the list. First issue incoming.
+      </p>
+    )
+  }
+
+  if (status === 'pending') {
+    return (
+      <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '12px', color: 'var(--cream)', margin: 0 }}>
+        Almost there — check your inbox to confirm your subscription.
       </p>
     )
   }
 
   return (
     <form onSubmit={handleSubmit} style={{ width: '100%' }}>
-      <div style={{ display: 'flex', gap: 0, maxWidth: isDark ? '480px' : undefined }}>
+      <div className={`ca-form-row${!isDark ? ' ca-form-on-teal' : ''}`} style={{ display: 'flex', gap: 0, maxWidth: isDark ? '480px' : undefined }}>
         <input
           type="email"
           name="email_address"
@@ -72,7 +91,7 @@ function SubscribeForm({ variant = 'dark' }: { variant?: 'dark' | 'teal' }) {
             border:      isDark ? '1px solid rgba(239,235,226,0.2)' : '0.5px solid rgba(239,235,226,0.3)',
             borderRight: 'none',
             color:       'var(--cream)',
-            fontFamily:  'var(--font-dm-mono)',
+            fontFamily:  'var(--font-manrope)',
             fontSize:    '13px',
             padding:     '0 16px',
             outline:     'none',
@@ -83,36 +102,44 @@ function SubscribeForm({ variant = 'dark' }: { variant?: 'dark' | 'teal' }) {
         />
         <button
           type="submit"
+          disabled={status === 'submitting'}
           style={{
             height:        '48px',
-            background:    isDark ? '#2d6a6a' : 'var(--cream)',
-            color:         isDark ? '#ffffff' : 'var(--teal)',
-            fontFamily:    'var(--font-dm-mono)',
+            background:    isDark ? 'var(--teal)' : 'var(--cream)',
+            color:         isDark ? 'var(--cream)' : 'var(--teal)',
+            fontFamily:    'var(--font-ibm-plex-mono)',
             fontSize:      '11px',
             letterSpacing: '0.16em',
             textTransform: 'uppercase',
             padding:       isDark ? '0 32px' : '0 40px',
             border:        'none',
             boxSizing:     'border-box' as const,
-            cursor:        'pointer',
+            cursor:        status === 'submitting' ? 'default' : 'pointer',
             whiteSpace:    'nowrap',
             transition:    'background 0.2s, color 0.2s',
             flexShrink:    0,
+            opacity:       status === 'submitting' ? 0.6 : 1,
           }}
           onMouseEnter={e => {
+            if (status === 'submitting') return
             const b = e.currentTarget
-            b.style.background = isDark ? '#235858' : '#2a2827'
+            b.style.background = isDark ? 'var(--teal2)' : '#2a2827'
             if (!isDark) b.style.color = 'var(--cream)'
           }}
           onMouseLeave={e => {
             const b = e.currentTarget
-            b.style.background = isDark ? '#2d6a6a' : 'var(--cream)'
+            b.style.background = isDark ? 'var(--teal)' : 'var(--cream)'
             if (!isDark) b.style.color = 'var(--teal)'
           }}
         >
-          Subscribe
+          {status === 'submitting' ? '…' : 'Subscribe'}
         </button>
       </div>
+      {status === 'error' && (
+        <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '11px', color: 'rgba(239,100,100,0.8)', margin: '8px 0 0 0' }}>
+          Something went wrong. Please try again.
+        </p>
+      )}
     </form>
   )
 }
@@ -126,19 +153,30 @@ function P1Hero() {
   const bodyRef    = useRef<HTMLParagraphElement>(null)
   const pillarsRef = useRef<HTMLDivElement>(null)
   const formRef    = useRef<HTMLDivElement>(null)
-  const [heroEmail, setHeroEmail]         = useState('')
-  const [heroSubmitted, setHeroSubmitted] = useState(false)
+  const [heroEmail, setHeroEmail]   = useState('')
+  const [heroStatus, setHeroStatus] = useState<'idle' | 'submitting' | 'active' | 'pending' | 'error'>('idle')
+  const heroSubmittingRef           = useRef(false)
 
-  const handleHeroSubmit = (e: React.FormEvent) => {
+  const handleHeroSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!heroEmail) return
-    fetch(KIT_ACTION, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ email_address: heroEmail }).toString(),
-      mode: 'no-cors',
-    })
-    setHeroSubmitted(true)
+    if (!heroEmail || heroSubmittingRef.current) return
+    heroSubmittingRef.current = true
+    setHeroStatus('submitting')
+    try {
+      const res = await fetch('/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: heroEmail, source: 'snarkletter' }),
+      })
+      if (!res.ok) throw new Error()
+      const data = await res.json()
+      const newStatus = data.status === 'active' ? 'active' : 'pending'
+      setHeroStatus(newStatus)
+      if (newStatus === 'active') trackEvent('newsletter_subscribed', { source: 'snarkletter' })
+    } catch {
+      setHeroStatus('error')
+      heroSubmittingRef.current = false
+    }
   }
 
   useEffect(() => {
@@ -171,35 +209,35 @@ function P1Hero() {
       }}
     >
       {/* Left text column */}
-      <div className="snarkletter-text-col" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 6% 40px 80px', position: 'relative', zIndex: 1 }}>
+      <div className="snarkletter-text-col" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 3% 40px 80px', position: 'relative', zIndex: 1 }}>
 
         {/* Eyebrow */}
-        <div ref={eyebrowRef} style={{ display: 'flex', alignItems: 'center', gap: '14px', opacity: 0 }}>
-          <div style={{ width: '32px', height: '0.5px', background: 'var(--cognac)', flexShrink: 0 }} />
-          <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.3em', color: 'var(--cognac)', textTransform: 'uppercase' }}>
+        <div ref={eyebrowRef} style={{ display: 'flex', alignItems: 'center', gap: '13px', opacity: 0 }}>
+          <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+          <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: 'rgba(188,175,175,0.7)', textTransform: 'uppercase' }}>
             The Newsletter
           </span>
         </div>
 
         {/* Headline */}
-        <h1 style={{ margin: '28px 0 0 0', lineHeight: 0.92 }}>
+        <h1 style={{ margin: '28px 0 0 0', lineHeight: 1 }}>
           <div style={{ overflow: 'hidden' }}>
-            <span ref={line1Ref} style={{ display: 'block', fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(40px,5vw,68px)', fontWeight: 300, color: 'var(--cream)', lineHeight: 1, paddingBottom: '0.04em' }}>
+            <span ref={line1Ref} style={{ display: 'block', fontFamily: 'var(--font-manrope)', fontSize: 'clamp(32px,4.5vw,58px)', fontWeight: 700, color: 'var(--cream)', lineHeight: 1.1, letterSpacing: '-0.055em', paddingBottom: '0.04em' }}>
               The Real Estate
             </span>
           </div>
           <div style={{ overflow: 'hidden' }}>
-            <span ref={line2Ref} style={{ display: 'block', fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(40px,5vw,68px)', fontWeight: 300, fontStyle: 'italic', color: 'var(--cream)', lineHeight: 1, paddingBottom: '0.04em' }}>
+            <span ref={line2Ref} style={{ display: 'block', fontFamily: 'var(--font-manrope)', fontSize: 'clamp(32px,4.5vw,58px)', fontWeight: 700, color: 'var(--cream)', lineHeight: 1.1, paddingBottom: '0.04em', letterSpacing: '-0.055em' }}>
               Snarkletter.
             </span>
           </div>
         </h1>
 
         {/* Rule */}
-        <div ref={ruleRef} style={{ width: '48px', height: '0.5px', background: 'rgba(239,235,226,0.15)', margin: '32px 0', opacity: 0 }} />
+        <div ref={ruleRef} style={{ width: '48px', height: '0.5px', background: 'rgba(239,235,226,0.15)', margin: '14px 0', opacity: 0 }} />
 
         {/* Body */}
-        <p ref={bodyRef} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', fontWeight: 300, lineHeight: 1.8, color: 'rgba(239,235,226,0.6)', maxWidth: '400px', margin: '0 0 40px 0', opacity: 0 }}>
+        <p ref={bodyRef} style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, lineHeight: 1.75, color: 'rgba(239,235,226,0.6)', maxWidth: '400px', margin: '0 0 40px 0', opacity: 0 }}>
           Weekly operations intelligence for real estate professionals who are done working for cents on the dollar.
         </p>
 
@@ -210,11 +248,11 @@ function P1Hero() {
               paddingRight:  '24px',
               paddingTop:    '24px',
               paddingBottom: '24px',
-              borderRight:   i < PILLARS.length - 1 ? '0.5px solid rgba(255,255,255,0.2)' : 'none',
+              borderRight:   i < PILLARS.length - 1 ? '0.5px solid rgba(239,235,226,0.2)' : 'none',
               marginRight:   i < PILLARS.length - 1 ? '24px' : 0,
             }}>
-              <span style={{ display: 'block', fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(20px,2.4vw,26px)', fontWeight: 300, color: 'var(--cream)', lineHeight: 1, marginBottom: '6px' }}>{p.title}</span>
-              <span style={{ display: 'block', fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)' }}>{p.sub}</span>
+              <span style={{ display: 'block', fontFamily: 'var(--font-manrope)', fontSize: 'clamp(16px,1.8vw,20px)', fontWeight: 600, color: 'var(--cream)', lineHeight: 1, marginBottom: '6px' }}>{p.title}</span>
+              <span style={{ display: 'block', fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(239,235,226,0.5)' }}>{p.sub}</span>
             </div>
           ))}
         </div>
@@ -223,22 +261,24 @@ function P1Hero() {
         <div ref={formRef} style={{ opacity: 0 }}>
           {/* Card */}
           <div style={{
-            maxWidth:       '480px',
-            border:         '1px solid rgba(255,255,255,0.15)',
-            background:     'rgba(255,255,255,0.04)',
+            maxWidth:       '520px',
+            border:         '1px solid rgba(239,235,226,0.15)',
+            background:     'rgba(239,235,226,0.04)',
             backdropFilter: 'blur(8px)',
-            padding:        '32px 40px',
+            padding:        '32px 24px',
           }}>
-            <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#5f9ea0', margin: '0 0 16px 0' }}>
+            <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--greige)', margin: '0 0 16px 0' }}>
               Get on the List
             </p>
-            {heroSubmitted ? (
-              <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '12px', color: '#5f9ea0', margin: 0 }}>
-                You&apos;re on the list. First issue incoming.
+            {(heroStatus === 'active' || heroStatus === 'pending') ? (
+              <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '12px', color: 'var(--cream)', margin: 0 }}>
+                {heroStatus === 'active'
+                  ? "You're on the list. First issue incoming."
+                  : "Almost there — check your inbox to confirm."}
               </p>
             ) : (
               <form onSubmit={handleHeroSubmit} style={{ width: '100%' }}>
-                <div style={{ display: 'flex', width: '100%' }}>
+                <div className="ca-form-row" style={{ display: 'flex', width: '100%' }}>
                   <input
                     type="email"
                     name="email_address"
@@ -250,48 +290,59 @@ function P1Hero() {
                       flex:        1,
                       height:      '48px',
                       background:  'transparent',
-                      border:      '1px solid rgba(255,255,255,0.2)',
+                      border:      '1px solid rgba(239,235,226,0.2)',
                       borderRight: 'none',
-                      color:       '#ffffff',
-                      fontFamily:  'var(--font-dm-mono)',
+                      color:       'var(--cream)',
+                      fontFamily:  'var(--font-manrope)',
                       fontSize:    '13px',
-                      paddingLeft: '16px',
+                      padding:     '0 16px',
                       outline:     'none',
                       boxSizing:   'border-box' as const,
                     }}
-                    onFocus={e  => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.4)' }}
-                    onBlur={e   => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)' }}
+                    onFocus={e  => { e.currentTarget.style.borderColor = 'rgba(239,235,226,0.4)' }}
+                    onBlur={e   => { e.currentTarget.style.borderColor = 'rgba(239,235,226,0.2)' }}
                   />
                   <button
                     type="submit"
+                    disabled={heroStatus === 'submitting'}
                     style={{
                       height:        '48px',
-                      background:    '#5f9ea0',
-                      color:         '#ffffff',
-                      fontFamily:    'var(--font-dm-mono)',
+                      background:    'var(--teal)',
+                      color:         'var(--cream)',
+                      fontFamily:    'var(--font-ibm-plex-mono)',
                       fontSize:      '11px',
                       letterSpacing: '0.16em',
                       textTransform: 'uppercase',
-                      padding:       '0 24px',
+                      padding:       '0 32px',
                       border:        'none',
-                      cursor:        'pointer',
+                      cursor:        heroStatus === 'submitting' ? 'default' : 'pointer',
                       whiteSpace:    'nowrap',
                       flexShrink:    0,
                       transition:    'background 0.2s',
                       boxSizing:     'border-box' as const,
+                      opacity:       heroStatus === 'submitting' ? 0.6 : 1,
                     }}
-                    onMouseEnter={e => { e.currentTarget.style.background = '#4a8a8a' }}
-                    onMouseLeave={e => { e.currentTarget.style.background = '#5f9ea0' }}
+                    onMouseEnter={e => { if (heroStatus !== 'submitting') e.currentTarget.style.background = 'var(--teal2)' }}
+                    onMouseLeave={e => { e.currentTarget.style.background = 'var(--teal)' }}
                   >
-                    Subscribe
+                    {heroStatus === 'submitting' ? '…' : 'Subscribe'}
                   </button>
                 </div>
+                {heroStatus === 'error' && (
+                  <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '11px', color: 'rgba(239,100,100,0.8)', margin: '8px 0 0 0' }}>
+                    Something went wrong. Please try again.
+                  </p>
+                )}
               </form>
             )}
           </div>
           {/* Social proof — outside card */}
-          <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', color: 'rgba(255,255,255,0.4)', margin: '16px 0 0 0' }}>
+          <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', color: 'rgba(239,235,226,0.4)', margin: '16px 0 0 0' }}>
             <span style={{ marginRight: '6px' }}>·</span>Read by the people closest to the closing table.
+          </p>
+          <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '9px', color: 'rgba(239,235,226,0.25)', margin: '10px 0 0 0', lineHeight: 1.6 }}>
+            Your email is sent to Kit (our email provider). Unsubscribe any time.{' '}
+            <a href="/privacy" style={{ color: 'rgba(239,235,226,0.4)', textDecoration: 'none' }}>Privacy Policy</a>.
           </p>
         </div>
       </div>
@@ -309,7 +360,9 @@ function P1Hero() {
         {/* Left-edge fade */}
         <div style={{ position: 'absolute', top: 0, left: 0, bottom: 0, width: '40%', background: 'linear-gradient(to right, #2a2827 0%, transparent 100%)', pointerEvents: 'none' }} />
         {/* Bottom fade */}
-        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%', background: 'linear-gradient(to bottom, transparent 60%, #2a2827 100%)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%', background: 'linear-gradient(to bottom, transparent 50%, #2a2827 85%)', pointerEvents: 'none' }} />
+        {/* Watermark patch — bottom-right sparkle icon */}
+        <WatermarkPatch corner="bottom-right" width={260} height={160} color="rgba(42,40,39,0.92)" />
         {/* Photo protection overlay */}
         <div className="img-protect-overlay" />
       </div>
@@ -350,33 +403,34 @@ function P1bWhyThisExists() {
       />
 
       {/* Dark overlay for legibility */}
-      <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.35)', zIndex: 1 }} />
+      <div className="snarkletter-why-overlay" style={{ position: 'absolute', inset: 0, background: 'rgba(54,50,49,0.55)', zIndex: 1 }} />
+      {/* Centered radial scrim — extra density behind the text column */}
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 70% 60% at 50% 45%, rgba(20,18,17,0.55) 0%, transparent 100%)', zIndex: 1, pointerEvents: 'none' }} />
 
       {/* Bottom fade into next section */}
       <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '500px', background: 'linear-gradient(to bottom, transparent 0%, rgba(42,40,39,0.6) 50%, #2a2827 100%)', zIndex: 2, pointerEvents: 'none' }} />
 
       {/* Text overlay */}
-      <div ref={leftRef} style={{ position: 'relative', zIndex: 3, paddingTop: '8vh', maxWidth: '800px', margin: '0 auto', paddingLeft: '32px', paddingRight: '32px', textAlign: 'center' }}>
-        <div style={{ marginBottom: '24px' }}>
-          <span style={{ display: 'inline-block', background: '#2d6a6a', color: '#ffffff', fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', padding: '4px 12px', borderRadius: 0 }}>
-            Why This Exists
-          </span>
+      <div ref={leftRef} className="why-exists-content" style={{ position: 'relative', zIndex: 3, paddingTop: '8vh', maxWidth: '800px', margin: '0 auto', paddingLeft: '32px', paddingRight: '32px', textAlign: 'center' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '28px', justifyContent: 'center' }}>
+          <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+          <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: 'rgba(239,235,226,0.6)', textTransform: 'uppercase' }}>Why This Exists</span>
         </div>
-        <h2 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(40px,5vw,64px)', fontWeight: 300, color: '#ffffff', lineHeight: 1.05, margin: '0 0 32px 0', textShadow: '0 2px 20px rgba(0,0,0,0.4)' }}>
-          What 3,000+ closings taught me.<br />
-          <span style={{ fontStyle: 'italic' }}>Your inbox gets it weekly.</span>
+        <h2 className="why-exists-headline" style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,4vw,52px)', fontWeight: 700, color: 'var(--cream)', lineHeight: 1.1, letterSpacing: '-0.055em', margin: '0 0 28px 0' }}>
+          What 3K+ closings taught&nbsp;me.<br />
+          Your inbox gets it weekly.
         </h2>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '15px', fontWeight: 300, lineHeight: 1.8, color: 'rgba(255,255,255,0.85)', maxWidth: '512px', margin: '0 auto 40px' }}>
-          Most real estate content is recycled LinkedIn advice. This is different. Every issue pulls from real transactions — what worked, what failed, what saved the deal, and what the textbooks never covered.<br />Insider access, no paywall, just show up.
+        <p className="why-exists-body" style={{ fontFamily: 'var(--font-manrope)', fontSize: '15px', fontWeight: 400, lineHeight: 1.8, color: 'rgba(239,235,226,0.85)', maxWidth: '512px', margin: '0 auto 24px' }}>
+          Most real estate content is recycled LinkedIn advice. This is different. Every issue pulls from real transactions — what worked, what failed, what saved the deal, and what the textbooks never covered.<br /><br />Insider access, no paywall, just show up.
         </p>
-        <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: '20px', fontStyle: 'italic', color: 'rgba(255,255,255,0.75)', lineHeight: 1.5, margin: 0, whiteSpace: 'nowrap' }}>
+        <p className="why-exists-quote" style={{ fontFamily: 'var(--font-manrope)', fontSize: '17px', fontWeight: 500, color: 'rgba(239,235,226,0.75)', lineHeight: 1.6, margin: 0 }}>
           &ldquo;The closing table has secrets. This is where they live.&rdquo;
         </p>
       </div>
 
       {/* Scroll indicator */}
       <div style={{ position: 'absolute', bottom: '48px', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', zIndex: 3 }}>
-        <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '9px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)' }}>Scroll</span>
+        <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '9px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(239,235,226,0.4)' }}>Scroll</span>
         <div style={{ width: '0.5px', height: '32px', background: 'rgba(255,255,255,0.2)' }} />
       </div>
     </section>
@@ -411,33 +465,32 @@ function P2WhatYouGet() {
       ref={sectionRef}
       data-panel="2"
       style={{
-        background:  '#2a2827',
-        minHeight:   '100vh',
-        display:     'flex',
-        alignItems:  'center',
-        padding:     0,
-        borderTop:   '0.5px solid rgba(239,235,226,0.08)',
+        background: '#2a2827',
+        display:    'flex',
+        alignItems: 'center',
+        padding:    0,
+        borderTop:  '0.5px solid rgba(239,235,226,0.08)',
       }}
     >
-      <div className="section-pad-inner" style={{ width: '100%', paddingTop: '96px', paddingBottom: '96px', paddingLeft: '80px', paddingRight: '6%' }}>
-        <div className="two-col-flex" style={{ display: 'flex', gap: '64px', alignItems: 'flex-start', maxWidth: '1200px' }}>
+      <div className="section-pad-inner" style={{ width: '100%', paddingTop: '115px', paddingBottom: '115px', paddingLeft: '6.5%', paddingRight: '6.5%' }}>
+        <div className="two-col-flex" style={{ display: 'flex', gap: '64px', alignItems: 'flex-start', maxWidth: '1220px', margin: '0 auto' }}>
 
           {/* Left col — 38% */}
           <div ref={leftRef} style={{ flex: '0 0 38%' }}>
-            <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#5f9ea0', margin: '0 0 24px 0' }}>
-              What You&apos;ll Actually Get
-            </p>
-            <h2 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(36px,4vw,52px)', fontWeight: 400, color: 'var(--cream)', margin: '0 0 32px 0', lineHeight: 1.1, letterSpacing: '-0.01em' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '24px' }}>
+              <div style={{ width: '32px', height: '1px', background: '#bcafaf', flexShrink: 0 }} />
+              <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: 'rgba(188,175,175,0.7)', textTransform: 'uppercase' }}>What You&apos;ll Actually Get</span>
+            </div>
+            <h2 style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,3.8vw,48px)', fontWeight: 700, color: 'var(--cream)', margin: '0 0 32px 0', lineHeight: 1.1, letterSpacing: '-0.055em' }}>
               Six months of systems.<br />
-              Not six months of{' '}
-              <span style={{ fontStyle: 'italic', color: 'var(--teal2)' }}>SEO filler.</span>
+              Not six months of SEO filler.
             </h2>
             {[
               "One letter a week. No fluff, no vendor pitches, no motivational reheats.",
-              "Just what actually broke in real files this week, what brokers miss until it costs them $15K, and the systems I've pulled out of 3,000+ transactions to keep volume from turning into chaos.",
+              "Just what actually broke in real files this week, what brokers routinely miss before it becomes a problem, and the systems I've pulled out of 3,000+ transactions to keep volume from turning into chaos.",
               "Built for agents, brokers, and TCs who are done being surprised on Friday at 4pm.",
             ].map((t, i) => (
-              <p key={i} style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', color: 'rgba(224,220,214,0.82)', lineHeight: 1.85, margin: i === 0 ? 0 : '16px 0 0 0' }}>{t}</p>
+              <p key={i} style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, color: 'rgba(224,220,214,0.82)', lineHeight: 1.75, margin: i === 0 ? 0 : '16px 0 0 0' }}>{t}</p>
             ))}
           </div>
 
@@ -455,12 +508,12 @@ function P2WhatYouGet() {
                   padding:      '24px 0 32px 0',
                 }}
               >
-                <span style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.25em', color: '#5f9ea0', flexShrink: 0, minWidth: '40px', paddingTop: '4px' }}>
+                <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.25em', color: 'var(--greige)', flexShrink: 0, minWidth: '40px', paddingTop: '4px' }}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h3 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(22px,2vw,28px)', fontWeight: 400, color: 'var(--cream)', margin: '0 0 8px 0', lineHeight: 1.15 }}>{card.title}</h3>
-                  <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '12px', color: '#a8a49c', lineHeight: 1.75, margin: 0 }}>{card.body}</p>
+                  <h3 style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(18px,1.7vw,22px)', fontWeight: 600, color: 'var(--cream)', margin: '0 0 8px 0', lineHeight: 1.2 }}>{card.title}</h3>
+                  <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '13px', fontWeight: 400, color: 'rgba(188,175,175,0.75)', lineHeight: 1.7, margin: 0 }}>{card.body}</p>
                 </div>
               </div>
             ))}
@@ -490,65 +543,35 @@ function P3Subscribe() {
     <section
       ref={sectionRef}
       data-panel="3"
+      className="snark-subscribe-section"
       style={{
-        background:     '#114B4D',
-        minHeight:      '100vh',
-        display:        'flex',
-        flexDirection:  'column',
-        alignItems:     'center',
-        justifyContent: 'center',
-        paddingTop:     '96px',
-        paddingBottom:  '96px',
-        paddingLeft:    '6%',
-        paddingRight:   '6%',
-        position:       'relative',
+        background:    '#114B4D',
+        display:       'flex',
+        flexDirection: 'column',
+        alignItems:    'center',
+        position:      'relative',
       }}
     >
-      <div className="seam-tab" style={{
-        position:   'absolute',
-        top:        0,
-        left:       '64px',
-        transform:  'translateY(-100%)',
-        background: '#114B4D',
-        padding:    '16px 24px',
-        zIndex:     10,
-      }}>
-        <div style={{
-          fontFamily:  'var(--font-cormorant)',
-          fontSize:    '28px',
-          fontWeight:  600,
-          color:       'var(--cream)',
-          lineHeight:  1,
-        }}>
-          Get
+      <div ref={contentRef} className="snark-subscribe-content" style={{ maxWidth: '672px', width: '100%', textAlign: 'center', paddingTop: '125px', paddingBottom: '125px', paddingLeft: '6%', paddingRight: '6%', boxSizing: 'border-box' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '13px', marginBottom: '32px', justifyContent: 'center' }}>
+          <div style={{ width: '32px', height: '1px', background: 'rgba(239,235,226,0.4)', flexShrink: 0 }} />
+          <span style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', letterSpacing: '0.23em', color: 'rgba(239,235,226,0.5)', textTransform: 'uppercase' }}>Get on the List</span>
         </div>
-        <div style={{
-          fontFamily:    'var(--font-dm-mono)',
-          fontSize:      '9px',
-          letterSpacing: '0.16em',
-          textTransform: 'uppercase',
-          color:         'rgba(239,235,226,0.65)',
-          marginTop:     '5px',
-        }}>
-          on the list
-        </div>
-      </div>
-
-      <div ref={contentRef} style={{ maxWidth: '672px', width: '100%', textAlign: 'center' }}>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(239,235,226,0.5)', margin: '0 0 32px 0' }}>
-          Get on the List
-        </p>
-        <h2 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(44px,6vw,72px)', fontWeight: 300, color: 'var(--cream)', lineHeight: 0.95, margin: 0 }}>
+        <h2 style={{ fontFamily: 'var(--font-manrope)', fontSize: 'clamp(34px,5vw,60px)', fontWeight: 700, color: 'var(--cream)', lineHeight: 1.1, letterSpacing: '-0.055em', margin: 0 }}>
           Join before the<br />next issue drops.
         </h2>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '13px', color: 'rgba(239,235,226,0.65)', margin: '24px 0 0 0', lineHeight: 1.8 }}>
-          Free forever. Unsubscribe with one click. No sales pipeline.
+        <p style={{ fontFamily: 'var(--font-manrope)', fontSize: '14px', fontWeight: 400, color: 'rgba(239,235,226,0.65)', margin: '24px 0 0 0', lineHeight: 1.8 }}>
+          Free forever.<br />Unsubscribe with one click.
         </p>
         <div style={{ marginTop: '48px', width: '100%', maxWidth: '500px', margin: '48px auto 0' }}>
           <SubscribeForm variant="teal" />
         </div>
-        <p style={{ fontFamily: 'var(--font-dm-mono)', fontSize: '10px', color: 'rgba(239,235,226,0.5)', margin: '16px 0 0 0' }}>
-          <span style={{ color: '#5f9ea0', marginRight: '6px' }}>·</span>Read by the people closest to the closing table.
+        <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '10px', color: 'rgba(239,235,226,0.5)', margin: '16px 0 0 0' }}>
+          <span style={{ marginRight: '6px' }}>·</span>Read by the people closest to the closing table.
+        </p>
+        <p style={{ fontFamily: 'var(--font-ibm-plex-mono)', fontSize: '9px', color: 'rgba(239,235,226,0.3)', margin: '10px 0 0 0', lineHeight: 1.6 }}>
+          Your email is sent to Kit (our email provider). Unsubscribe any time.{' '}
+          <a href="/privacy" style={{ color: 'rgba(239,235,226,0.4)', textDecoration: 'none' }}>Privacy Policy</a>.
         </p>
       </div>
     </section>
@@ -600,6 +623,8 @@ export default function SnarkletterPage() {
 
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
+      const active = document.activeElement
+      if (active && active !== document.body && active !== document.documentElement) return
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         const next = Math.min(activePanelRef.current + 1, 3)
         panelEls.current[next]?.scrollIntoView({ behavior: 'smooth' })
@@ -620,13 +645,13 @@ export default function SnarkletterPage() {
       <SocialBar />
       <PanelIndex activePanel={activePanel} panelEls={panelEls.current} total={4} />
 
-      <main>
+      <div>
         <P1Hero />
         <P1bWhyThisExists />
         <P2WhatYouGet />
         <P3Subscribe />
-      </main>
-      <Footer />
+      </div>
+      <Footer easterEgg />
     </>
   )
 }

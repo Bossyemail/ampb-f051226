@@ -3,7 +3,7 @@ export const structuredData = {
   "@type": "SoftwareApplication",
   "name": "ClauseVault",
   "description": "Smart clause library built for real estate professionals who want to close deals and protect clients without reinventing the wheel.",
-  "url": "https://yourdomain.com/deploy",
+  "url": "https://aylenmontenegro.com/deploy",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web Browser",
   "offers": {
@@ -12,15 +12,10 @@ export const structuredData = {
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock"
   },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.8",
-    "ratingCount": "1000"
-  },
   "author": {
     "@type": "Person",
     "name": "Aylen Montenegro",
-    "jobTitle": "Real Estate Consultant",
+    "jobTitle": "Real Estate Contract Manager",
     "description": "Two decades of contract management, agent wrangling, and deal-saving experience."
   },
   "featureList": [
@@ -29,7 +24,7 @@ export const structuredData = {
     "Proven legal language",
     "Fire drill mode for urgent situations"
   ],
-  "screenshot": "https://yourdomain.com/images/clausevault-screenshot.jpg",
+  "screenshot": "https://aylenmontenegro.com/images/og-image.jpg",
   "softwareVersion": "1.0",
   "datePublished": "2024-01-01",
   "dateModified": "2024-01-01"
@@ -39,8 +34,8 @@ export const organizationData = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "ClauseVault",
-  "url": "https://yourdomain.com",
-  "logo": "https://yourdomain.com/images/clausevault-logo.png",
+  "url": "https://aylenmontenegro.com",
+  "logo": "https://aylenmontenegro.com/images/og-image.jpg",
   "description": "Smart clause library for real estate professionals",
   "foundingDate": "2024",
   "founder": {
@@ -48,8 +43,7 @@ export const organizationData = {
     "name": "Aylen Montenegro"
   },
   "sameAs": [
-    "https://twitter.com/clausevault",
-    "https://linkedin.com/company/clausevault"
+    "https://twitter.com/aylenbuilds"
   ]
 };
 
@@ -61,13 +55,13 @@ export const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://yourdomain.com"
+      "item": "https://aylenmontenegro.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "ClauseVault",
-      "item": "https://yourdomain.com/deploy"
+      "item": "https://aylenmontenegro.com/deploy"
     }
   ]
 };
